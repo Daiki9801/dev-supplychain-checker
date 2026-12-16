@@ -8,6 +8,25 @@ $artifactRoot=Join-Path $repoRoot ('reports/http2shell-regression-'+[Guid]::NewG
 [void][IO.Directory]::CreateDirectory($artifactRoot)
 $assertions=0
 function Assert-H2S { param([bool]$Condition,[string]$Message); $script:assertions++; if (-not $Condition) {throw $Message} }
+# Shipped IOC data and the HTTP2Shell baseline expire on calendar schedules and then
+# add WARNs unrelated to the fixture. Require those WARNs exactly when the report marks
+# them stale, derive exit 1 only from them, and keep every other DANGER/WARN/CAUTION
+# as a failure.
+$script:DataFreshnessCategories=@('IOC_DATA_STALE','CAMPAIGN_IOC_DATA_STALE','NODE_RUNTIME_DATA_STALE')
+function Assert-H2SCleanExceptFreshness {
+    param($Report,[int]$ExitCode,[string]$Name)
+    $stale=@($Report.findings | Where-Object {$_.category -in $script:DataFreshnessCategories})
+    $baseline=@($Report.findings | Where-Object {$_.category -eq 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    $other=@($Report.findings | Where-Object {$_.severity -in @('DANGER','WARN','CAUTION') -and $_.category -notin $script:DataFreshnessCategories -and $_.category -ne 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    Assert-H2S ($other.Count -eq 0) ($Name+': unexpected findings: '+[string]::Join(',',[string[]]@($other | ForEach-Object {$_.category})))
+    Assert-H2S ($stale.Count -eq [int]$Report.iocData.staleCount -and @($stale | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': stale-data warnings do not match iocData.staleCount')
+    $expectedBaseline=0
+    if ($null -ne $Report.http2ShellAssessment -and [string]$Report.http2ShellAssessment.baselineStatus -notin @('current','not-selected')) { $expectedBaseline=1 }
+    Assert-H2S ($baseline.Count -eq $expectedBaseline -and @($baseline | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': HTTP2Shell baseline warning does not match baselineStatus')
+    $expectedExit=0
+    if (($stale.Count + $baseline.Count) -gt 0) { $expectedExit=1 }
+    Assert-H2S ($ExitCode -eq $expectedExit) ($Name+': unexpected exit '+$ExitCode+' (expected '+$expectedExit+')')
+}
 function Write-NewH2SFile {
     param([string]$Relative,[string]$Text)
     $path=Join-Path $artifactRoot $Relative
@@ -22,7 +41,7 @@ function Invoke-H2SScan {
     $scanArgs=@('-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',$scanner,'-Checks',$Checks,'-JsonOut',$json,'-TextOut',$txt,'-Quiet','-NoColor')
     if ($Target) {$scanArgs+=@('-Path',$Target)}
     & $winPS @scanArgs @Extra | Out-Null
-    $code=$LASTEXITCODE; $global:LASTEXITCODE=0
+    $code=$LASTEXITCODE; $global:LASTEXITCODE=0; $script:LastH2SScanExit=$code
     if ($ExpectedExit -ge 0) {Assert-H2S ($code -eq $ExpectedExit) ($Name+': exit code '+$code)} else {Assert-H2S ($code -in @(0,1,2)) ($Name+': scanner failed, exit '+$code)}
     Assert-H2S ([IO.File]::Exists($json)) ($Name+': missing JSON report')
     $report=[IO.File]::ReadAllText($json,[Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -116,20 +135,17 @@ foreach ($lockName in @('package-lock.json','npm-shrinkwrap.json')) {
         $lockText='{"name":"synthetic-project","lockfileVersion":'+$lockVersion+',"packages":{"":{"name":"brotli","version":"1.2.0"},"node_modules/electron":{"version":"45.2.3"}}}'
         $lockFile=Write-NewH2SFile ($caseName+'/'+$lockName) $lockText
         $lockHash=(Get-FileHash -LiteralPath $lockFile -Algorithm SHA256).Hash
-        $baseline=Get-Http2ShellBaseline
-        $expectedAuditExit=if ($baseline.status -eq 'current') {0} else {1}
-        $lockReport=Invoke-H2SScan -Name $caseName -Target $lockFile -ExpectedExit $expectedAuditExit
-        Assert-H2S ($lockReport.http2ShellAssessment.baselineStatus -eq $baseline.status) ($caseName+': baseline freshness status missing')
-        $warnings=@($lockReport.findings | Where-Object {$_.severity -in @('DANGER','WARN','CAUTION')})
-        if ($baseline.status -eq 'current') {
-            Assert-H2S ($warnings.Count -eq 0) ($caseName+': unexpected warning for a current baseline')
-        } else {
-            Assert-H2S ($warnings.Count -eq 1 -and $warnings[0].severity -eq 'WARN' -and $warnings[0].category -eq 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED') ($caseName+': expected only the baseline review warning')
-        }
+        # Accept either side of a UTC date change during the scan; the date boundaries
+        # themselves are covered deterministically by the AsOf cases above.
+        $statusBefore=(Get-Http2ShellBaseline).status
+        $lockReport=Invoke-H2SScan -Name $caseName -Target $lockFile
+        $statusAfter=(Get-Http2ShellBaseline).status
+        Assert-H2S ([string]$lockReport.http2ShellAssessment.baselineStatus -in @($statusBefore,$statusAfter)) ($caseName+': baseline freshness status missing')
+        Assert-H2SCleanExceptFreshness $lockReport $script:LastH2SScanExit $caseName
         Assert-H2S ($lockReport.scanComplete -and $lockReport.completionStatus -eq 'complete') ($caseName+': valid root key was rejected')
         Assert-H2S ($lockReport.http2ShellAssessment.entries.Count -eq 1 -and $lockReport.http2ShellAssessment.entries[0].component -eq 'electron' -and $lockReport.http2ShellAssessment.entries[0].componentAssessment -eq 'upstream-fixed-version') ($caseName+': incorrect component inventory')
         Assert-H2S ((Get-FileHash -LiteralPath $lockFile -Algorithm SHA256).Hash -eq $lockHash) ($caseName+': input was changed')
-        Assert-H2S (-not $lockReport.iocData.releaseReady -and $lockReport.iocData.currentCount -eq 6 -and $lockReport.iocData.notCheckedCount -eq 1 -and $lockReport.iocData.notCheckedDatasets[0] -eq 'known-node-runtimes.json') ($caseName+': incomplete IOC inventory passed publication gate')
+        Assert-H2S (-not $lockReport.iocData.releaseReady -and ([int]$lockReport.iocData.currentCount + [int]$lockReport.iocData.staleCount) -eq 6 -and $lockReport.iocData.missingCount -eq 0 -and $lockReport.iocData.invalidCount -eq 0 -and $lockReport.iocData.notCheckedCount -eq 1 -and $lockReport.iocData.notCheckedDatasets[0] -eq 'known-node-runtimes.json') ($caseName+': incomplete IOC inventory passed publication gate')
     }
 }
 
