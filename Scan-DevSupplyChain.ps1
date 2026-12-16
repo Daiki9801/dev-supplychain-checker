@@ -1298,10 +1298,12 @@ function ConvertTo-SafeVulnerabilityDetails {
     param($Value)
     if ($null -eq $Value) { return $null }
 
+    # Bounded, but above the shipped Critical/recent-High baseline (28 advisories in
+    # December 2026); an old 24.x pin matches 23, and a lower cap silently dropped IDs.
     $ids = New-ArrayList
     foreach ($idValue in @((Get-PropertyValue $Value 'advisoryIds'))) {
         $id = ([string]$idValue).ToUpperInvariant()
-        if ($id -match '^CVE-[0-9]{4}-[0-9]{4,7}$' -and $ids.Count -lt 20) {
+        if ($id -match '^CVE-[0-9]{4}-[0-9]{4,7}$' -and $ids.Count -lt 64) {
             Add-ListItem $ids $id
         }
     }
@@ -3210,6 +3212,7 @@ function Load-BuiltinNodeRuntimeIocs {
     $jul2026 = 'https://nodejs.org/en/blog/vulnerability/july-2026-security-releases'
     $oct2026 = 'https://nodejs.org/en/blog/vulnerability/october-2026-security-releases'
     $nov2026 = 'https://nodejs.org/en/blog/vulnerability/november-2026-security-releases'
+    $dec2026 = 'https://nodejs.org/en/blog/vulnerability/december-2026-security-releases'
 
     Add-ListItem $items (New-NodeRuntimeAdvisory 'CVE-2019-15605' 'CRITICAL' '2020-02-06' $feb2020 @(
         (New-NodeRuntimeRange '10.0.0' '10.19.0'), (New-NodeRuntimeRange '12.0.0' '12.15.0'), (New-NodeRuntimeRange '13.0.0' '13.8.0')
@@ -3294,9 +3297,21 @@ function Load-BuiltinNodeRuntimeIocs {
         ) @((New-NodeRuntimeFixedVersion 24 '24.22.3'),(New-NodeRuntimeFixedVersion 26 '26.13.1')) $conditions)
     }
 
+    foreach ($id in @('CVE-2026-143941','CVE-2026-143942','CVE-2026-143943','CVE-2026-143948')) {
+        $conditions = switch ($id) {
+            'CVE-2026-143941' { @('http2-server','respondWithFD','stream-reset-during-pending-read') }
+            'CVE-2026-143942' { @('tls-server','tls12-renegotiation','requestCert-without-rejectUnauthorized','authorized-flag-authentication') }
+            'CVE-2026-143943' { @('tls-client','bracketed-ipv6-hostname','ip-san-verification') }
+            'CVE-2026-143948' { @('crypto-public-key-parsing','untrusted-pem-input','stdin-idle-pipe-or-console') }
+        }
+        Add-ListItem $items (New-NodeRuntimeAdvisory $id 'HIGH' '2026-12-09' $dec2026 @(
+            (New-NodeRuntimeRange '22.0.0' '22.24.0'), (New-NodeRuntimeRange '24.0.0' '24.24.0'), (New-NodeRuntimeRange '26.0.0' '26.15.0')
+        ) @((New-NodeRuntimeFixedVersion 22 '22.24.0'),(New-NodeRuntimeFixedVersion 24 '24.24.0'),(New-NodeRuntimeFixedVersion 26 '26.15.0')) $conditions)
+    }
+
     return [ordered]@{
         schemaVersion = '0.1.14'
-        lastUpdated = '2026-11-16'
+        lastUpdated = '2026-12-16'
         expiresAfterDays = 30
         highRetentionDays = 365
         advisories = $items
@@ -8526,7 +8541,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='ca17dbf83714ba50ffd0bffe375c9bf8207c4b9254fe4c04ab3f2b63aacfcca7';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='9c7a6c9d941956174925166097052d2d37cffb1fe00bdb062919a724dee30cd0';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }
