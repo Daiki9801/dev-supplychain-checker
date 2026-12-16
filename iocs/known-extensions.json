@@ -1,10 +1,10 @@
 {
   "schemaVersion": "0.1.13",
   "defaultPlatform": "vscode",
-  "lastUpdated": "2026-11-07",
-  "sourceSet": "curated-platform-qualified-extension-and-historical-watch-review-20261107",
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
-  "reviewNotes": "Compared all 16 entries with the incident corpus and historical baseline. Current sources corroborate the oorzc/quartz, theme watch, WakaTime and AutoImport identities. Nx Console and six older ID watches retain their historical provenance. Open VSX metadata did not independently establish artifact identity or safety.",
+  "lastUpdated": "2026-12-16",
+  "sourceSet": "curated-platform-qualified-extension-and-historical-watch-review-20261216",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
+  "reviewNotes": "Compared all 16 entries on December 16. The AFINE IOC list re-read directly confirms the WakaTime, quartz and four oorzc identities; it lists floktokbok.autoimport-smart-tool rather than floktokbok.autoimport, so that retained ID is recorded for follow-up. Socket pages returned a site challenge, so the theme watch and Open VSX loader entries keep their November basis. Nx Console and six older ID watches retain historical provenance. The Claude Code tampered build is matched by artifact hash in known-files, not by identity.",
   "sourceUrls": [
     "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
     "https://afine.com/blogs/hunting-glassworm-open-source-detection-for-invisible-supply-chain-payloads",

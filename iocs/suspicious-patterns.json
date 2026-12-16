@@ -1,10 +1,11 @@
 {
   "schemaVersion": "0.1.12",
-  "lastUpdated": "2026-11-07",
-  "sourceSet": "curated-contextual-marker-and-historical-domain-review-20261107",
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
-  "reviewNotes": "Compared the three domain entries and eight patterns with the incident corpus and historical baseline. Current incident sources support the four contextual endpoints. Older domain, wallet, and compound markers retain historical provenance; shared infrastructure remains subject to the existing context boundaries.",
+  "lastUpdated": "2026-12-16",
+  "sourceSet": "curated-contextual-marker-and-historical-domain-review-20261216",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
+  "reviewNotes": "Compared the three domain entries and eight patterns on December 16. The Keyv contract marker and the MemTensor and Shai-Hulud sources were re-read; the GlassWorm theme and virgil-cli markers keep their November basis (Socket site challenge; GHSA re-read). Older domains, wallet and compound markers retain historical provenance. Added two context-limited wfx-loot markers from the Aikido primary report; no endpoint was added to the unconditional domain collection.",
   "sourceUrls": [
+    "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
     "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack",
     "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
     "https://afine.com/blogs/hunting-glassworm-open-source-detection-for-invisible-supply-chain-payloads",
@@ -78,6 +79,8 @@
         "active-ai-config",
         "executable-tooling"
       ]
-    }
-  ]
+    },
+    {"id": "wfx_loot_workflow_exfil_env_marker", "regex": "(?s)\\bWF_CALLBACK\\b[\\s\\S]{0,400}\\bWF_CTOKEN\\b|\\bWF_CTOKEN\\b[\\s\\S]{0,400}\\bWF_CALLBACK\\b", "sourceId": "S15", "severity": "WARN", "title": "wfx-loot workflow exfiltration variables appear together", "notes": "The two environment variable names reported for the wfx-loot CI secret stealer appeared together in executable context. The marker alone does not establish execution or theft. Values redacted.", "contexts": ["code", "execution-config", "active-ai-config", "executable-tooling"]},
+    {"id": "wfx_loot_campaign_token_marker", "regex": "(?<![0-9a-f])b42d70a7aab9140ca19e8249(?![0-9a-f])", "sourceId": "S15", "severity": "WARN", "title": "wfx-loot campaign callback token appears in executable context", "notes": "The exact callback token string reported for the wfx-loot campaign matched. The identifier alone is not proof of execution. Values redacted.", "contexts": ["code", "execution-config", "active-ai-config", "executable-tooling"]}
+]
 }

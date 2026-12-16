@@ -100,7 +100,7 @@ Report generation is append-only with respect to existing files: explicit `-Text
 | Maintainers | [PC pre-push test procedure](docs/pre-push-test-procedure-ja.md) / [Publication checklist](docs/github-publication-checklist-ja.md) / [Contributing](docs/contributing-ja.md) | [Publication checklist](docs/github-publication-checklist-en.md) / [Contributing](CONTRIBUTING.md) |
 | IOC maintainers | [Local IOC data](iocs/README.md) | [Local IOC data](iocs/README.md) |
 
-The beginner manuals include commands to group and review CAUTION findings without executing target code, inspect all coverage actions, and read timing partitions, slow-step and slow-activity records. The illustrated guides describe v0.1.27; older PNGs are labeled historical. The [PC pre-push procedure](docs/pre-push-test-procedure-ja.md) keeps synthetic artifacts under `reports/`, validates all eleven required JSON files as UTF-8, and checks publication candidates without reading known secret-file bodies. The [October metadata validation record](docs/python-metadata-review-20261008-ja.md) covers the earlier fixes and repository self-scan.
+The beginner manuals include commands to group and review CAUTION findings without executing target code, inspect all coverage actions, and read timing partitions, slow-step and slow-activity records. The illustrated guides describe v0.1.27; older PNGs are labeled historical. The [PC pre-push procedure](docs/pre-push-test-procedure-ja.md) keeps synthetic artifacts under `reports/`, validates all twelve required JSON files as UTF-8, and checks publication candidates without reading known secret-file bodies. The [October metadata validation record](docs/python-metadata-review-20261008-ja.md) covers the earlier fixes and repository self-scan.
 
 ## Usage
 
@@ -253,6 +253,8 @@ The scanner uses a small built-in IOC baseline plus optional local JSON files un
 These files are offline data only; the scanner does not fetch or refresh IOC data from the internet.
 
 The current local baseline includes manually reviewed indicators for Axios/plain-crypto-js, GlassWorm/GlassWASM/OpenVSX, recent AsyncAPI/Jscrambler/Injective and related npm incidents, Python hook campaigns, compromised GitHub Action refs, selected C2 or persistence markers, a bounded Node.js runtime advisory set (official Critical releases from 2020 onward plus the maintained recent-High window), and the fixed 2026-08 Keyv ChainDrop campaign snapshot.
+
+The 2026-12-16 review rechecks all six general datasets against their documented sources (Socket pages could not be re-read and keep their November basis) and adds 13 exact PyPI pairs from two OpenSSF campaigns, five Claude Code tampered-build hashes matched by path-bounded artifact hash, and one wfx-loot stealer hash with two context-limited markers. See the [December source ledger](docs/ioc-maintenance-20261216-ja.md).
 
 The 2026-11-07 review adds eight exact npm/PyPI malware versions and four October Node.js High advisories, including the Brotli decoder CVE. The [November source ledger](docs/ioc-maintenance-20261107-ja.md) records current corroboration and the provenance of retained historical indicators.
 

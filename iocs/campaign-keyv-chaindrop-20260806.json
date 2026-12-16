@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1",
   "campaignId": "keyv-chaindrop-2026-08",
-  "lastReviewed": "2026-11-07",
+  "lastReviewed": "2026-12-16",
   "reviewAfterDays": 30,
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
   "sourceUrls": [
     "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
     "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack"
   ],
-  "reviewNotes": "Rechecked all 443 names and 2235 exact pairs against 443 current non-withdrawn OSV malware records and corroborated all three payload hashes. Four markers and one Git ref retain their approved snapshot provenance. The canonical digest and original artifact/CSV reviewStatus fields are preserved.",
+  "reviewNotes": "Rechecked all 443 names and 2235 exact pairs against 443 current non-withdrawn OSV malware records on December 16 and corroborated all three payload hashes in OSV and the re-read Aikido report, together with the published contract. Four markers and one Git ref retain their approved snapshot provenance. The canonical digest and original artifact/CSV reviewStatus fields are preserved.",
   "sourceSet": [
     {
       "name": "user-provided-Keyv-ChainDrop-NonDestructive-Check-v1.2.2.bat",

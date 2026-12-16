@@ -73,7 +73,8 @@ $requiredJsonPaths = @(
   '.\tests\samples\manifest.json',
   '.\docs\ioc-maintenance-20261006-evidence.json',
   '.\docs\node-http2shell-20261116-evidence.json',
-  '.\docs\node-20261209-evidence.json'
+  '.\docs\node-20261209-evidence.json',
+  '.\docs\ioc-maintenance-20261216-evidence.json'
 )
 foreach ($relativePath in $requiredJsonPaths) {
   try {
@@ -91,6 +92,7 @@ $regressionPaths = @(
   '.\tests\Test-SecurityBoundaryRegressions.ps1',
   '.\tests\Test-SecurityUpdate20261006.ps1',
   '.\tests\Test-IocMaintenance.ps1',
+  '.\tests\Test-IocReview20261216.ps1',
   '.\tests\Test-Http2ShellAudit.ps1',
   '.\tests\Test-PythonMetadataRegressions.ps1',
   '.\tests\Test-StaticTriageRegressions.ps1',
