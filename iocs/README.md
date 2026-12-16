@@ -53,9 +53,11 @@ An exact installed-package or structurally parsed lockfile match is `DANGER`. A 
 
 The snapshot records the SHA-256 of the supplied BAT and report. The 2026-08-14 review confirmed Aikido's 16 explicitly listed package families and three payload hashes. On 2026-10-06, all 443 names and 2,235 exact pairs were independently corroborated in non-withdrawn OSV malware records; the pair-to-advisory mapping is in the evidence record. Aikido's aggregate of at least 444 packages across 1,381 versions still differs from the supplied snapshot. No speculative count correction or source CSV reconstruction was performed. The original supplied-source `reviewStatus` and hashes remain unchanged, with OSV corroboration recorded separately. The 30-day review window remains in force.
 
-## Current Manual Baseline (reviewed 2026-11-07)
+## Current Manual Baseline (reviewed 2026-12-16)
 
-The [November source ledger](../docs/ioc-maintenance-20261107-ja.md) records the comparison of all seven datasets, including the 2,235 Keyv pairs against current OSV records. This refresh adds eight exact versions for `@cherrydotfun/miniapp-sdk` and `filipt`.
+The [December source ledger](../docs/ioc-maintenance-20261216-ja.md) records the complete comparison of the six general datasets on 2026-12-16 and its limits: Socket pages returned a site challenge, so their items keep the November basis. It adds 13 exact pairs for nine PyPI packages from two OpenSSF campaigns, five Claude Code tampered-build hashes, one wfx-loot stealer hash and two context-limited wfx-loot markers. The Node.js data was reviewed separately on the same day ([December Node record](../docs/node-20261209-ja.md)).
+
+Earlier: the [November source ledger](../docs/ioc-maintenance-20261107-ja.md) records the comparison of all seven datasets, including the 2,235 Keyv pairs against current OSV records. This refresh adds eight exact versions for `@cherrydotfun/miniapp-sdk` and `filipt`.
 
 The bounded baseline includes manually reviewed public vendor and security-research reporting for:
 

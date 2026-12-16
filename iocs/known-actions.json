@@ -1,8 +1,8 @@
 {
   "schemaVersion": "0.1.23",
-  "lastUpdated": "2026-11-07",
-  "sourceSet": "curated-codfish-mini-shai-hulud-and-actions-advisory-review-20261107",
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
+  "lastUpdated": "2026-12-16",
+  "sourceSet": "curated-codfish-mini-shai-hulud-and-actions-advisory-review-20261216",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
   "followupReviewRecord": "docs/ioc-confidence-20261116-ja.md",
   "sourceUrls": [
     "https://api.github.com/advisories?ecosystem=actions&type=malware",
@@ -11,8 +11,8 @@
     "https://socket.dev/blog/mini-shai-hulud-actions",
     "https://github.com/advisories/GHSA-2qvg-qr73-mqxp"
   ],
-  "scope": "Curated immutable known-bad commits, historically affected mutable refs, and bounded CVE reference-version advisories. The current public Actions delta covers 2026-10-07 through 2026-11-07.",
-  "reviewNotes": "Historical tags and three malicious commits were corroborated with primary reports on November 9. Two authenticated tag queries returned Repository access blocked (tos); the remaining 13 were not queried after the repeated failure. Current targets remain unverified and historical refs retain WARN. The November 7 corpus review date is unchanged.",
+  "scope": "Curated immutable known-bad commits, historically affected mutable refs, and bounded CVE reference-version advisories. The current public Actions delta covers 2026-10-07 through 2026-12-16.",
+  "reviewNotes": "On December 16 the codfish primary report (hash and both malicious commits) and the conflibot advisory were re-read; the Socket Mini Shai-Hulud page returned a site challenge, so the actions-cool commit and ref keep their November basis. The OSV GitHub Actions delta from November 7 to December 16 has eight vulnerability advisories and no malware; none is incident-linked, so none was added. Tag targets were not queried and remain unverified.",
   "supplementLastReviewed": "2026-10-06",
   "supplementScope": "S09 bad commit/historical ref and S10 reference-version advisory, included in the complete bounded dataset review recorded above.",
   "expiresAfterDays": 30,

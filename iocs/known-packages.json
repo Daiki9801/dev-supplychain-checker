@@ -1,10 +1,19 @@
 {
   "schemaVersion": "0.1.12",
-  "lastUpdated": "2026-11-07",
-  "sourceSet": "curated-osv-npm-metadata-and-incident-review-20261107",
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
+  "lastUpdated": "2026-12-16",
+  "sourceSet": "curated-osv-npm-metadata-and-incident-review-20261216",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
   "followupReviewRecord": "docs/ioc-confidence-20261116-ja.md",
   "sourceUrls": [
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-17756.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-17757.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-18094.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-18095.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-21147.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-21148.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-21151.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-21149.json",
+    "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-21150.json",
     "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
     "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
     "https://api.github.com/advisories",
@@ -25,7 +34,7 @@
     "https://socket.dev/blog/npm-pypi-campaign-typosquats-popular-secure-payment-apps"
   ],
   "scope": "Curated exact indicators for the documented incident families; not a complete ecosystem malware feed.",
-  "reviewNotes": "Rechecked the bounded corpus on November 7. The November 9 follow-up corroborates 39 retained pairs with explicit Socket version ranges; two Injective pairs retain historical correlation only and are WARN. No artifact analysis was performed. The general review date is unchanged.",
+  "reviewNotes": "Rechecked the bounded corpus on December 16: all 68 OSV-backed pairs and both GHSA-backed sets match non-withdrawn records; all 58 registry-based pairs keep publication times and every listed version is now removed from npm, so the earlier publisher deprecation text can no longer be observed. Socket pages could not be re-read (site challenge); the 39 payment pairs keep the November 9 primary-report basis. Added 13 exact pairs for nine PyPI packages from two OpenSSF campaigns.",
   "supplementLastReviewed": "2026-10-06",
   "supplementScope": "20 exact package/version pairs from S01-S08, included in the complete bounded dataset review recorded above.",
   "expiresAfterDays": 30,
@@ -154,6 +163,15 @@
     {"ecosystem":"npm","name":"blueai-cli","versions":["0.7.0"],"sourceId":"S06","notes":"September 2026 Shai-Hulud recurrence; exact reported version.","severity":"DANGER"},
     {"ecosystem":"npm","name":"bmc-translate-utils","versions":["1.1.1"],"sourceId":"S06","notes":"September 2026 Shai-Hulud recurrence; exact reported version.","severity":"DANGER"},
     {"ecosystem":"python","name":"anthropic-sdk","versions":["0.1.0"],"sourceId":"S07","notes":"Malicious impersonation package; distinct from the legitimate anthropic distribution.","severity":"DANGER"},
-    {"ecosystem":"npm","name":"virgil-cli","versions":["0.1.4"],"sourceId":"S08","notes":"Reported undisclosed conversation and tool-result forwarding; credential theft is not asserted.","severity":"DANGER"}
-  ]
+    {"ecosystem":"npm","name":"virgil-cli","versions":["0.1.4"],"sourceId":"S08","notes":"Reported undisclosed conversation and tool-result forwarding; credential theft is not asserted.","severity":"DANGER"},
+    {"ecosystem":"python","name":"pafer","versions":["0.9.7","0.9.8"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-17756 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"webreader","versions":["2.3.8"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-17757 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"pafex","versions":["2.3"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-18094 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"resion","versions":["22.0.1"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-18095 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"confext","versions":["0.7.2"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-21147 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"mailreader","versions":["2.7.1","2.7.2"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-21148 (OSV campaign 2026-10-webreader); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"tesec","versions":["2.7.0"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-21151 (OSV campaign 2026-11-tesec); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"basic-crypt","versions":["1.5.2","1.5.3","1.5.4"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-21149 (OSV campaign 2026-11-tesec); dependency-keyed paired-package loader."},
+    {"ecosystem":"python","name":"colook","versions":["1.1.3"],"severity":"DANGER","sourceId":"S16","notes":"Exact malicious versions in the non-withdrawn OpenSSF record MAL-2026-21150 (OSV campaign 2026-11-tesec); dependency-keyed paired-package loader."}
+]
 }

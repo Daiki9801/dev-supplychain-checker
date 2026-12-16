@@ -1,10 +1,13 @@
 {
   "schemaVersion": "0.1.12",
-  "lastUpdated": "2026-11-07",
-  "sourceSet": "curated-exact-hash-and-historical-path-review-20261107",
-  "reviewRecord": "docs/ioc-maintenance-20261107-ja.md",
-  "reviewNotes": "Compared all 27 entries with current public sources and the approved historical baseline. The 16 supplement hashes, three Jscrambler hashes (including setup.js in OSV), and one codfish hash have direct source corroboration. Six older hashes and the persistence filename retain historical provenance. Artifact binaries were not retrieved.",
+  "lastUpdated": "2026-12-16",
+  "sourceSet": "curated-exact-hash-and-historical-path-review-20261216",
+  "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
+  "reviewNotes": "Compared all 27 retained entries on December 16. Trinitite (8), MemTensor (4), Shai-Hulud (1), Jscrambler intro.js and Windows payload, and codfish hashes were re-read on their primary pages; Jscrambler setup.js is in OSV. The three GlassWorm theme hashes keep the November review basis because Socket pages returned a site challenge. Six older hashes and the persistence filename retain historical provenance. Added five Claude Code tampered-build hashes and one wfx-loot stealer hash. Artifact binaries were not retrieved.",
   "sourceUrls": [
+    "https://cursor.com/blog/claude-code-extension-security-notice",
+    "https://www.stepsecurity.io/blog/claude-code-extension-trojanized",
+    "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
     "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
     "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
     "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack",
@@ -52,6 +55,12 @@
     { "pathPattern": "\\\\node_modules\\\\jscrambler\\\\(?:dist\\\\)?intro\\.js$", "sha256": "a41a523ef9517aab37ed6eea0ec881821bdcb7aefcb5c5f603adc7907f868c86", "severity": "DANGER", "notes": "Jscrambler malicious intro.js hash; the public report places this container in dist/." },
     { "pathPattern": "\\\\node_modules\\\\jscrambler\\\\package\\.json$", "sha256": "bba32ddeab075a5e5015eec50f5d2af364c95b848732c714aea6b6baf78f49f0", "severity": "DANGER", "notes": "Jscrambler malicious package.json hash." },
     { "pathPattern": "\\\\node_modules\\\\jscrambler\\\\.*\\.(exe|dll|node)$", "sha256": "b7ca95d1b23c8e67416a25cedf741de0917c2096bbc9d24649eea7853d054903", "severity": "DANGER", "notes": "Jscrambler malicious Windows payload hash." },
-    { "pathPattern": "\\\\\\.github\\\\actions\\\\.*\\.(js|cjs|mjs)$", "sha256": "9f93d77d32833a515bc406c46da477142bb1ac2babeecb6aa42f98669a6db015", "severity": "DANGER", "notes": "Vendored codfish semantic-release action payload hash." }
-  ]
+    { "pathPattern": "\\\\\\.github\\\\actions\\\\.*\\.(js|cjs|mjs)$", "sha256": "9f93d77d32833a515bc406c46da477142bb1ac2babeecb6aa42f98669a6db015", "severity": "DANGER", "notes": "Vendored codfish semantic-release action payload hash." },
+    {"pathPattern": "(?i)[\\\\/]anthropic\\.claude-code-2\\.1\\.31[23](?:-[^\\\\/]*)?[\\\\/]extension\\.js$", "sha256": "ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15", "severity": "DANGER", "ownerCheck": "IdeExtensions", "artifactRole": "ide-payload", "sourceId": "S14", "ruleId": "ioc-20261216-h01", "notes": "Malicious extension.js common to 2.1.312 and 2.1.313 (darwin-arm64, win32-x64). Claude Code VS Code extension build tampered on the Cursor marketplace cache (2026-10-29); hash reported identically by Cursor and StepSecurity. Identity and version alone are not sufficient."},
+    {"pathPattern": "(?i)anthropic\\.claude-code-2\\.1\\.31[23][^\\\\/]*\\.vsix$", "sha256": "fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364", "severity": "DANGER", "ownerCheck": "IdeExtensions", "artifactRole": "ide-archive", "sourceId": "S14", "ruleId": "ioc-20261216-h02", "notes": "Modified VSIX 2.1.312 darwin-arm64. Claude Code VS Code extension build tampered on the Cursor marketplace cache (2026-10-29); hash reported identically by Cursor and StepSecurity. Identity and version alone are not sufficient."},
+    {"pathPattern": "(?i)anthropic\\.claude-code-2\\.1\\.31[23][^\\\\/]*\\.vsix$", "sha256": "3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081", "severity": "DANGER", "ownerCheck": "IdeExtensions", "artifactRole": "ide-archive", "sourceId": "S14", "ruleId": "ioc-20261216-h03", "notes": "Modified VSIX 2.1.312 win32-x64. Claude Code VS Code extension build tampered on the Cursor marketplace cache (2026-10-29); hash reported identically by Cursor and StepSecurity. Identity and version alone are not sufficient."},
+    {"pathPattern": "(?i)anthropic\\.claude-code-2\\.1\\.31[23][^\\\\/]*\\.vsix$", "sha256": "80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c", "severity": "DANGER", "ownerCheck": "IdeExtensions", "artifactRole": "ide-archive", "sourceId": "S14", "ruleId": "ioc-20261216-h04", "notes": "Modified VSIX 2.1.313 darwin-arm64. Claude Code VS Code extension build tampered on the Cursor marketplace cache (2026-10-29); hash reported identically by Cursor and StepSecurity. Identity and version alone are not sufficient."},
+    {"pathPattern": "(?i)anthropic\\.claude-code-2\\.1\\.31[23][^\\\\/]*\\.vsix$", "sha256": "6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731", "severity": "DANGER", "ownerCheck": "IdeExtensions", "artifactRole": "ide-archive", "sourceId": "S14", "ruleId": "ioc-20261216-h05", "notes": "Modified VSIX 2.1.313 win32-x64. Claude Code VS Code extension build tampered on the Cursor marketplace cache (2026-10-29); hash reported identically by Cursor and StepSecurity. Identity and version alone are not sufficient."},
+    {"pathPattern": "(?i)(?:^|[\\\\/])\\.ci-[^\\\\/]{1,64}\\.sh$", "sha256": "89695abb392d5cfd4972672961e644bb46baa98aa1ed7173c2a2816c762735cf", "severity": "DANGER", "ownerCheck": "LifecycleScripts", "artifactRole": "ci-stealer-script", "sourceId": "S15", "ruleId": "ioc-20261216-h06", "notes": "wfx-loot CI secret stealer script hash reported by Aikido (2026-11-12)."}
+]
 }

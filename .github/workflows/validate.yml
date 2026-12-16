@@ -135,6 +135,11 @@ jobs:
         run: |
           .\tests\Test-IocMaintenance.ps1
 
+      - name: Check December 2026 IOC review regressions
+        shell: powershell
+        run: |
+          .\tests\Test-IocReview20261216.ps1
+
       - name: Check Python metadata and binary classification regressions
         shell: powershell
         run: |
@@ -170,7 +175,8 @@ jobs:
             '.\tests\samples\manifest.json',
             '.\docs\ioc-maintenance-20261006-evidence.json',
             '.\docs\node-http2shell-20261116-evidence.json',
-            '.\docs\node-20261209-evidence.json'
+            '.\docs\node-20261209-evidence.json',
+            '.\docs\ioc-maintenance-20261216-evidence.json'
           )
           foreach ($relativePath in $requiredJsonPaths) {
             try {

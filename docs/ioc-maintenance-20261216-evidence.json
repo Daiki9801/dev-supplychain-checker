@@ -1,0 +1,4246 @@
+{
+  "reviewedOn": "2026-12-16",
+  "scope": "Complete bounded comparison of the six general IOC datasets with their documented sources plus reviewed additions; not an ecosystem-wide import or live threat feed. No artifact or binary was downloaded or executed.",
+  "requests": {
+    "directFetches": 550,
+    "fetchToolPages": 26,
+    "selfImposedLimit": 700,
+    "networkAllowlistChange": "www.aikido.dev, socket.dev, safedep.io, afine.com, cursor.com and www.stepsecurity.io were added to the personal Default cloud environment with the owner's approval on 2026-12-16"
+  },
+  "osv": {
+    "recordsFetched": 491,
+    "recordsOk": 490,
+    "pairsVerified": 2309,
+    "withdrawn": 0,
+    "mismatches": 0,
+    "modifiedSince20261107": [
+      [
+        "MAL-2026-18580",
+        "2026-11-08T10:15:04.135559049Z",
+        "Malicious code in filipt (PyPI)"
+      ],
+      [
+        "MAL-2026-10165",
+        "2026-11-09T22:30:04.887595456Z",
+        "Malicious code in @injectivelabs/sdk-ts (npm)"
+      ]
+    ],
+    "digestEcosystemIdModifiedBodySha256": "42b1cae14232c98e332178946e73754817c03560cfd8193333e9dc616db99962",
+    "notInOsvBucket": [
+      "GHSA-q8jp-gq6p-hwpx (verified on the GitHub advisory page instead)"
+    ]
+  },
+  "npmRegistry": {
+    "packagesFetched": 31,
+    "pairsChecked": 58,
+    "allPublishTimesPresent": true,
+    "listedVersionsCurrentlyRemoved": 58,
+    "note": "All 58 registry-based pairs (15 publisher-compromise, 41 historical, 2 GHSA) are removed from npm; Injective packages were updated around 2026-12-09 and the earlier deprecation text is no longer observable."
+  },
+  "githubActionsDelta": {
+    "window": "2026-11-07..2026-12-16",
+    "records": 8,
+    "malware": 0,
+    "notAdded": [
+      "GHSA-q5pw-pp6j-mvfc (Samsung/CredSweeper, HIGH, not incident-linked)",
+      "seven compose-lint advisories (MODERATE/LOW)"
+    ]
+  },
+  "primaryPages": {
+    "directChecks": {
+      "https://www.aikido.dev/blog/popular-code-generator-for-tanstack-query-hit-by-supply-chain-worm": [
+        [
+          "8e5d1af68ca340ae0c6e8132cb00c686ec2d60502c1994d94ce353d1472ad5a3",
+          "FOUND",
+          ""
+        ],
+        [
+          "b49afb7dba04cd99b357ce7c652c823a3707f28e130bd5c6645851a7adc030d6",
+          "FOUND",
+          ""
+        ],
+        [
+          "59370c67b54a0ccaedd265e2356f04540b2fba1e1845300ef6de4d5437d99380",
+          "FOUND",
+          ""
+        ],
+        [
+          "778d6f0058045d6a2ab9a7e1d3e3be8e7e6b4d9cc217d13949bf1dfbab759a7c",
+          "FOUND",
+          ""
+        ],
+        [
+          "b24d121667f21f492cb9db34fbfd515d5922a8dd30b9c45215c7220abbb10ca8",
+          "FOUND",
+          ""
+        ],
+        [
+          "e1f1162ece9a6e6ea21a20399cbf31c563a8149d433a68711f4223870c203d5a",
+          "FOUND",
+          ""
+        ],
+        [
+          "b6012b2ff87f08f93ee53921c48db907ddbcf5461b03bb988083b01a36886237",
+          "FOUND",
+          ""
+        ],
+        [
+          "709af2fdeb50324229e94c44c679a0fab18bd8e17d3864405989c526cbb63ad8",
+          "FOUND",
+          ""
+        ]
+      ],
+      "https://www.aikido.dev/blog/shai-hulud-npm-resurfaces": [
+        [
+          "e37e3ddeeaaa9e0c4fdbcb829b4895a6521031c80053fc436625b61e6ee5b1a6",
+          "FOUND",
+          ""
+        ],
+        [
+          "feishu-docx-mcp 0.3.2",
+          "NAME",
+          "vers 1/1"
+        ],
+        [
+          "bmc-i18n-extract-cli 1.1.1",
+          "NAME",
+          "vers 1/1"
+        ],
+        [
+          "blueai-cli 0.7.0",
+          "NAME",
+          "vers 1/1"
+        ],
+        [
+          "bmc-translate-utils 1.1.1",
+          "NAME",
+          "vers 1/1"
+        ]
+      ],
+      "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets": [
+        [
+          "9f93d77d32833a515bc406c46da477142bb1ac2babeecb6aa42f98669a6db015",
+          "FOUND",
+          ""
+        ],
+        [
+          "5792aba0e2180b9b80b77644370a6889d5817456",
+          "FOUND",
+          ""
+        ],
+        [
+          "bcb6b1d409144318e8fad2171d6fe06d02299d1a",
+          "FOUND",
+          ""
+        ]
+      ],
+      "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack": [
+        [
+          "54dc7ea54a1317cca0e890a2770630cf7fa6c97813e0cb9d2caa93012b350668",
+          "FOUND",
+          ""
+        ],
+        [
+          "fd3ca4007b225fdf8de7af4345a19179d5efa8c4bb9205f88cda806e5684b1eb",
+          "FOUND",
+          ""
+        ],
+        [
+          "9fc2570b7cef51c1b8df116d144d11ff4096357be7d2c4c6367cfc2509cf1bcc",
+          "FOUND",
+          ""
+        ],
+        [
+          "eth-mainnet[.]nodereal[.]io",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "0xE1f2395ee43e45A1556EC6438a88c31B83493103",
+          "FOUND",
+          ""
+        ]
+      ],
+      "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode": [
+        [
+          "sfrclak[.]com",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "dodod[.]lat",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "npm-cache[.]com",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "specstudio.code-wakatime-activity-tracker",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "floktokbok.autoimport",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "outsidestormcommand.monochromator-theme",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "keyacrosslaud.auto-loop-for-antigravity",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "krundoven.ironplc-fast-hub",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "boulderzitunnel.vscode-buddies",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "cubedivervolt.html-code-validate",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "winnerdomain17.version-lens-tool",
+          "NOT FOUND",
+          ""
+        ]
+      ],
+      "https://safedep.io/blog/memtensor-sckit-worm-npm-pypi": [
+        [
+          "56cd3416d2ec2aa7e7cec2a06010cf0b58eb09c0a5486809df52afeaca8f14be",
+          "FOUND",
+          ""
+        ],
+        [
+          "d6b3e77c36ee8017c9bf30d1da7218ec0ea843768d313eb8e35845c8a9b38a26",
+          "FOUND",
+          ""
+        ],
+        [
+          "16de381deb978744535b10f68fe15165251374b86eef18ffc2c47f61ea673047",
+          "FOUND",
+          ""
+        ],
+        [
+          "f7c4014e284f3d56c452b8b222a287c54f73dc4a40a7e022e765ac8376362947",
+          "FOUND",
+          ""
+        ]
+      ],
+      "https://safedep.io/blog/jscrambler-npm-supply-chain-compromise": [
+        [
+          "a742de963f14a92d24ebcbc7b44ac867e23a20d31d1b0094a13a4f83287f4e60",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "a41a523ef9517aab37ed6eea0ec881821bdcb7aefcb5c5f603adc7907f868c86",
+          "FOUND",
+          ""
+        ],
+        [
+          "bba32ddeab075a5e5015eec50f5d2af364c95b848732c714aea6b6baf78f49f0",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "b7ca95d1b23c8e67416a25cedf741de0917c2096bbc9d24649eea7853d054903",
+          "FOUND",
+          ""
+        ]
+      ],
+      "https://afine.com/blogs/hunting-glassworm-open-source-detection-for-invisible-supply-chain-payloads": [
+        [
+          "specstudio.code-wakatime-activity-tracker",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "floktokbok.autoimport",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "outsidestormcommand.monochromator-theme",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "keyacrosslaud.auto-loop-for-antigravity",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "krundoven.ironplc-fast-hub",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "boulderzitunnel.vscode-buddies",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "cubedivervolt.html-code-validate",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "winnerdomain17.version-lens-tool",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "sfrclak[.]com",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "dodod[.]lat",
+          "NOT FOUND",
+          ""
+        ],
+        [
+          "npm-cache[.]com",
+          "NOT FOUND",
+          ""
+        ]
+      ]
+    },
+    "unreachable": [
+      {
+        "url": "https://socket.dev/blog/glassworm-vscode-themes",
+        "reason": "site JavaScript challenge (HTTP 403) from the container; fetch tool could not resolve the host"
+      },
+      {
+        "url": "https://socket.dev/blog/glassworm-loader-hits-open-vsx-via-suspected-developer-account-compromise",
+        "reason": "site JavaScript challenge (HTTP 403)"
+      },
+      {
+        "url": "https://socket.dev/blog/mini-shai-hulud-actions",
+        "reason": "site JavaScript challenge (HTTP 403)"
+      },
+      {
+        "url": "https://socket.dev/blog/npm-pypi-campaign-typosquats-popular-secure-payment-apps",
+        "reason": "site JavaScript challenge (HTTP 403)"
+      },
+      {
+        "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-cursor-marketplace-claude-code-extension-t/",
+        "reason": "host not in the network allowlist (not requested)"
+      },
+      {
+        "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+        "reason": "host not in the network allowlist (not requested); OSV records used instead"
+      },
+      {
+        "url": "https://dev.to/mag_solutions_ai/nine-pypi-packages-one-loader-campaign-and-a-trending-ai-model-name-with-no-official-package-at-dg6",
+        "reason": "host not in the network allowlist (not requested); OSV records used instead"
+      },
+      {
+        "url": "https://www.air.security/blog-posts/ai-hulud",
+        "reason": "host not in the network allowlist (not requested; phase 3)"
+      },
+      {
+        "url": "https://discuss.hashicorp.com/c/security/52",
+        "reason": "host not in the network allowlist (not requested; documentation only)"
+      }
+    ],
+    "defangedNote": "Hostnames in the checklist are written with [.] so this ledger is not itself a domain indicator."
+  },
+  "additions": {
+    "packages": {
+      "sourceId": "S16",
+      "basis": "non-withdrawn OpenSSF malicious-packages records in OSV PyPI/all.zip",
+      "pairs": 13,
+      "campaigns": {
+        "2026-10-webreader": [
+          "pafer",
+          "webreader",
+          "pafex",
+          "resion",
+          "confext",
+          "mailreader"
+        ],
+        "2026-11-tesec": [
+          "tesec",
+          "basic-crypt",
+          "colook"
+        ]
+      }
+    },
+    "files": {
+      "S14": "five Claude Code tampered-build hashes (extension.js and four VSIX) identical on cursor.com and stepsecurity.io",
+      "S15": "wfx-loot stealer script hash from the Aikido report"
+    },
+    "patterns": {
+      "S15": [
+        "wfx_loot_workflow_exfil_env_marker",
+        "wfx_loot_campaign_token_marker"
+      ]
+    }
+  },
+  "deferred": [
+    "OSV campaign 2026-10-voice-synthesis-profiles (over 100 loader packages from 2026-10-21 to 2026-11-27, including four Qwen-TTS-named packages): inclusion scope awaits a policy decision",
+    "known-extensions floktokbok.autoimport: the AFINE list names floktokbok.autoimport-smart-tool; the retained ID needs source review",
+    "Claude Code host artifacts (~/.config/smt.cmd, Startup sysmon.cmd and others) are not added; they belong to user-profile/endpoint scopes"
+  ],
+  "sources": [
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-16475.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "365015eec2aeebd82a3c27c7e2ebd34b63b532b23e0bf8ddd47e3987a1443736",
+      "bytes": 9334
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-6927.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "67a0f6d9b730fd7fe0f3cb1d9c505376720cf7069ab201450fc0c3719c28446b",
+      "bytes": 5036
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-2144.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "5b054d3d8b30c663ef855fcb827dbf40ecff9ae7a23efd0107ae1385142ad925",
+      "bytes": 6263
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-6928.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "786e6bd86838ec8fc4e7c903ac001f19c4c6e6b73c45d57c1638c42cc275014d",
+      "bytes": 4877
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-6926.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "e759fdf9e371b62894504e3c9e0d09acf8fd41853c24370dc6d78cb7954065be",
+      "bytes": 4883
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-6929.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "65a071bf9ebd133de0684237ba4f2a23b69cf8a8de44d8c73f9044908876ab95",
+      "bytes": 4832
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-17472.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "9d2b25d2bac5ef57005d7886e232a4c19c2cf8dcc50c472c82002bc8a2af67af",
+      "bytes": 5362
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/MAL-2026-18580.json",
+      "retrievedAtUtc": "2026-12-16T04:48:13Z",
+      "status": 200,
+      "sha256": "bc548c7dd408fb13ec9f74ff0ae89ea6222aabf4f9cc9af3971ae75e154505f4",
+      "bytes": 5653
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/GHSA-q8jp-gq6p-hwpx.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 404,
+      "sha256": "5416bcf95f85b0f4ba3ec7f99bb01707e776b681c3dacbb5ecf6c87fad5e1d00",
+      "bytes": 212
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2025-190636.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "144dc434cc9054c45d141fefea62ae7455a741d4afccf5b9fcba5ee291132726",
+      "bytes": 7717
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2025-190643.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "9d98e5f1669432a333daeead4950606b50a0f9e029fd9af072fc04159f3c5ca6",
+      "bytes": 7832
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2025-190656.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "defea13c7c54c20b5577d96187600b27786729e0b4ff418c669b72eb681aa978",
+      "bytes": 6942
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10165.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "08cb3111dd1eb8c1d53d97df1f57a74bdff8cba75d9787e725fc3bc40b1bfecc",
+      "bytes": 7078
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10166.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "865fa095fb02d065212fc2ffe7c7caa1f6da60c6a6f7667fc690753eea7fcd0c",
+      "bytes": 3116
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10167.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "b1819dfa4fbcadf064ec15ead1d2afb5af3e617a9e2b0706a680221336795bba",
+      "bytes": 2892
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2025-190657.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "63e08b9b498d58ad3ad0f95d3077af3d24b828b11d51114d75f28ed86f6c5d2b",
+      "bytes": 7502
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10168.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "c4fac9b5012e59450c4e95e8cea6a585706e7549b9ed9ebe16d0c2b549341a61",
+      "bytes": 2993
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10169.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "aea988b9ab40948f4a8acc6c78a1a2b88e382e94239c68b8af44cb36a2ee9ea7",
+      "bytes": 2973
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10172.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "23a8c7ba86eb6674d21b371a4032d16aff42eb02525065660e83561a3991614c",
+      "bytes": 2982
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10171.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "0b368b21e68820713138af229c11867aebc89bd1fbff60de05d4f25198b7fc77",
+      "bytes": 3159
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10173.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "a6448a37b213f3cf0bfd6732b68bfc61f2b92135cd018c02326bd544720809fd",
+      "bytes": 3074
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10538.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "048271032f86e1971eedc5d7c968059c4ff1e3fcd071f589e216e6e96fb71165",
+      "bytes": 3210
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10187.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "1d5af880e897fa2f8ba45c6d1883efd0d16bdaf059a5cf5de5fb10ff3507c2a0",
+      "bytes": 7878
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10170.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "6be4aa6798b7ae805f981410f6bd30bb40e74eb176da138129f4c509a64f76f1",
+      "bytes": 2874
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10542.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "414064fa5de4fc047f59e7596967429243f5ed03c50fdbc2202eb87f039609a7",
+      "bytes": 3270
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10543.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "963d76d273bb8f65fd95107968e7444bcae0771397bd7f0e273812cf9ed57b64",
+      "bytes": 3223
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10673.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "d6bdfe0fe2e851e900325ed8ac9a9259e6093244bed36ada876b51764c5a50c3",
+      "bytes": 2796
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10674.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "f2d192c692d52ec5929c3245e89ab042eaac74c7a7d89e9e8d1ed49dc231e2ae",
+      "bytes": 2927
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-10544.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "0b4cb7aea9f21f7f9b56bff7539a337e4cda8f5b8a24209ae1ec6d18bd2ffa7d",
+      "bytes": 2908
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11523.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "368fcc482df823f3310710f7ceabb3c007fefdfd651b0889f4ac910aed5cd9a7",
+      "bytes": 7540
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11524.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "59374221ed47c2dca4a09c034a366f0c6369a2a2569daad675b09df312182daf",
+      "bytes": 7249
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11552.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "abd37deb257e1afe9ed3256d5cfe4f74a32ec98b68b1e7ba20d318847eb95d25",
+      "bytes": 6239
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11553.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "5f4f29d5fd59f3f2b420c06b3b124445cd92fd76ba4911682964d8a7698383fb",
+      "bytes": 7423
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11551.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "eef7954b3686635657f17b42f2ffd54a3df9be54b174fcf438dd0add131a22c7",
+      "bytes": 5926
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11554.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "5df2a34834fca86f7932489d1d872db071c26881fd90d8de641eeb483e860707",
+      "bytes": 7083
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11555.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "dde828fc8f7715be80f29372e60d34e311ac12619d8d0b538cbcd100a1b1de2f",
+      "bytes": 7327
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11557.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "edb863dd2614b1468491d80ec2794ecf88990197099dd23c87d171966ef7cba2",
+      "bytes": 7244
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11559.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "7cb96a79496f497416ec8a323842d6d677dbde3ae22190ee4925fd948eaddec9",
+      "bytes": 7093
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11558.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "f3e5653caac482a96934336c0e8898f83f190627262232501e2d2dc1d220ec22",
+      "bytes": 7426
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11556.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "a5fd9ecf5e50ea3680d339147908aa9e1d897a431861bd2402b2e43ca9716a2a",
+      "bytes": 7540
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11560.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "5d897f564d88302d8543af6cd738e1e970c72f02ee137c18b84d0ea80273bace",
+      "bytes": 6840
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11562.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "84aa947d2c58efd85240f77da1fc1cf847a99484301bce8766d570db2858a5d3",
+      "bytes": 3354
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11561.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "5c04bce3f6aa9dc20ddb1f9c8da0f1663eb4c4d4725885aada6c3c0cb7090d5f",
+      "bytes": 6969
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11563.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "9fd9fdb022ec0545d84ea2ab2241d0e6c6ce5c96c333d60ec81a4e62dcca5116",
+      "bytes": 3324
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11565.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "cd428ff6dc731a4e8b8919ceb50c1c2bd87a60c857c66fe5fef52332417cd186",
+      "bytes": 6967
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11566.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "1ff30c718463e4efcb2c8f70097489fbab2cf6d04c893c39e710f2e46b7a85bc",
+      "bytes": 6996
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11567.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "45e40251a2e28441c65cfe31309aa8bb3cf7efa9f3c8fe368bc0f7eacb063dc8",
+      "bytes": 6928
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11564.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "fd5a80d379afa6f7127c04f7274137c7ac81e0e5f91aaf3c1003c0f8c7fdd09e",
+      "bytes": 19781
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11570.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "954ee7f10aae341d943c33410eeb4105a874ca663d9765415c6eb0688177803e",
+      "bytes": 7068
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11569.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "83f09a2e29eae20cd7d1c123e3f809c3c82b633045d7d7e286c2029183d12be3",
+      "bytes": 6939
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11571.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "d5bc78eaa58a4818ef9fb7bbff3d24ed1fb70a54db31bb2288c66e30cd48106e",
+      "bytes": 6980
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11574.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "a29ac51a4ce728fd1d049b7ee72dc06460ac0a2636686de8930b88176e726954",
+      "bytes": 6866
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11572.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "b5f48758a9b456ef3e2d641cf50f50e4de84e882bd318e78471472a8dfe7a326",
+      "bytes": 6860
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11577.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "2e1c83c1c5c8a13aa977fdcda115f2291cd6494cc4aadfb32c2c977c7c27b8c0",
+      "bytes": 6590
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11575.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "c8e93c038e34a23fc084e4b4da17a7ba6456149e4ed2420d2aeccefd39bbeefa",
+      "bytes": 6850
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11573.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "c3b3635396d37881260d03b75da7b5c02b122c23809915c21c3ed801a6b1977d",
+      "bytes": 7252
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11579.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "576bd9d7768cb4610dcb7fe897e477548585ca6c7de815fa2b58a76b6dc7c67c",
+      "bytes": 6776
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11576.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "ec7508d42c3a115ce1dc8d05bbe0b5c47f93763b7ad4e902acfbb43e345a8c02",
+      "bytes": 7053
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11580.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "dc60db6e7e33f80d08d39dff524b1e9ab6043425447ff9416eb890d7ce8acc12",
+      "bytes": 7216
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11584.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "697ece1c28bba290fbca3026ef1e0de4bac6c9e902e34821981e24f641f2a53e",
+      "bytes": 7351
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11581.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "b81dc1b89530929922b5a5b9ba3ff28f8c33f16ca0fb222450bd62f1c6c17db7",
+      "bytes": 6969
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11585.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "b91bdb26b9417998b9bded9c274a73c278a2815387364ba54ec7e1103e66f577",
+      "bytes": 6991
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11582.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "8029d0220d4c85eb9ff15826e9768e57d4fed26d6d78932024562e9b64d1a81c",
+      "bytes": 6644
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11578.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "29a8c151c3783c2b5c11218f8e562994e639c0f26b65ac00e319e6ee670883c3",
+      "bytes": 6949
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11583.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "6690a3b4f2443a2d06f78c2f05a00939b1dae83a68d09dc4aba94d3bef3a95cc",
+      "bytes": 7126
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11586.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "44efff69b666771533a935aa33098d839d64dfea1c6d6bd4ff3df3d61d4a693a",
+      "bytes": 7105
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11588.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "fdbd5de84600804c6a650b682ec6033b93c5c508059ad68063185025e5e5e4d6",
+      "bytes": 8070
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11587.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "5afa996efa9e75ae4cb4220d2f6e32a7b7115bf64f7180383461a9228df696a3",
+      "bytes": 8202
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11589.json",
+      "retrievedAtUtc": "2026-12-16T04:48:14Z",
+      "status": 200,
+      "sha256": "fbf90764ae099ce978b505bb307eb2fa35b1e9f5038f7e951fa5e7d753913110",
+      "bytes": 7829
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11591.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "6c74afb5bfee3c1f4bb6c9de6a0e04f716e5101d5720706df23372f465286a04",
+      "bytes": 7863
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11590.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "e165722b9438c0895a747a1b26764f021eb64268599f424bec88e4edda9597f3",
+      "bytes": 7766
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11593.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "6c3025e4f39fa7e3b511f7f2ca9e8b5d74b5c87e862e998131c3882235360c2f",
+      "bytes": 7959
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11592.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "98a6e8962b000ad7da598fe076fe7292937d02843ff6676b2db72352dc5a0580",
+      "bytes": 8023
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11595.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "08f8bb4436fb535ea9fa378e9ba7d3664da822415b0769edea35f30f7f897c5b",
+      "bytes": 7951
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11596.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "cd1bf69d55a1399937a44387c5d7b7fd2d599ab6938e069ce9d4ca17ec31e387",
+      "bytes": 7758
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11594.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "fc4a30a9e2392ba3d1840c3734ab328dd5e4cfb5e6c61c9416836cb73b403c6f",
+      "bytes": 8287
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11598.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "22425ace33c7392a52ed6f387406fcdd011bdcf7fb5a17006f59250e0159ace8",
+      "bytes": 7869
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11599.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "9d2723f85e97715cd7ea8e189e9a69a9f7367037a7c868a858d919c038a83b7d",
+      "bytes": 7858
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11597.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "c9a70b982b3b909b516c4fe63a87ad780b8d8ee1272cc3fb69f95e142fe1a768",
+      "bytes": 8048
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11600.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "2e6d6d3ea56b3b55c76ba173ff64e17e23f57c7785fe3adcb34affbc143ba2e3",
+      "bytes": 8009
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11601.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "a2c3c5d04b5fb9bfb1a102b23d5a96ef0c4f36d2fb6f6f5846a99a5bc442845b",
+      "bytes": 7736
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11602.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "3380981a2b37bb5d43e3492a7d36a3865cfc698cae5cfde725a50aa49d640954",
+      "bytes": 8102
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11603.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "70ae4f4161b0a7acd902092dc3e9c9a78654340aa9007a43f5328dbd809bac13",
+      "bytes": 7711
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11607.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "a3c2cb2e10271d70583d46a3f2f55f16394a52f3f45eef758b4397bcdb7fb0a1",
+      "bytes": 7978
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11606.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "7193cfa1f53b40ff12ca1ea9113efa7215442cbf650a1d7eb3d499cddfded88c",
+      "bytes": 8028
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11604.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "8d7026ca6263e4090802126f0cd76b858da6c0792b514360f1ae5634c9459426",
+      "bytes": 8070
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11608.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "41e0a030c714ae9096a62441e7e7fdb226ccf7caff867dcd06b0fc950d14b9c1",
+      "bytes": 7934
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11605.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "75729ef3aaf728f09f898197b687fe289b380722721fc2bac9fed25050d3b41d",
+      "bytes": 7941
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11610.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "19b001a609948baff851d38b9666a2b7b15c49f21f11bab53e2a0ff35b592c2a",
+      "bytes": 7929
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11614.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "17b6a992c694c95cfd814d2bf63782994e4ec8746f6e38746eebca8454639bdc",
+      "bytes": 7773
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11609.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "ced7d33fc04a52469a99048467463b47ed3dceee4a85a2a7169a7ca41ca08cfa",
+      "bytes": 8222
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11613.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "36ce3f8603eee5335cf0e17b9e6291e714f33e45b3db8dceb7566372b03c4e43",
+      "bytes": 7433
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11611.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "42a70aee8516406a2df8ef9a307fc5c8090ea01dfd8bc81bc6dfba03c4ebf3ef",
+      "bytes": 7811
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11612.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "879f5432c0c679d40e2550ae63dc6209f0f91e019c34276c828b82aa9b57efc0",
+      "bytes": 7723
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11616.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "144ea694e0203131d6d7ffb019a742dce5eef3c6dc4d245518a03e5d8e33ad28",
+      "bytes": 7839
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11615.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "d66f623cdc2a9cce41836df971f5698141a042d2c176391b65831eea0117cda4",
+      "bytes": 7880
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11617.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "b255a896927e0cffcfeaf4a98c46ec162595eeca2eed77dc5ee929a3f8b07f71",
+      "bytes": 8017
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11619.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "918e3cf754806b431a569946120b75379f7712306678724ea485dacad77da6aa",
+      "bytes": 7739
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11622.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "c08e0136101da0ebecc0c6d0e73d5aa919cec4efcaa059ffb804824639d6f86e",
+      "bytes": 8130
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11621.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "1cbaa7e05065ca3c7a3b8b3d8c9a98a1fab8c5dd203d0cda3e6819d07e8faf6c",
+      "bytes": 7912
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11620.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "45c1cd4c95275d37093d8f2a42704fdf4d0f0d595afb13281179f91d115f71ac",
+      "bytes": 8512
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11618.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "dfd187d07ef61b11f7d75268baab07136d6c0006a4a428e4c32d8bef0a9d0aa4",
+      "bytes": 7786
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11623.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "5f0ff42e07b4f730a6fc74ecf086951b528db7b0f19dd0bf3d22164d710714d7",
+      "bytes": 7726
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11625.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "d74ec8dbf91bdc4f81220e88a25ad87d53909c7057583df1556c5dc42dc10470",
+      "bytes": 7871
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11624.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "db44d69e8efab6325ad28f666c14f9d373a6667193211e59d7ba13f2ddfc4538",
+      "bytes": 7843
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11630.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "9a5a6869f1995eb62f9804fa5787c70e2dc8bf16a3aa3d9093a0cf5b93617a23",
+      "bytes": 7800
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11628.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "bfbfea5dc805b3891693c008fe8839e496c1263af4f5de5145de86617d445866",
+      "bytes": 7822
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11629.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "1edeca654509dfc4f0099f55379d978d91be9e91e04188d7a7ebcd19980a246f",
+      "bytes": 7776
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11626.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "bb7b0203aa35be7038cef68013b97fe0acf6de5fca0eb2f89c7a8e7094e1a53d",
+      "bytes": 7995
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11627.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "924e966a02f6369be43b57af9505cc2ce4815a9ce60b5eee609b989746d687cd",
+      "bytes": 8165
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11631.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "6f60a2742304ccf9fda0e7ab2ab7d16cf8f701a6df3f921d9bd7e46c05afe48c",
+      "bytes": 7755
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11632.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "e143dd8a0d309f88e2f3f3e439127f25272d084b9d30fb172ed16efa7a7913e5",
+      "bytes": 7879
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11633.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "56e0ae597332d811ce4f2abe8ee09e170b0503cd26362f0af982948d9629b0a3",
+      "bytes": 7650
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11634.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "2e2c162200df7a122b5e6bf03695d7b40735bce2c1bdf572ad2011dc4c09ed83",
+      "bytes": 7938
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11635.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "aa4d74f71efdccf2185350b232cb3cd715530e762dd402f20588bf6865add339",
+      "bytes": 7748
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11636.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "8da929ee63a8778004871a1040f1a5097c777fb13fbcf6cbecce33084bddf97d",
+      "bytes": 7795
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11638.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "9f8f71e78313062ddce4d8bf37163a179ae0aaca731fabec590ee55e5813536d",
+      "bytes": 7863
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11637.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "fa714e31878e79b6b8e0a43b72d0ef1d287fe73b0b4861a4f47f9ccde8b65feb",
+      "bytes": 7933
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11639.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "9b09acd4433c193bc100497ee9f0fe7cb3723d7dbad8398df577d358a0a02bb7",
+      "bytes": 8483
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11641.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "4872e80917201901c0c8bad764d5907e4be6906cf5bae1ea470d2ffb0b5b80c4",
+      "bytes": 7778
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11640.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "8ab57d1649e4159f7eb609878492148d1b73ba28ebddb4fb826e172518448145",
+      "bytes": 7704
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11642.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "a13f80ef7970f252d70656ee2d097f1129ee671f07449cd8a55ff69195bafafc",
+      "bytes": 7795
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11643.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "de5e0e0ecf65abe32f8ece988952fcd9a042e8078f65e42d0a4c517b5478c3ec",
+      "bytes": 7856
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11647.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "7362d305f27039e922d8f78c75a4a0fe9f138e77a5adda696336a67988ed2909",
+      "bytes": 7996
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11644.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "ab40126dfb499e75e309fd1adf8682b75662ff4a049b1643a704f098108256e7",
+      "bytes": 7935
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11646.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "58b441f1e12475d1d6ce7bb4869085d0840301ab6f5d7dc9b44d5cd4003a06f7",
+      "bytes": 7643
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11648.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "d604611b329e807e26f67e070763cdb1ae730cb92de77b5c0628d1e008776b75",
+      "bytes": 7900
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11645.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "e6bb34fa775fb2a8e5d120ea593648b0d77a1145678ccb96b92d3cd16c364729",
+      "bytes": 7880
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11649.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "717857b5f89748583fda118b28066f5df63aaa2c0eca014bf6ffb903ebc03684",
+      "bytes": 8093
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11650.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "67df4942d2e8cea412b510d607876eb57a1aeca099c49f4eca9dd15198b48d77",
+      "bytes": 7652
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11651.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "bc4947b439972627eae6a80df5b73b2660bd0d9cee98e0ebfa3a64155d47809b",
+      "bytes": 7825
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11652.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "536a4b5683909e230bf3907db2370120ee4749d7719ab3d5a4dbddb2a2ffee80",
+      "bytes": 7914
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11655.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "fd28959c03ba35512c968ac4ddf1efff1c8fe7b3dcecc38ead0f06ee595797a7",
+      "bytes": 7866
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11657.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "8ca85c54ec7c910733c996fdfd71bf155e2de9c05412aec90df79af864c2efb3",
+      "bytes": 8010
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11654.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "d7bb0ef2bbbdf6d95c0a06e057c57bc53a62e7bcf6674323ab9b9cb60245e15a",
+      "bytes": 8103
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11653.json",
+      "retrievedAtUtc": "2026-12-16T04:48:15Z",
+      "status": 200,
+      "sha256": "4bc27635658e774c8fbb44cd9edc1478d3a7de0fee04c7987ec510bc1412a987",
+      "bytes": 8074
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11656.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "e3e9c429fb243efae1b97e58ed7036b9886351fd9bf046962b3d469926f582af",
+      "bytes": 8050
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11658.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "525acecf31624cc84afc11a6a8b18b9d4eebe693eb7a99a833bd9aaa9cd7561b",
+      "bytes": 7806
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11660.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "4a21c52d569cf4e0f10f47a17fb78eea70c64c9a3bd6b8ff4040313df8ed5217",
+      "bytes": 8031
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11659.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "1ebe0d7cc00e906da7d6df89923bb747162cf48ea31935c8b092e9d660c953c3",
+      "bytes": 8030
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11664.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "0ec4dfb9359f802ebff496f11a9baf6db33f6204dfaf8516b62c5e462314ccec",
+      "bytes": 7994
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11663.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "ae516a56fba912f76386ec14ad279084ee8667eb92b72897be4488fb0413b9ef",
+      "bytes": 7938
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11661.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "c4d38b2fdf638936924e45245cfe3628119ae057945dc938e617b02936505b34",
+      "bytes": 8476
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11662.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "efee00cd228c77314abda4f681946dcb1f01e786b2cf1ee328d092c45f5e31f4",
+      "bytes": 7889
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11665.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "696f06f5ce05c90256f96714733bf8fc08de8fd18829db49e5d0684a46d91395",
+      "bytes": 7539
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11666.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "420ca606f7ce35d39c469dfadc4cd811c4299dc602c2aade7ac87fe0084f57f8",
+      "bytes": 7562
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11668.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "4aec3e1a0087c908cc65743b36ac63fd5ff28bfa34d1070604d7f79fa5e80449",
+      "bytes": 7386
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11671.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "d6a80660cd5b5cc1fc21ec95a435d479350074444261926fe03eeb8bcef66667",
+      "bytes": 7749
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11667.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "b9c3cb15a07cf36fd240b4779cff197323d3ab7ba82e0ce69c8dd902c2fdb647",
+      "bytes": 7602
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11672.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "a7c4a5096c00886a04d941205d17f154c491497196dd99082fb4b36f081f6370",
+      "bytes": 7725
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11669.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "1288a905cd7531595525ca2213716df1941e9c053226fd332facb4c017597443",
+      "bytes": 7606
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11673.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "2ae507add8f4b86eafb76f0c8e90e9cba224afa3e75e145bd9cdfb38477596b1",
+      "bytes": 7816
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11674.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "98c1c7c590f9eee154a08b8c8f9d0e85fac17a975821855e9e6ebc52b7c53c6f",
+      "bytes": 8186
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11675.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "2813870ef937260909195d511caa63c4d1234471c34f6f515924b753b171667c",
+      "bytes": 7675
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11670.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "d3675c2757627a916c66442f642d7530a7f309d2009da334f8977decdc4d7579",
+      "bytes": 7666
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11676.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "4461935160ff46ee5feb64f10563efd93b04568c2324177634f316534db9cc07",
+      "bytes": 7589
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11677.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "c103ad209a7cfc6e30307af229a17d3d796b32c0d9050fd5a8b184f43a7956fe",
+      "bytes": 7399
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11678.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "b8fc5001a392f76a5e4842eda4ca00329076573cca00adf7bf4fbda2b6b092df",
+      "bytes": 7444
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11680.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "6f6cde77e7acf56d85001972629cb26082e29265f9202502af4f7e947bc1d498",
+      "bytes": 7589
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11681.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "588b387ab1db46a3bf5c828f196ff36478d64cbd6f9e9ef2a1e4629c3e896592",
+      "bytes": 7781
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11679.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "40e5cbcb0a2d5a99807ac05cf677f8a197a00258b47bfe7a715dbbde1a088f12",
+      "bytes": 6791
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11682.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "3a77f79f3b0c90b684632ce7f2d04b599ce94cb2440ef9de1b34cf7e7e5cb46b",
+      "bytes": 7380
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11684.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "59adc6807e8829fba675544c3f0d0371a45f5a4ea458a5c356e0efdc8dad89f7",
+      "bytes": 7411
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11683.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "855ddfa9e045232aa685d12f89c6bcb3581470cd52e41b24d62420ac2aebb1df",
+      "bytes": 7741
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11689.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "4b2e4d3fab50819bbb5982d4700819dae5406bc2fa45e162c6b3e48811c51cc1",
+      "bytes": 8060
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11687.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "647b52c3522973e34793c913ecd001ef54a0d6c5cd131d7d680f484f2e512d61",
+      "bytes": 7816
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11690.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "765c6b67665646ec5fefe3ba7c0b86277b2f5bef96aa8d621d28faa14ae86d5b",
+      "bytes": 7493
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11686.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "8d6b48fa05068d40f7b7e4355ffcb1fcfbde7cf3e2b9d648d91e4e211507babb",
+      "bytes": 7504
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11685.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "23fffe88008d86fd1e1af5f34c470d5493d95ce9baa31e9b943cca2cc5fe7512",
+      "bytes": 7593
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11688.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "8514805fa61c7b95fc12931ac299ec0f21e725bdc5ea11849f89d7d6ea42215d",
+      "bytes": 7745
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11691.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "1959a6ba09970397b9cf9ffe6748a28392c097765305e8f93eeef5d8b493faa8",
+      "bytes": 8015
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11692.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "1e15217e33f6c5e5e3bcc18812caa0843dad9f88cff316414c475c4bef4e3417",
+      "bytes": 7916
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11694.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "bbd3c1db17ac577e1b16eaf964b09dae32a0754a227e875a502dc022af47b944",
+      "bytes": 7600
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11696.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "92a78ec04ddc797d55caaeb169748e3dcfe473ddee58ee457ccd500b928cfba6",
+      "bytes": 7450
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11697.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "69746e482f394c5e40c2b57eacc5ffa806441753ace25a37a417967d19a15c04",
+      "bytes": 7537
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11693.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "81358ac789f62c6cdaa45df2267680371a4b742fa41efefba2a461ae4f54a2a1",
+      "bytes": 7382
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11695.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "2811de94b68b4dd045d1f591723fed3ad96752d917527acd8110ecac47479d35",
+      "bytes": 7615
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11698.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "ddbfc6a754db1eda5d3a5e94f0add69ef68768878d9391117f2184cbaa6365a0",
+      "bytes": 7427
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11699.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "a56b16282c199409450949cce55bd28e671aa38fd9f8e90d0c7cdec02da40453",
+      "bytes": 7838
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11700.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "0969957aac8f16fc7e47211cc0bf6dc16d0c779017a22b8ca0fc226715b0b3fe",
+      "bytes": 7608
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11701.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "55cc4e5c70af03e57e57e58286c1633cd39e574fab4d5a0e78bab1c5e89b6b9a",
+      "bytes": 7578
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11702.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "266257f1f174d6de8e3b6f3ab1f4d09fd0b2e03f288e2feb523ad56fc23de07a",
+      "bytes": 7607
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11704.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "5f8db36553995ba4c3cbe93afc7dd3fefe88b60cbfc6b7ff46f6766c1c511686",
+      "bytes": 7569
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11706.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "a338cf834427ba47d14de08ffaa749a7ab148c28dc91e082568652915603901c",
+      "bytes": 7616
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11703.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "bb08ac4495e291e8f9463442710aee10e925b284cc5eb45106a55009fb37f30b",
+      "bytes": 7619
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11707.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "adfd52c37f83cff854bf1dced880663789e025b35304541f181a97d9bbdf6db3",
+      "bytes": 7650
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11708.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "15d45e9203ef48e3eda94a07154a862fb649653e913616af8f2c60dab49a51c2",
+      "bytes": 7840
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11705.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "23768a9505276d8673be4a605b9b1aa917dddc19ca19c4d5510b50813b8ff689",
+      "bytes": 7587
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11709.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "1421d02e57dd3b2276edc5999ae769dcf413f37cd7ed83ee16d62940c324c53b",
+      "bytes": 7861
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11711.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "732ab7a4d31acbbb14716e54b9c0a52c4f3ee29c496651bc4905bc764e00be03",
+      "bytes": 7780
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11713.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "00a66d1b0f03679bd7d08884b72078aec333103a45ebfb237b44ceb3c4ae9706",
+      "bytes": 7412
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11710.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "b03f472fc6b4ba6a0954eea191f6e87adb1e284243a48e377adfb39ad76a06ff",
+      "bytes": 8077
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11712.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "447fc140ab272072684f5ebe20bb38f283799947e81e63c5f1036828f79e3c3c",
+      "bytes": 7762
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11714.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "6f2ba182fe0d5f8d0650daacf335ba337b46e7cb78d4f53921a92f7175de0eef",
+      "bytes": 7903
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11715.json",
+      "retrievedAtUtc": "2026-12-16T04:48:16Z",
+      "status": 200,
+      "sha256": "4dcffc60bc247e6f400d6c990e2bfae9a54a49124a15113681d1af80889d474c",
+      "bytes": 7948
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11716.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "83fe1da2e5fe19d64bff32d22be99edcc2bf974803ccfdb2c088942eccc382f2",
+      "bytes": 7730
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11719.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "edb8586a6d3882b6dff0bb0fdd0bf6078d79006a9f55d667ce6da5b872e142fc",
+      "bytes": 7633
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11717.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "8586b1bbc44b8a7f835c990c1ea88bddf286b6945e3e7367a2873e1adfe3c4da",
+      "bytes": 7605
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11721.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "82e76318416d58e4fc493b521faf52321ddb3ae63f197042632ae00097ce758c",
+      "bytes": 8086
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11722.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "766ce226672496b7659b92f4743084bd134b360b5cb95811b5c4cfa51f4b5959",
+      "bytes": 7665
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11723.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "edffb6f8c5c4dee53655b6c5a727a69059a401435f16d299c6d865828714fc56",
+      "bytes": 7944
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11720.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "17fa29d9f423015d81531f00795578d9a88f062781c374b64a56f8267dcaea2a",
+      "bytes": 7573
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11718.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "d1c02a8dfa0f3e81e86146ff3057edd1c4ae55dcf50a59e9a756c58debf8a940",
+      "bytes": 7802
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11725.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "2e83bee2015f165143c0e04e183a159a53fae20e59c739f69d588d849625a387",
+      "bytes": 7731
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11724.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "c3feead2e505408194b46459503597f472d27326a9cf45ef5e715ca198ef59bc",
+      "bytes": 7872
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11727.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "c99d1d2db4998539322bd0d4a8437f3efe6329b9526eb8554dec4dde4a8b94f9",
+      "bytes": 7615
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11728.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "3ecf1b965656a318768501de5666a2ceb00669a6e8cbf903000fc89c26b76eb6",
+      "bytes": 7789
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11731.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "394a5d29476a18d220e2ebf0a38e943a6f6d4529d89d692160219858d4d49578",
+      "bytes": 7604
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11726.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "b5a5ee211ce72f10e8a0824b0c65151ec7978a53fca4e69ba4f0bd211632d39c",
+      "bytes": 7483
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11730.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "c4173099ca2a3e66a59e81e96fce112cdac5cb91142b7f68b8f707e3fe7f3e2a",
+      "bytes": 7828
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11729.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "7176d426b1e3e5821098db4b8db677be9ff3d43723ee73483da9f620a4fee5ca",
+      "bytes": 7022
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11733.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "b2a472118a2797e95db85722356309939913f7b869c4d3ba4145a22eb1b8aa1b",
+      "bytes": 7677
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11732.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "c00125637abe5d56f7c6bb667892f127a1f6dc3644473b3f5c6bce8a2338dc86",
+      "bytes": 7729
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11734.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "85baaa58b9d4c1e496221cb6ac33819fffe53c4195721d657c470c80d9d7c66f",
+      "bytes": 7531
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11736.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "1c6d0e2ce8051cdf501528781ae02d61e055736d10854cd2c7cc9a089f3fdc55",
+      "bytes": 7767
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11735.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "bd0640ac1e1c569e1ca0dd14dc2a47c7926be0b15eaa0fee22590ba2f5449582",
+      "bytes": 7577
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11737.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "9eb99ffec38a69e5cd80bc0fba6481bc1a4e5cb98b389356ab0144b4313ef46e",
+      "bytes": 7575
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11738.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "88e22395eb9780853f6b0e7ca63f6d56f834271bb3f0d9e5a13566bf9ab549a8",
+      "bytes": 7712
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11739.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "fd2b1291580eef6400875fa800c6857e4c7502c43c284704a6314541f50c7158",
+      "bytes": 11035
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11740.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "90a3471bd34e1cc4f7490e2b4d621f5cf57a13e5b8a3a760b5359be09ef73d2b",
+      "bytes": 12468
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11741.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "7e946221f15d72d37fd5a06ab95b64a906265ee18712b23d258df238a3eccc68",
+      "bytes": 11609
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11743.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "5b02aef07fab6bd14b594e8a4de087e7376a7be53c232fd4f67e7b769e050457",
+      "bytes": 10952
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11742.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "f82936ac023d3295a3f0a24c2bdde7e61eb03e9e60bbd1df61059e6f32355043",
+      "bytes": 11896
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11745.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "a6f65e7134d04489b33518b40f0a7bff2b898435c68842d25e4c14c4355dbfb4",
+      "bytes": 12248
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11746.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "cff7c2c00b34933282bf4737ea2c05bb66ed10f45c1d1130d93b5392c42b19b0",
+      "bytes": 12543
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11744.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "2243a00c240c4aded21ed7575e2a2eb6817d2800b1feff8e5fa681afc8a5d0f4",
+      "bytes": 11761
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11748.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "6dfb5db5c5ff151a0c075733dd16c606113dda5566e27b209c10565f8b3f9583",
+      "bytes": 11692
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11749.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "88f70d4811aacd0e2ce0005f86ac6f0689b192ef83a61eb5fe6416676cdbe59a",
+      "bytes": 11509
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11747.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "6db1668f1e8e0a97736514065bdd0c6320fb2236e54e95320c6cc12a4ef7eb6b",
+      "bytes": 12621
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11750.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "4b0696afd3d9d9f591be8f0e59eeb64a9e43d9d8bfb1fb8df0d607b60a74c9b1",
+      "bytes": 12127
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11753.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "c9da470a6659249c723a3522cd70f4cfe8004ff0959259c34fe2f08accfc9b99",
+      "bytes": 12328
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11752.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "7d1289b8e3e346f6b9a6264211a56765f14bd4e6e2aa0333058c657cf0f0dcd5",
+      "bytes": 12547
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11754.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "87f3660b73d525edbca8cd97ccc40aff088424f9783f7d6b58a2b52daf655219",
+      "bytes": 12501
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11755.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "4d0be4eb108a18925dbaf269a4babddfb4bd6b80e4d90b6b341ed53ef258c4a7",
+      "bytes": 12527
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11756.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "df4802583e1dd640210c22a14f3e29dc3c8088474f5c3157eca7c5ef89e99945",
+      "bytes": 11671
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11751.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "f3d8d0bbdd6fba38b3ad02d193db222ed739dc1238992869d14acce00b2698e0",
+      "bytes": 11449
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11757.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "cdd3dc05d41cf6f1122f6abe7e4e7e5030c3209d9b7b13a9f5efc3bca45dc99c",
+      "bytes": 11805
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11758.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "6643d67ff7ca873b5e4c2e6fb571750fb6be9fd836f88bff892fef59180f9e86",
+      "bytes": 12087
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11760.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "07379c65116a3907ef1481a4721e7f083d1bad4f6570c72bf2c7811accf2af97",
+      "bytes": 11910
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11762.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "d752a08e23f4b100d31a0b616b9f39c3b2031c1829923c5e3ca8c343d008c433",
+      "bytes": 11424
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11761.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "06d3effce26c6dddbfbbaa863f7efefb06f7e0c641dc9dbc111ecfaf0ab2f583",
+      "bytes": 12305
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11764.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "538ced0451155398655dde1eb9ca4a414b345b305cf87164482bae56bbebe495",
+      "bytes": 12420
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11765.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "258972ef4a418c86b785b3e98d831a486f91b7c226d0b1f27000c17b0102bafd",
+      "bytes": 11872
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11759.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "55905638bee5a2f405975b4554ea979510c19581c049713f656fee14db151ebb",
+      "bytes": 11361
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11763.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "1916c11edd2c9c498ea8828ff83ef546182176a7e1c0cbf404a2da9eae3cddc1",
+      "bytes": 11451
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11767.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "774c2ac586cc9facf2af165b8893a0fefc2d2a9dd649ced3fcdcb221d4247114",
+      "bytes": 11749
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11766.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "43c67af7ecbaa33977e82a61080be05ee2ab7d4d77443467af4af80ce39e26d3",
+      "bytes": 10493
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11768.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "983723b29c92ee0a4d4e38c9bd9380d16744a6c256185e0b4ae809943b56ad65",
+      "bytes": 12317
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11770.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "79b7fb668d15e554408d3ec518dd1e8acdfe106aea55e945a6f78bfd320ab847",
+      "bytes": 12655
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11771.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "2eadcf81f8fd029d83668b05da9279f2c1ca003cf88df6e3b84a6fd6b7f4a2c1",
+      "bytes": 11875
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11772.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "e31edb0f818dd23e9ec0267251d98d8e8eab8e8145aba16c65af385b3b918605",
+      "bytes": 12402
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11769.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "b317fa62f5fb048468fe75433d8274b1a1603147d066222c5b3a67b1867d719f",
+      "bytes": 11975
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11773.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "ffa2cdacae6eee54330ebf43636dd719a31fa4c5e15e7975f0e359316215516b",
+      "bytes": 12669
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11774.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "5e2dc35a42111046e9a5183777e2c3755988e83adcaf5d1d868949a44346143a",
+      "bytes": 12169
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11776.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "13c8dffa7db43e20818a75c84818e0ee52546c9ac7e8b07d339776104c677c07",
+      "bytes": 11952
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11778.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "ebec1c2bdd5510727a6293b2a00c92adfe7d1ca6e7f1d056875f3af55da4c442",
+      "bytes": 11528
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11777.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "a48ef972d7ac879834281d6949714ddd93e0612a1a737a8f797ba8fdb40900e7",
+      "bytes": 10864
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11775.json",
+      "retrievedAtUtc": "2026-12-16T04:48:17Z",
+      "status": 200,
+      "sha256": "013efd4bcbf7184a09dc3f1bcba8b851b33af1d2972380dc66fc333aa753b025",
+      "bytes": 12018
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11779.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "7567ca6a57765363d122f1f07a07dc5265aa93ce0f6c3f81070f0ec7513e4cbf",
+      "bytes": 12238
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11780.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "4608193b42c1de742de05bdc405f07ff94de959a95691f43a4245df17dcea8d8",
+      "bytes": 12049
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11782.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "2c9ceed8db1d8b42f68e901a9504714007dbae1a62da69e265c0cd0e7d1e26ad",
+      "bytes": 6689
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11784.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "ca9410a5f25d8052891446507f6bcb79acfc97e04bd64ad254b7005bfddf84b0",
+      "bytes": 6958
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11783.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "895a150fe8c35dab61f90ae5a2155a530edb83d818b6dc7e4f03e1e4b83cfccf",
+      "bytes": 6709
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11785.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "05eaa06b9f5cb611bd68bfbaeaf9b2742323df8d0dfadacb2306f06a7d3f55e3",
+      "bytes": 6879
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11781.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "1a89abd4b1aa06cb5916a79d53d9129746f93fa950bec58c6dc0bd5fd1aaf9b3",
+      "bytes": 6834
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11787.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "eea09ccfb0703cb6bfb02ea136421cfca6ca7a54b52103dd9a63503548b856b4",
+      "bytes": 7048
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11786.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "30bea76026d507e9c855b60438a332035ffb54013f362c8c4990cc60285135d2",
+      "bytes": 6798
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11788.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "21a9ce1f9cafd65c63b9b282d97d7325e7b587713b051e521eb0fa80c9831408",
+      "bytes": 6044
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11791.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "0d5994516779d6feaa1ab16df20d8ee3fa3cee5b9b3b0154c77a2b0460332c01",
+      "bytes": 5947
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11790.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "8a3ab3b74a57c9334bb51d3474bfca7e49beb5c719f3c43d953521cc7d5c0f5c",
+      "bytes": 6738
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11789.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "1e4b498f3c6a20bcc8324e320f1befce04027a80ea2ad22df3075f4558bd85f4",
+      "bytes": 6741
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11792.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "34314303f1a1ee0c6584510c5a4828735ae6f6d3ba2f99dcfcc31b9cdd3f4a02",
+      "bytes": 7046
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11793.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "8ff3937ce9e6344ce5901c8df942fb5869778701e7b460204c03d79fab567c1e",
+      "bytes": 6958
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11795.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "174d851ce3ec6cee6b91e6fe9caa237194e6b88b73a3960d5fc791dd2cb2463e",
+      "bytes": 6854
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11794.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "48b3b1829f57f96f1292111a906c795223ee9ec5c355f142ce41bbf7b4425c26",
+      "bytes": 7139
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11796.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a63c50f959a3a3896019bf1b602b3406dec27568b7a429e4a8b0610e156a813b",
+      "bytes": 7040
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11800.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "497e23cd816e1990a619951a2abfb12851e8f561dc4642174f454e8464109cb9",
+      "bytes": 7120
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11799.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "8a4014c555445bd419d4c8d23aa6b61c992f66bafb04190ce4fe8b65dee3d199",
+      "bytes": 6702
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11798.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "420d2272056b6fd1f95c5e4bbfc6acc3d3e20546a9db304068e98bd62746ed68",
+      "bytes": 6944
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11797.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "c9f3296758471ad7e34e6208c5e741375eb619f18f607ffc8f737a4f67d013d1",
+      "bytes": 6908
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11801.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "e53d65a0a5c6fba5e2f83b7dd47c485e2eb37890a9aa75064a871d99384a7b9c",
+      "bytes": 7128
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11802.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "9354ae9715e0abc5f2fefbda9f844212da3915b44258b1368a84f00771d13de2",
+      "bytes": 6672
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11803.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "1fffe6f2855d145e8466bc33cce614b268a7a5fe107c6281118ba79ad2a962c4",
+      "bytes": 6679
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11804.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a3631158eeedc280f2c2574b802d19eefd23e5c5071032459c01d197e1e59a88",
+      "bytes": 6502
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11806.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "f8a927fbd47e40669126550cad82c3ec6838858a54e0579035660b13ebf4fd02",
+      "bytes": 6771
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11808.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "4632c0f9ee6353477e479b00f03cf7b0523700fbdf0922c782215b38b59a9006",
+      "bytes": 6584
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11809.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "6ead41c21c88746c340c3c39ed081cef0dbf550bf7450dc8b68fe02e1156786b",
+      "bytes": 6976
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11807.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "dbe2e48fa82c36e90483724ac820b9188b72bdf2e78bb2132d3cb9ddd0dcacbd",
+      "bytes": 6548
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11811.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a2c6d2c5df896fe8aef49efac97075182e44fe450a324b7c3974aff45f5faf8d",
+      "bytes": 10374
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11813.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "cb17182b31ac3e7365f32adde7c3d68e585bcee5c3d41326a94be2bfef5a1b5b",
+      "bytes": 10078
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11812.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "dae7141796cf38b5c64bb89a85113ccf53d4c1102e1240876aeba5e3d3a60f8f",
+      "bytes": 9802
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11810.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "6def51f36243cd966b9dcf5c905b8066d773e8d81a386b8cbb64f87f9f43e8b0",
+      "bytes": 7169
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11814.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "1b9812d93cb321e1bd349bd5379dc82f6b68c62dc763a2ed7f4a4bcc040562fd",
+      "bytes": 10013
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11815.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "0c63ecd114060d4090f7c19afa2cc3d75f51cea34c8639192f617098dcbb2dca",
+      "bytes": 10128
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11805.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "2efc408be6630a8f3e72bec294c835bd2c1d9de77f573fbc52b0f6e69468559f",
+      "bytes": 6938
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11817.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a952eb9715d5b00d94a8b7b1d3e100521b7aa502b5f2e73b476c018352d83708",
+      "bytes": 9948
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11818.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "90d136fc6d81a5b3002f08b694ab2499a5e0b278d1ef3de20a0c15c7a4a65223",
+      "bytes": 10196
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11816.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "6dca7d1eb1db0fd82c618b6ae8f72d769a6c65d3c2a1c12c69c418b8c6c7f875",
+      "bytes": 10139
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11819.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "7b11d9b3ab72e5218b574bfeac0f6438f43e0e99067bc8f1844e4feafeda2063",
+      "bytes": 9858
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11820.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "c5b4678fb98255c813b0dfb33791cfc87a79977cc6cc852cc55193561dc1361f",
+      "bytes": 10064
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11822.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "f6fbb4f9af08d29fadc7af83c9d70f0165b2d9c1741d98e14407bb5b91e12112",
+      "bytes": 9996
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11821.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "7aca7776c7d567231d25e830d1e46e332fa5cd450bd7c30d96d1b538384f2ba3",
+      "bytes": 10069
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11823.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "8c2a572cd32b490fcc522cee72a29019852f2f46f4da74349a31c5f22c5efa79",
+      "bytes": 9976
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11825.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "866a27184a4f31567ee1044747edc6d1506254a378906cd4f7f0a20e46f8148e",
+      "bytes": 10390
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11824.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "c47aeb0c48c78d2fb1ea78450a12ba8157c6b77089e52fe6a141cac9f6a2bea7",
+      "bytes": 10094
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11827.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "568ba941807f3c669add030b8c1d225910a5215e7ba8300f6f8e4b85b1581f01",
+      "bytes": 10263
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11828.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "e2a5f3d3a2b0d6d836720ef6cc023c3d1bba11bd0f59d512d7170ca9b9fd5288",
+      "bytes": 10203
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11826.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "dc8a158bda8abe8bc4d8161808baa5a47c172ada084c0ae689e5653dc7ab2b3b",
+      "bytes": 10438
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11829.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "49481fcd952f8ad3a85c4fa8bb21a5b295411236c8696c900ef80022e526d371",
+      "bytes": 9906
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11830.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "5231d1a8fd7638b70039cd149ced57a7d65aac5aacebb302a00cdee1cb1b76b9",
+      "bytes": 10099
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11833.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "f7da4018421832a22519dee98642c9ea3dcb8b0f57adc507883bab87dfad631c",
+      "bytes": 10182
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11832.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "49ac0493311174bdebeef5cd42e1279bcf6bac8dff47adaad93cd6e93bc53574",
+      "bytes": 10298
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11831.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "356ef63442b637da3da5a8d7eb932de826ad75805fdcf219bcf5147e97c1bcf0",
+      "bytes": 10287
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11834.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a9f1659071882645297c1e6066f88c3b32e92184b928e8ac1181c82f2cb20a3e",
+      "bytes": 10078
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11835.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "d88f713c833641e6b77fb1e62908a4672e8b7b7a8127b3f42e2ce0d293bf45fa",
+      "bytes": 9755
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11836.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "584fe583fceeeccd3fb9cfe8b43530758c159260a90066e2147c7718c3e8ac1e",
+      "bytes": 9912
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11838.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "49058411e0d6ac07e852b501b04c4b3ca6875410f1c6e92fe74bb3998e0f2a38",
+      "bytes": 10204
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11837.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "1b9651a70af77af61e427b891403db0c51933725ed3979148895a0efac6cbf5f",
+      "bytes": 10398
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11839.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "a9e052ef2cea2808636943db45e345ca5a8ef81ab69300bd10db3b351ff9fc10",
+      "bytes": 10023
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11840.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "d8e200aad7039102d8f2fbc6b6051fc1254b6aa9818d5c991dc67b6295aab97d",
+      "bytes": 9994
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11841.json",
+      "retrievedAtUtc": "2026-12-16T04:48:18Z",
+      "status": 200,
+      "sha256": "87754e825ce6a5143a7721457f08d43442643e80b09a82d15746a1583a59be8a",
+      "bytes": 10035
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11843.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "69d1decaa25ce9762d1a0f2fed46150b847c3e884b2e8b079ea14990708468d2",
+      "bytes": 10124
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11844.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "8b8182c9fb392e504505b0196573e6c47f5aa679f508069cc25f427f23b77eae",
+      "bytes": 10034
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11842.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "3431f1a4fc422e2f460f983e828ab401604eee43f95aee07761601122f9d2201",
+      "bytes": 10120
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11847.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "86f7e5a22ab98046c9cf2fc0adfddf2cc9b618d004629d870feb984974e280e4",
+      "bytes": 9700
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11846.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "dbd2269e26af3874bc3f3b571020d1c42be22390b34c285366cd31ea0688fa4b",
+      "bytes": 10186
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11845.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "00f46b993212dfc3ae6182235d26c92bdcdd7a908de04a861953bb0ca66aff34",
+      "bytes": 9903
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11849.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "0890a2a628fff1615de9791a128023f03a53d05e4b640f25e09131d95990cf08",
+      "bytes": 10073
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11850.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "dd4201e25acd4238b2a4655c0cdaaa5795adedde38ee4c75e5044fcac075137a",
+      "bytes": 10086
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11848.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "75c0fc23aadf8b09eab950f46814cbf9812e1882177e3a2717cbc6d8e9ad557c",
+      "bytes": 9881
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11852.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "0660fac053ad3c63e2e9de2e74787dadc760225aa27798d0de88ff5948dfc631",
+      "bytes": 10323
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11851.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "266f3c0ed91522a16ce9989b1c9e6f67bb2ebed3375e6d0ba2ccfd67c36a76ff",
+      "bytes": 10060
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11855.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "1253cbcd3ea9bbf4e0623ca24c6c862054ea25d646b75df38880c45c567db503",
+      "bytes": 10091
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11854.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "1ab291298b89f1dda81d3711271e1c7480aa149f31d2fb3c6d5c5ab34f285da8",
+      "bytes": 9892
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11853.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "6d9a8b2b126b6cf9840ad99e3654a4ece999e02b03b805fac39d36121a823cde",
+      "bytes": 10299
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11858.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "01a00c7be8e34f62c8ede76642ea436717509fbb44ee93f8573cffe7f6aefc0d",
+      "bytes": 10002
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11856.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "271b34e558194cdf79b35ce4be8ca5a3e097ff83a3c4772b35f62cc7c34bd26a",
+      "bytes": 10125
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11857.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "3ae2d2a77af620c3ae5358f517a56aeca6be9cb5db12e8412afcd3b13584635e",
+      "bytes": 10050
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11860.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "c2710208b49a82a02b96a4fe5ddcd6361611aa05579ece7dd19f54e8f3c52f35",
+      "bytes": 10187
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11859.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "deb8f89662c5ca03ee6c54e600d3499fe675fab60204c52cfbe5a0ec3f34df70",
+      "bytes": 10337
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11863.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "9cad02d1776b2081f4ad67456cdeb157c2c5d0fc63a72cab081d71379bbdcbc7",
+      "bytes": 10266
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11862.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "eaa56352c80d7e15367e9756aadab0691c632bc5745be3838da3732450be4f02",
+      "bytes": 10282
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11864.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "f514c3cc4ce156f0588eee98f31bc432399db2a01b4ad241fa2d31b1eda48f62",
+      "bytes": 9720
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11866.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "0fd78975ca23b6a827b86b59d0ec0050cb4720bd121a7d8365a9895499e45064",
+      "bytes": 9999
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11865.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "a16da75454b1b32f315dd755ef0defd700efa3279784c2c30cda3311353e99e4",
+      "bytes": 10365
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11867.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "ee4fa1f1105b2f90e6bd02d70647d658ad56e9f8d60daae5e1e16876e5a92522",
+      "bytes": 10124
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11861.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "5f4943d2c60af0b89c59db602b586bfe7ca45e33b14c564b33f7d9aea8525a38",
+      "bytes": 10079
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11868.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "cc0a7992a90a038fdd140a73959f3a1de991f1b9080f9b1071514c7dfbbf7fba",
+      "bytes": 9905
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11872.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "aedb9e1c0639a49a564abf511ef0bf8172a585bb03cac306d20d69c085764a6e",
+      "bytes": 9876
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11870.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "484f07e2a900218a2608360f50266235acc52814866b52aaaeeb79ce6070e3e0",
+      "bytes": 10455
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11869.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "c37072801a4eff4f0a7971a71556ee00aee00abec11281e39432a5ae892e66f6",
+      "bytes": 9646
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11871.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "a207f9b5fc9822c84ce91693874a0da55e896e0fb03f85259b75d8c1e5315134",
+      "bytes": 9943
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11876.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "8ae9005cd0c49d4ca6fc8eea18c314d00bf00de7d67047892cbe602340a04d5f",
+      "bytes": 10200
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11873.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "7d43f5ef6dba5b3e634bed994387e945175f676dc2ad89a4fea98058aabdab8b",
+      "bytes": 10155
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11874.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "dd3ced901caaaf7cd95cbbd6d8c23c80846ade8d77e7a77189434a54a88f73e0",
+      "bytes": 10237
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11877.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "b55e8193a5e54e38bc5726f8ebd15cebfc1680684168b5699ecbc0a437a3ae85",
+      "bytes": 10151
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11878.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "ccb7fdbe1dbb5c6f7a3c8cc6f8ae7d3f56befa5dfa049bb409c6c2081f59a0d0",
+      "bytes": 9976
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11875.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "138307421a7487da0d2f9afd20409681050dc7542c74018baed404e76268e6fc",
+      "bytes": 10244
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11879.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "4489ed2c2ce6300866925a80e95f7f5ef04a2d175cd963928258331cd3d124be",
+      "bytes": 10118
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11880.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "7ae0400f7735f5e881ec053fade277c697a7e896f28e4491453549e431fec465",
+      "bytes": 9732
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11881.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "10dc7ef85757889e5af2bda2788d6d9dcdff2ce15a6b494c78e032a3b7b02e07",
+      "bytes": 9968
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11882.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "777f12dba39415505f2f98f0d782111ca038d7b7bdccf7c18c78189b0ea08f97",
+      "bytes": 9891
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11884.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "7d3c46044c6ce929a5e646185dd724058d99ca8b4204d4fd82e8ac9d5ae07bdd",
+      "bytes": 10230
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11885.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "0bea2b3436008252fb16c58e04d9e34f70ccff8bac5165128818502b267d0cce",
+      "bytes": 10151
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11883.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "c488a8f3a02788094fa559adc247fe748e5d5c872b3978f0c173f1e2dbe23972",
+      "bytes": 9815
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11888.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "d3642676243d05bef6d271eeba69e3d37ca5a8bf72d9c55b0ed5120d06f4591d",
+      "bytes": 10195
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11886.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "ae884778654d6b19592178dfbd45b475e7eb1025446862e6a2af8588ce80ce57",
+      "bytes": 10162
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11887.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "c267a9d863c03a25b04da81178eb192f00bf022963838a56e2a26a95c9dbe0eb",
+      "bytes": 9810
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11889.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "9dd39c290c23851ac6e95ccdf9112c0280e5bfebdc08b2fd8d8ccc189870511c",
+      "bytes": 10581
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11890.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "e4eb983e972220ebd87fd8b6ae992dc9eee859e2bf215f2e31c607223d44469f",
+      "bytes": 10123
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11891.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "5c1474827b8ac1f4919323db7e6c17b3e4d4e0feb36483c0f7f4e233a3a99469",
+      "bytes": 10092
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11893.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "f6a200e0e3c9c1227d8f1b603eee646c4ce18ee6b4ef56e806fba5bb691b7464",
+      "bytes": 10221
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11892.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "12bed952eee2a6bc9b5d433a145abb4de296b14fb3b491b53f22b769a8c329c4",
+      "bytes": 10164
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11894.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "f9c8dd576bbb2f944a327ea32bce81d09bb8755751fa4cf34971d5f543af8a19",
+      "bytes": 10277
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11895.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "9522ca8f4b0bbffe4c4f48e54e749fad199e05ba2eea0db6fcdd39e0fecc47e7",
+      "bytes": 10166
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11897.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "67ace1c5dd2c6fbcebcb076492f242f96c9b37a14a045e6732f31b7c91fc106d",
+      "bytes": 10178
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11896.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "1fd707ca99ebea2977cb763c0f51cac4b7172e8a5b83a81a27a4ca483bb2a231",
+      "bytes": 10041
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11898.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "6b01b6e9dc6e2ab333447cf7843a924e363b51f296af2cd01cad2a30dd22552d",
+      "bytes": 10033
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11900.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "7aa8b880df3fe12927af747ce31fb44dc13c7cb7db7af0f9782903d8dee1f479",
+      "bytes": 10130
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11899.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "fb21aa6ad49a28824c68d19ab3ad1827457e7974ea86db495470238293299e37",
+      "bytes": 10234
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11901.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "80e7267cda82c75b06cd52d3818da8a39f3473ae8c13501e2dd87ba1b4ac93e9",
+      "bytes": 10131
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11902.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "e2175d153fb21346c88cbca2e0b551077ad42a110ff73477d074356c2e524f9e",
+      "bytes": 10068
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11904.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "a964ab0c94e36540796684d4c239ac7195395e0879736d2ddb77dedd00ea49e2",
+      "bytes": 10082
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11905.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "a44a01738b7a7669c571e96a986362f3fed0f3cdc72c4f7b6ba8ad3d3496200f",
+      "bytes": 9979
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11903.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "38a4d7b3b2528b092e7ca59fc119d8619f7875c5a3b56a98ea32f6e9d0101ea8",
+      "bytes": 9919
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11906.json",
+      "retrievedAtUtc": "2026-12-16T04:48:19Z",
+      "status": 200,
+      "sha256": "3213c0c94ae818c3da87e62696657c8ef6b8972a47537da58ab4ace8cb0fa5cc",
+      "bytes": 10060
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11907.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "e8c0beb3c3b6239dcdba840c58b7881e81c89f65e1a6bf73fbc787f6653b3e21",
+      "bytes": 10017
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11908.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "6fcb9736b68412a40b4b2b33143cca4f354ad34e377c8beedf8d90befe2b300a",
+      "bytes": 10171
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11909.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "4e33ff6075a1cbd85ffd572cbb7733811da035b02879650f284e6f3a26b19cf6",
+      "bytes": 9955
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11911.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "ae34e92e2251edcac5639cb8fa23ad12c118cda7601be6513ab4c17523663911",
+      "bytes": 9854
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11910.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "6a3092fd27473e597392a71ee620d556c01eca4798da9ff9e9ee6e6686d59bab",
+      "bytes": 10165
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11912.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "45d4d6dd2fd6d8d28dc97af1eeacf47e918143469b89d7420fcdb614dedf9350",
+      "bytes": 9940
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11913.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8c8e157a8a7812600ea2419f67cb03277f412fffcb2c1c10f59efa56b737573a",
+      "bytes": 10129
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11914.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "d24fdeed188c2968311da1f892811782f9f81398ee313cd2a57969dc1cab4842",
+      "bytes": 9998
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11916.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "bf8967fd74b6186edc2030d5d96ae27e9160058dfb4698dcedda45a23d7776e5",
+      "bytes": 10199
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11915.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "c27f76b4be7124f6b7114092ef10225e117b59b53b04e0d0f8176cdd22739a1b",
+      "bytes": 10248
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11917.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "354363e49da94af4a459571c54229fc5c8250d460f934e6e28893aeb9a78e6ad",
+      "bytes": 10126
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11918.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "bba1328e1fb1cd01a2243af31f0828267517c471d9b3ce76f8690ab4d713e467",
+      "bytes": 10278
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11921.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "81e16ac5b6862c38daa81428fe19d07d5d8078d13e6d76512f2101fea95f731d",
+      "bytes": 10042
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11920.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "431ab03b018adb0235c74683b94d40d2e95b0707d6ead4cb1d8195fdf7650ad4",
+      "bytes": 10280
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11923.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "fca5de83680f842b4edc3683fa0812db04766dce93e5ba597a317b124bf8d066",
+      "bytes": 10271
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11922.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8b7f4ed8cd414dfe78c389f7e6000dd461001188b6a84a2a218fd7cfb3cedf5b",
+      "bytes": 10602
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11919.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "5a5fa68c07453ec5b011e13c37ba7a8f707c2c3458af1041be723ca3383ff896",
+      "bytes": 10002
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11926.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "02abafdc95c131a91bbdfd69eabbdd1184d908fc7936638a433dde74eaa5cf16",
+      "bytes": 10267
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11924.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "d537b4f99ce7d3940aad9443c1b7a31797370758e5e9e6c5049fbb651a795580",
+      "bytes": 9905
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11925.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "93109703893bc880ed3b0ba6056b01154cd9095fc0eb1e6a18246476886b8fd5",
+      "bytes": 10002
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11927.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "4c6b751985be794a5376472587be5c6feacf4a4a2b3bab99a6a9be135847c90d",
+      "bytes": 10044
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11930.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "e6e0487023101ea3e3cfec15ba858aff25404c21315e5fe4d5af59072fc8eccb",
+      "bytes": 10061
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11931.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "1b6d65bcdb1db0795176d0252f4d511a2abf01c1fe2465463d949e9c743e4d1d",
+      "bytes": 9936
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11928.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "de965b2f511834735b01e685e8b3d6a1aeac62a96f54e925312ebd8348b98724",
+      "bytes": 13180
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11929.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "f2a9647e28a04df04f87a8b4e93293c45951d3fc873346720a12eebdf53903c1",
+      "bytes": 10290
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11933.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "d7fe0c2dc21bf39045a736a3d5282d417bc9d2120c5731c57f531b0335225a28",
+      "bytes": 10247
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11934.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "ca629732124cecb170cfd3971bde85159b8a6a8e841d48751b43b5795c1a01e4",
+      "bytes": 10284
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11932.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "927712b4b36782b0177f68648a1d2e93ec7e97498cea90ccc75513c98706adc3",
+      "bytes": 10200
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11938.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "1db3fa9aebcae7ceceb5c940a9dda48d5398303ee3b02bf9e7625ca9f5299546",
+      "bytes": 10595
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11936.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8d810c5fde8050fb8cae7edd5764832aa44a7e31f86f0ed0388b280a02b0d6df",
+      "bytes": 9888
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11935.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "c0ab7885d4e10f9d9b9e7949e23fd6d73cfe9df4f3f1a06407ad84cceef92842",
+      "bytes": 9737
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11939.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8dc7bfc2e69fcb71482f052a5633b2b25decfedf2df20bfafb05ea6fcfff487a",
+      "bytes": 10154
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11941.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "7afb6ffd0fad926c1c64e3b7e6b16eb4a22528180d853937083d1c728d773ea7",
+      "bytes": 10005
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11942.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "549f589c1c6834b9063cb163c0c34e112c59669ab35b27d7b8d9f299fd78e149",
+      "bytes": 9872
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11940.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "0dff751905ac20eb17c2b5e355d00807879f00d6acff46cabc8acdbffcb4c14a",
+      "bytes": 10308
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11943.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "4722995ed85c602d73f8e5d570964bc6803ad7ee2ab7a5f629f6a170ceda8e69",
+      "bytes": 10181
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11946.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "4756a75212156ce6e53b78e41af7d096f5a3039fddbf651f7fcc3d8068ec5102",
+      "bytes": 10282
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11945.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "5141072e790ed40ee7ad4fe63afbe84590bb371f3eb5302e86bfb6c6814ec828",
+      "bytes": 10489
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11937.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "af4aefa39924ca84e609b8ffcfd2ed8717407ec03ccebb23925861c81472b10d",
+      "bytes": 9928
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11947.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "c8d929d364f39f38d8456532927633ae200dc343db01c367a49f6b89f5a3dc1a",
+      "bytes": 10354
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11949.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "986c77262664c01064ddf2f755afcbed1b5d9324b844e196a1f4cbfcfc63d647",
+      "bytes": 10831
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11944.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "6c791028df2012e59dffbb69242d74abd6794b7c59e1f6cb661aca1e69472c47",
+      "bytes": 10406
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11948.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "fa962eafeb8d26d31e1ec5a29685d4d5869259561fb75ec49697ec0391301efb",
+      "bytes": 9763
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11950.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "7f1b53d2ea62f580ecf9025044dfb4b7e349474a5f1cd87eee66076445418c0b",
+      "bytes": 10064
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11953.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "c6972961afe1b8a1ff2cc163fe499185ce270ae9ebcd9cf409c7f33de8e7e937",
+      "bytes": 6469
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11951.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "bc964a30d13a2e17c0afdb5070b3158d0478e17b4b278e2454324c9a176f9a74",
+      "bytes": 10156
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11956.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "9af2eb4b3c1cc4ffb036ce6412cdb015f7059a71bdb28a3a3c8d94fd818e054e",
+      "bytes": 7059
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11952.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "07760d5cb44519ca01f5d13cc5e611308f58298546c52b79b98104899e42929d",
+      "bytes": 7805
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11954.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8d995996f1f45acec2f3d561035f88d9a80424273ebbb22de9b34e9ca69bd783",
+      "bytes": 6791
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11959.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "cb8f973e7312f89f63e5885c92974b6342798fad20e1cf948e6baf5fe0c076b0",
+      "bytes": 7300
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11957.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "691462a480830574baa8679282787e781c42846abbaea702aa8ca718fbb1f5bc",
+      "bytes": 6848
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11955.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "37218652ea5d2eef23b7c6011dd134e413b37bf3f44606ec1ee9ea6cff095b5f",
+      "bytes": 6647
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11961.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "7f8ceb78039291a14bf3dc97b5b172d4628c4b6c8653f412046fbd0f29269d85",
+      "bytes": 6757
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11958.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "6bbbebe8e579c6fabda5a95c661da009a899fd3ce591e71189c735506de80efa",
+      "bytes": 7272
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11963.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "a5f81968f8ec174a86d0d9748e6a975a1570b849d95ac51b5119ad4be2196b97",
+      "bytes": 6939
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11962.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "8b1c264560297e19b3afc106e39f265a27c394ea9ac2fa3b9997a650b1fa648a",
+      "bytes": 15265
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11960.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "496be20fd7ff2d21f910d1166585be09a057002164482e83ed49e633a58db569",
+      "bytes": 6903
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11964.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "d60405e60903abed5e0179ee5ccde46b918eec0d824b64c33a52e715dd50565b",
+      "bytes": 7360
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11965.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "3c190dc6c81a39e7ab6b343eeab22e7e2e6059f408a33a003fefad24b063249a",
+      "bytes": 11268
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11966.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "4fbf85cb49d291797722cc22e77882f95a1230fd693aa769aa50479a9e966fe5",
+      "bytes": 6990
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11969.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "a13a7768defedf703ce9c0c1a16d67eb8a84e8e167062663ab5a2ebea8ad97db",
+      "bytes": 10618
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11971.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "faa998122f55ad99ff99a54f621461c51668f902cb70a64cf93010c1c18b6b1e",
+      "bytes": 4775
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11970.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "292325e4e32564e9da49b5acb1e8a9e258f7eb83f601d12517a2a5457ea210bf",
+      "bytes": 7380
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11968.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "e907f74f889537f45625709bcd535fea2efc63b4580ad03e175e34f3e3b960bf",
+      "bytes": 14509
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11973.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "3334b59898273e50ece488b4fd38221aa74a7bc1176d5dd749f4edcc5473dda1",
+      "bytes": 14968
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11967.json",
+      "retrievedAtUtc": "2026-12-16T04:48:20Z",
+      "status": 200,
+      "sha256": "76bfa173c3ad796acf2b4a1eb4562ff39cddd40a62f3b4e68b62b3051fdc82b1",
+      "bytes": 14281
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11972.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "f1cce1db049c313179aeec2ec3f81c9bc50a04d7ffe16dcf09b1361857a6162f",
+      "bytes": 14018
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11974.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "f82ed645fe622b33f048729eea56c65144e1cb0cd130db2481c0c5971bf4864b",
+      "bytes": 7158
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11977.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "6b5b0e8c69fe36a2eb97bbeeaec43d03453d741abc2a9f34833c38265eadedb1",
+      "bytes": 7221
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11975.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "c590cb54433c2aab1d55bf0f4fe84e332e85d01920f925f3f2a6490b13d52d42",
+      "bytes": 6691
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11978.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "9a228604b10406dbcaeb8533a9f04ab0be16707a3620b4d723e81d8e463f8d7d",
+      "bytes": 6964
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11976.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "085ffb9a96b968d75501a8212e684609945e69cf4cf68c2e44e8a08a0e768af0",
+      "bytes": 14410
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11980.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "b9e59833b0a639133ecd482eb08b3e699926fa3c4975dcc61010d2805a1637c0",
+      "bytes": 14359
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11979.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "2c1d31978ec9fae084f94d782e124d6a2756e4fd2c7fb55c38fb0c2235e351ec",
+      "bytes": 7338
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11982.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "8baac5992ca28080f155ebac2b160acefa285231718130c685f3988f7db085d9",
+      "bytes": 7022
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11981.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "28f68abb4ab6b967ef2193ff187179cca2848926d6cf994eb7ba7f2e4c1c0092",
+      "bytes": 15231
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11983.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "0fe4c1fe23832e29019af9f0afb04f612494c8e4edacfba07da8c275fbea41a1",
+      "bytes": 6489
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11985.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "6d4fcc16188a472ee1dd6015087ba4b35b7beffdce782bf53e5aebe64c9d7b90",
+      "bytes": 11254
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11984.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "a32a5b3d59f211f7af31e02c9e02a4a056cf8dec18b7a6ee8b8b55fdd8bf7320",
+      "bytes": 6874
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11987.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "79603c97e4637aaa2ff2272a5e45a5c25dc176db9b114463f0964b68750752b3",
+      "bytes": 6717
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11991.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "5bdd354ec1f43d68b8c8292d98c8b3d801f050d9444f7f14303a47bafb9a73b3",
+      "bytes": 14560
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11989.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "28d9e9d2d11b68bdbf2b069b88c1fdb8a1483421366b924219af218320805033",
+      "bytes": 7033
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11986.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "6c15df555422532a4a47871a565fa0d7d84879c6e5d9949d5fcbead9048186af",
+      "bytes": 7148
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11988.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "975419ab913f62fce1b16e31efb7d84fcc7637a13875be99519adb641e89e2b3",
+      "bytes": 14429
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11990.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "217027f8e8412950dede8174a18aa1d2a187a8a21ce5fa3a1826da77b84d8192",
+      "bytes": 14288
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-16024.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "37bbe28382ec809eaac4e9a44c1da189998ba5870185a5af1dcb104d4fe26a6a",
+      "bytes": 3852
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-11992.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "f3e2fd9a18969c3412458bc5c8f6f62c2540c8f658fb911a66ea2f3ae433aa5c",
+      "bytes": 6623
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-15494.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "fdf88980d6d69f578a35d2478b72eb1e369a362ebde46b59083adc1df211be80",
+      "bytes": 8503
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-16025.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "84a9cc4742a8adf2c63385ddcca7e8ef8ff2b65d1e431a6cc4b00fdabf57b838",
+      "bytes": 3852
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-16476.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "bda260797cb8f6a52fd539bef424f24d093002df04b0fe9794d53767b71a3849",
+      "bytes": 9845
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-16026.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "50a5d8d415f0c5eafec6f6b1b8340523834ab9a1a69d6d66d2989686e0962ac9",
+      "bytes": 3644
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-1929.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "b8f04ab90f73e81fc4205f74f461fa7ce62716803f4041bcb6c5e2d5eb88f965",
+      "bytes": 2087
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-16032.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "34003ab8d5709269b4f3dc360b19bf8e2edbe460eb6da28fe2b91fe6613ac3bc",
+      "bytes": 3984
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-17630.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "5eb0c95b1e0e8039953b2a6adfdee4adfa777a6855ea7098f3e29dc27cd34690",
+      "bytes": 3947
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-1932.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "51af9fc749d897fc8aaf3c7837ee06b481bf2bc9d6d0d9b606b785d56108d5ad",
+      "bytes": 2178
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-1931.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "e207ccb01fc9f89a830e73d5e9a2dfc1aa583b5c9b91946b13103b11332c75a3",
+      "bytes": 2118
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-2307.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "176086357f0f4147444923c4e08fcc677b18dd62d4365e86c0093f66e2ffcaa0",
+      "bytes": 2848
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-2306.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "f7ab2a4f9fec0079fc90504bbafc35e7938768fd65d29ba9c493e7df0a7d8286",
+      "bytes": 3077
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-1930.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "1ea146f838c24ddc7b26a88962f3ad23708a9c0630ca39b58fd54a29db1248f4",
+      "bytes": 2258
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-3020.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "0ec331e1a0ec2413094545a914f475f1dd68eab9a86dbe689437560d9bcb617b",
+      "bytes": 2061
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-3176.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "07b347feb7c8dd99af57c0963650b1be9c786ecf19b875ae59af2458d7f15a3d",
+      "bytes": 3164
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-3177.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "cffe825c5500537664a0501fbb007aab9087d2d83e643c624c51b7a51404c39d",
+      "bytes": 3173
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-3179.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "00a338f731468b731a210dfba2ba49fe60c5bfe773aa6c2957094100fc99ae09",
+      "bytes": 2133
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-6982.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "acc31891f43624caaef8d9a73abbfba834d314a9cd08b1f0339e08cf9e3bc6ad",
+      "bytes": 2873
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/MAL-2026-3178.json",
+      "retrievedAtUtc": "2026-12-16T04:48:21Z",
+      "status": 200,
+      "sha256": "1330993ebbd2672daa82526557dbd778ad2ea0bf0058881e1067a079d453f03a",
+      "bytes": 3136
+    },
+    {
+      "url": "https://registry.npmjs.org/@cherrydotfun%2Fminiapp-sdk",
+      "retrievedAtUtc": "2026-12-16T04:48:56Z",
+      "status": 200,
+      "sha256": "672479d21e12b226cde2b1f5a1a72378e6a102ac7a625716ddd3537e2a65289f",
+      "bytes": 116713
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fexceptions",
+      "retrievedAtUtc": "2026-12-16T04:48:56Z",
+      "status": 200,
+      "sha256": "beb851b71891ed53ddc0c92769d33197b753eb00063782b60d33d4cce8f78cc3",
+      "bytes": 1866363
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fnetworks",
+      "retrievedAtUtc": "2026-12-16T04:48:57Z",
+      "status": 200,
+      "sha256": "e32812c049873ae9d5dd5d442ebbfa9232de137a379eab9a7b9931a8ffdab9ab",
+      "bytes": 2261226
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fts-types",
+      "retrievedAtUtc": "2026-12-16T04:48:57Z",
+      "status": 200,
+      "sha256": "ff6ddbeaff5cbad60d477e7573a8b5cf2ca3aad5c38552488d4c1d0c53afa8e0",
+      "bytes": 1555976
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Futils",
+      "retrievedAtUtc": "2026-12-16T04:48:58Z",
+      "status": 200,
+      "sha256": "96d9717aaf0eb99218cc2c6ecfdecf8264ea841fb69addf11a19d546c2793f96",
+      "bytes": 2589811
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-base",
+      "retrievedAtUtc": "2026-12-16T04:48:58Z",
+      "status": 200,
+      "sha256": "b3ce1020051b1668c07cb31af57fdb4b3bd9f75a8d9e557f00eec4757402d0c7",
+      "bytes": 1566162
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-core",
+      "retrievedAtUtc": "2026-12-16T04:48:59Z",
+      "status": 200,
+      "sha256": "a2f3c646eed58bdfe44d4fd8666c7c07416fca6bd4cbfffee51bc4b39906a289",
+      "bytes": 1588056
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-cosmos",
+      "retrievedAtUtc": "2026-12-16T04:48:59Z",
+      "status": 200,
+      "sha256": "e78ebe548cd52123ccea44afbb97993f832371d5f66935aade8a2e0f08806d02",
+      "bytes": 1574358
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-cosmos-strategy",
+      "retrievedAtUtc": "2026-12-16T04:48:59Z",
+      "status": 200,
+      "sha256": "8f627604b1d3fe9f5ba9e6906381271e8212921685acd2627975a9dd9403702d",
+      "bytes": 1566693
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-cosmostation",
+      "retrievedAtUtc": "2026-12-16T04:49:00Z",
+      "status": 200,
+      "sha256": "0a728637f36c61efc785ebb4ed9a529c7031fa637be355a06134c638e2f44d2d",
+      "bytes": 1578190
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-evm",
+      "retrievedAtUtc": "2026-12-16T04:49:00Z",
+      "status": 200,
+      "sha256": "5bc9f7434c3e6f557cbeae495ac469b87972a014f0e57ce1fc171d2e6f6094a1",
+      "bytes": 1547085
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-ledger",
+      "retrievedAtUtc": "2026-12-16T04:49:01Z",
+      "status": 200,
+      "sha256": "3a250759ae9c0aa7226dd24611f1c74eb7afeabdaf96eda9320f1c2355d71f44",
+      "bytes": 1679872
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-magic",
+      "retrievedAtUtc": "2026-12-16T04:49:01Z",
+      "status": 200,
+      "sha256": "6f1e09f977950dcff2cf0da4dfbfce416258d023ea07d30df92785536b79d5eb",
+      "bytes": 1540306
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-private-key",
+      "retrievedAtUtc": "2026-12-16T04:49:01Z",
+      "status": 200,
+      "sha256": "85aa7d39d76b6958ca32d93a881c79e494c11942aa2a29a681bbfc40f240a682",
+      "bytes": 1518698
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-strategy",
+      "retrievedAtUtc": "2026-12-16T04:49:02Z",
+      "status": 200,
+      "sha256": "03e5aec3c5d5ea5621dc9b2c6cc0347f431949e7701e0b6961bb0e29939e1ecd",
+      "bytes": 1725450
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-trezor",
+      "retrievedAtUtc": "2026-12-16T04:49:02Z",
+      "status": 200,
+      "sha256": "59b1375719105f2fcde24e69be459018bf5f058ebf5892eeaca915f6f846b4b1",
+      "bytes": 1556160
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-turnkey",
+      "retrievedAtUtc": "2026-12-16T04:49:03Z",
+      "status": 200,
+      "sha256": "6bc574529a3cb96f71e34bf6b6a49c3d8bbfc754712d24a31bd201a7fd0157fa",
+      "bytes": 1032851
+    },
+    {
+      "url": "https://registry.npmjs.org/@injectivelabs%2Fwallet-wallet-connect",
+      "retrievedAtUtc": "2026-12-16T04:49:03Z",
+      "status": 200,
+      "sha256": "cdf5a83f9475a5aa1e8a64edbd14663f62882247cf907a607cf25d9b689634b4",
+      "bytes": 1558643
+    },
+    {
+      "url": "https://registry.npmjs.org/neteller",
+      "retrievedAtUtc": "2026-12-16T04:49:04Z",
+      "status": 200,
+      "sha256": "901e27e7ebb64bd1f8cb750c51e6dafb7eef422d59e92944a86010b928f836dd",
+      "bytes": 399
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-api",
+      "retrievedAtUtc": "2026-12-16T04:49:04Z",
+      "status": 200,
+      "sha256": "929a29490258d4db366b3ca55e398e5d3fddf23565f69201c7d7f1231366a12f",
+      "bytes": 478
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-cards",
+      "retrievedAtUtc": "2026-12-16T04:49:04Z",
+      "status": 200,
+      "sha256": "e02961ef357b433e56867082732e50dde05f8b2fed96c5b92017bffb3eea1fb3",
+      "bytes": 409
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-checkout",
+      "retrievedAtUtc": "2026-12-16T04:49:04Z",
+      "status": 200,
+      "sha256": "a327bda2ae8a79ee7896576e31b5254125807f14a83524724366f2de6c820d63",
+      "bytes": 488
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-fraud",
+      "retrievedAtUtc": "2026-12-16T04:49:04Z",
+      "status": 200,
+      "sha256": "2be6b81a01a487ea2b5074a4bca534da76b3d4ef5d5f4a89b945eefad64b183a",
+      "bytes": 409
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-js",
+      "retrievedAtUtc": "2026-12-16T04:49:05Z",
+      "status": 200,
+      "sha256": "d652ef52eb288d7e781fbe0d760ff3574a7a55553451410811948b2334cb9fc3",
+      "bytes": 476
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-kyc",
+      "retrievedAtUtc": "2026-12-16T04:49:05Z",
+      "status": 200,
+      "sha256": "e2f18c2eed53444d0281ab568b0b5daa9242268404e4fff06d1e033f3c8718d3",
+      "bytes": 405
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-node",
+      "retrievedAtUtc": "2026-12-16T04:49:05Z",
+      "status": 200,
+      "sha256": "b813338a853d4fa75d3649cc1252b9313e5c8d7806d291a862ebad5c67fe63d1",
+      "bytes": 480
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-payments",
+      "retrievedAtUtc": "2026-12-16T04:49:05Z",
+      "status": 200,
+      "sha256": "a6d322f4ea26b7a323c04f1a7d4fd3d8952baa3883787dc0462bca528c790cd1",
+      "bytes": 488
+    },
+    {
+      "url": "https://registry.npmjs.org/paysafe-vault",
+      "retrievedAtUtc": "2026-12-16T04:49:05Z",
+      "status": 200,
+      "sha256": "53ff2d80cf90e359b673feef1d6a778fb0a2733e8bf4d8b9640dbb45a1f18ad0",
+      "bytes": 409
+    },
+    {
+      "url": "https://registry.npmjs.org/skrill",
+      "retrievedAtUtc": "2026-12-16T04:49:06Z",
+      "status": 200,
+      "sha256": "3328ac2e6d0f64bdd1351b1dd979bd2fc1adad271a4346e143c817a13677e559",
+      "bytes": 395
+    },
+    {
+      "url": "https://registry.npmjs.org/skrill-payments",
+      "retrievedAtUtc": "2026-12-16T04:49:06Z",
+      "status": 200,
+      "sha256": "67548b0f941dccea38bc7b614b48b93cf57eeabd5a49f43e38354f38e6d18410",
+      "bytes": 413
+    },
+    {
+      "url": "https://registry.npmjs.org/skrill-sdk",
+      "retrievedAtUtc": "2026-12-16T04:49:06Z",
+      "status": 200,
+      "sha256": "04078e17847711bd727df279a0397fc4e27a422390f5c8b53a9a0aba4e5e665f",
+      "bytes": 403
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/modified_id.csv",
+      "retrievedAtUtc": "2026-12-16T04:52:45Z",
+      "status": 200,
+      "sha256": "6a98c07fff722d767ca7497e5dd33f6ac5e76efa454b091b9d8e9249602e0dc0",
+      "bytes": 3048
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-q5pw-pp6j-mvfc.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "e816d6e7032ec23d48bb42821fc55319d541144edc6849c505f4fa2b12b60af8",
+      "bytes": 10051
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-6f4g-xm8v-pgv6.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "ca9176177da573ccf35e07a11c8b8116b95f78861717ec1e29b60217ed0a55c7",
+      "bytes": 5232
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-xcf7-88g6-7xr8.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "9a50d11344fe6e7e38b6cc8a84fdf576a94564f1bde7ea8c94ffd8af593c5a1d",
+      "bytes": 3420
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-rm8w-w798-g545.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "702e338c686c887c85ef72f353add4e65be312742db6bf9c82df9f95636ca473",
+      "bytes": 5060
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-6wcv-rj3c-mhv3.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "4112be76939ab6924e9840f68cc73eb55cc97dd85d652b2b1fce1ee4dc928c49",
+      "bytes": 5156
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-whr6-fgpq-fpv9.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "dbde24dc93633d6af1de3e132ef8e64647f0ce732eecdf09d804fc73ddc0a08c",
+      "bytes": 6138
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-jf3h-8jvx-vcrg.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "09965f8614bc4d431844881708d21b6699a18449685eba283fa0f887d9baabae",
+      "bytes": 5005
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/GitHub%20Actions/GHSA-88f4-frh5-gmcr.json",
+      "retrievedAtUtc": "2026-12-16T04:52:51Z",
+      "status": 200,
+      "sha256": "977acf21406187be943e98701937cb1aab057bc8a56c556767d67ad0788aae0e",
+      "bytes": 5687
+    },
+    {
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+      "retrievedAtUtc": "2026-12-16T04:53:14Z",
+      "status": 200,
+      "sha256": "73390bb413642e513984879d43049ab8b72c5d4b9b2142b650f9ea2af93f15ce",
+      "bytes": 38716753
+    },
+    {
+      "url": "https://www.aikido.dev/blog/popular-code-generator-for-tanstack-query-hit-by-supply-chain-worm",
+      "retrievedAtUtc": "2026-12-16T04:56:04Z",
+      "status": 200,
+      "sha256": "bcb607dee3d851dcfbfe93d06fa88b8fecb20da73978bd4cecf2976229c8dc21",
+      "bytes": 320098
+    },
+    {
+      "url": "https://www.aikido.dev/blog/shai-hulud-npm-resurfaces",
+      "retrievedAtUtc": "2026-12-16T04:56:04Z",
+      "status": 200,
+      "sha256": "c7796efe15b430ef180b5db36bfdffd7016e54e08cbf1319cc8a426726499556",
+      "bytes": 303873
+    },
+    {
+      "url": "https://www.aikido.dev/blog/compromised-github-action-codfish-steals-secrets",
+      "retrievedAtUtc": "2026-12-16T04:56:04Z",
+      "status": 200,
+      "sha256": "2c345cbbc9672a40e25ae074ef4189429f8441f39d59e81d13dec3a7a9473b0e",
+      "bytes": 310582
+    },
+    {
+      "url": "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack",
+      "retrievedAtUtc": "2026-12-16T04:56:04Z",
+      "status": 200,
+      "sha256": "9217426c03f4fbef974a955983ab6f9608681d6f4f47b336136e7cd65ccc3016",
+      "bytes": 313667
+    },
+    {
+      "url": "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
+      "retrievedAtUtc": "2026-12-16T04:56:04Z",
+      "status": 200,
+      "sha256": "43ba6eff949396880e7ae1aa7fa6a8bde0abd8cc64ebd46194a3d64d3c15aa83",
+      "bytes": 312643
+    },
+    {
+      "url": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
+      "retrievedAtUtc": "2026-12-16T04:56:05Z",
+      "status": 200,
+      "sha256": "4b0c6ba9b83a5c0a4c375473a7e340c1e1a32a59e3b3df759b7b6d5c088193f6",
+      "bytes": 317710
+    },
+    {
+      "url": "https://safedep.io/blog/memtensor-sckit-worm-npm-pypi",
+      "retrievedAtUtc": "2026-12-16T04:56:05Z",
+      "status": 200,
+      "sha256": "7465758d46a19f307915a12267cb359c99d9ea3626edaea8cbda6413a00f3518",
+      "bytes": 710838
+    },
+    {
+      "url": "https://safedep.io/blog/jscrambler-npm-supply-chain-compromise",
+      "retrievedAtUtc": "2026-12-16T04:56:05Z",
+      "status": 200,
+      "sha256": "6a35ef1606c443f72adf06af46d1244871e44300ab29bdb802a3498fb4836a46",
+      "bytes": 654955
+    },
+    {
+      "url": "https://afine.com/blogs/hunting-glassworm-open-source-detection-for-invisible-supply-chain-payloads",
+      "retrievedAtUtc": "2026-12-16T04:56:05Z",
+      "status": 200,
+      "sha256": "f171ced43d57f90abce9489c4033bf01fc4e3237040b0c5e16fdb624f3157463",
+      "bytes": 125788
+    },
+    {
+      "url": "https://socket.dev/blog/glassworm-vscode-themes",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 403,
+      "sha256": "4c5104f3498149333785fd8d6855afb98e73ac4c80d971997d362e182b4f043b",
+      "bytes": 5197
+    },
+    {
+      "url": "https://socket.dev/blog/glassworm-loader-hits-open-vsx-via-suspected-developer-account-compromise",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 403,
+      "sha256": "3cd8a3c29ddf8a8d6ef13d6184f1471bb8147315bba1e4ba6a8de2c6f22b442a",
+      "bytes": 5392
+    },
+    {
+      "url": "https://socket.dev/blog/mini-shai-hulud-actions",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 403,
+      "sha256": "a7d66d0430eef132f889f2f41a8720b7fbbf435e3b5bfbd5687a6a6cff4a1611",
+      "bytes": 5194
+    },
+    {
+      "url": "https://socket.dev/blog/npm-pypi-campaign-typosquats-popular-secure-payment-apps",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 403,
+      "sha256": "2dca01e9fcb0f5338cd9b41c3c61884a46f20beb6bddcfb63db1385e217f1aa2",
+      "bytes": 5344
+    },
+    {
+      "url": "https://cursor.com/blog/claude-code-extension-security-notice",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 200,
+      "sha256": "3841eeb768f4f7da7fe103f4a0b725c248cf2c744ecf7125026b2ab5d2b2989d",
+      "bytes": 144350
+    },
+    {
+      "url": "https://cursor.com/blog/security-incident-update",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 200,
+      "sha256": "dfced0b6154ead2344816ce8e45beee1068fb17423ec2137d56625bfb3e12934",
+      "bytes": 122951
+    },
+    {
+      "url": "https://www.stepsecurity.io/blog/claude-code-extension-trojanized",
+      "retrievedAtUtc": "2026-12-16T04:56:06Z",
+      "status": 200,
+      "sha256": "d4a9e7d666befa74cc96fd416d5f996d679e89c629662fe1e5195057db89ef52",
+      "bytes": 187559
+    },
+    {
+      "url": "https://raw.githubusercontent.com/afine-com/glassworm-hunter/main/data/ioc.json",
+      "retrievedAtUtc": "2026-12-16T04:56:56Z",
+      "status": 200,
+      "sha256": "aa8ce94994e0333c417cb55b9c8e20d1538cda9bc890418df330411c745cc9e1",
+      "bytes": 49171
+    }
+  ],
+  "notes": "HTML hashes identify the retrieved copies only. Socket pages could not be re-read, so their items keep the November 7/9 basis as recorded in the ledger."
+}
