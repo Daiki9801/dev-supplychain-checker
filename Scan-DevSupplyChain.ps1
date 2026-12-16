@@ -8541,7 +8541,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='5210e1209aa07dd76aabaa3e5ddbd92fc7f02ef85bb303076fa150ab9ff5b750';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='c53f5224d5b06c5bd164c9217aa0c994808f49292c3ce12a2737c11a43512a93';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }
@@ -9744,7 +9744,9 @@ function Get-TrueChainDropSignalNames {
 }
 
 function Resolve-SafeLocalScriptReference {
-    param([string]$BaseRoot, [string]$RawPath)
+    # -NoSideEffects answers "would the ChainDrop persistence checks resolve this?" without
+    # recording statistics or coverage failures a second time.
+    param([string]$BaseRoot, [string]$RawPath, [switch]$NoSideEffects)
     if ([string]::IsNullOrWhiteSpace($BaseRoot) -or [string]::IsNullOrWhiteSpace($RawPath)) { return $null }
     $match = [regex]::Match($RawPath.Trim(), '(?i)^\s*(?:(?:node|bun|powershell|pwsh|cmd)(?:\.exe)?\s+(?:(?:-File|/c)\s+)?)?["'']?(?<path>(?:\.?[\\/])?[A-Za-z0-9_.@-]+(?:[\\/][A-Za-z0-9_.@-]+)*\.(?:js|mjs|cjs|ps1|cmd|bat|sh))["'']?(?:\s|$)')
     if (-not $match.Success) { return $null }
@@ -9759,8 +9761,8 @@ function Resolve-SafeLocalScriptReference {
         if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { return $null }
         if (Test-PathHasReparsePointBelowRoot -RootPath $rootFull -CandidatePath $candidate) { return $null }
         $info = Get-Item -LiteralPath $candidate -Force -ErrorAction Stop
-        if ($info.Length -gt 2097152) { Register-CoverageFailure -Scope 'candidate' -Path $candidate -Kind 'startup-script' -FailureType 'too-large' -Critical $true; return $null }
-        Add-ScanStat -Name 'incidentScriptReferencesResolved'
+        if ($info.Length -gt 2097152) { if (-not $NoSideEffects) { Register-CoverageFailure -Scope 'candidate' -Path $candidate -Kind 'startup-script' -FailureType 'too-large' -Critical $true }; return $null }
+        if (-not $NoSideEffects) { Add-ScanStat -Name 'incidentScriptReferencesResolved' }
         return $candidate
     }
     catch { return $null }
@@ -9843,6 +9845,193 @@ function Scan-ClaudeSessionStartPersistence {
         if (Test-ChainDropReferencedScript -Path $resolved) {
             Add-Finding -Severity 'DANGER' -Category 'NPM_CHAINDROP_CLAUDE_SESSIONSTART_PERSISTENCE' -Title 'Claude SessionStart hook references a ChainDrop-shaped local script' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern 'SessionStart') -Evidence ("hook=SessionStart; localScript={0}; script content redacted" -f (ConvertTo-RedactedPath $resolved)) -Recommendation 'Do not start Claude Code in this workspace until the hook and referenced script are reviewed.' -RiskType 'fetch-execute' -Confidence 'high' -Check 'AiMcp' -DetectionMethod 'static-file'
         }
+    }
+}
+
+# Repository-planted agent hooks and folder-open tasks run local scripts when a
+# project is opened or the agent is used. The capability is CAUTION, reported
+# loader traits raise it to WARN, and strong static evidence in the referenced
+# script raises it to DANGER. Nothing is executed and script text is never
+# copied into a report. Paths are resolved without assuming a separator.
+function Get-AgentHookActivation {
+    param([string]$Agent, [string]$EventName)
+    $name = ([string]$EventName).ToLowerInvariant()
+    if ($name -eq 'sessionstart') { return 'on-session-start' }
+    if ($Agent -eq 'claude' -and $name -in @('userpromptsubmit','stop','subagentstop')) { return 'on-every-prompt' }
+    if ($Agent -eq 'gemini' -and $name -in @('beforeagent','afteragent','beforemodel','beforetoolselection','aftermodel')) { return 'on-every-prompt' }
+    if ($name -in @('pretooluse','posttooluse','beforetool','aftertool')) { return 'on-tool-use' }
+    return 'on-agent-event'
+}
+
+function Resolve-AutorunLocalScript {
+    param([string]$BaseRoot, [string]$CommandText)
+    if ([string]::IsNullOrWhiteSpace($BaseRoot) -or [string]::IsNullOrWhiteSpace($CommandText) -or $CommandText.Length -gt 4096) { return $null }
+    try {
+        $match = [regex]::Match($CommandText.Trim(), '(?i)^\s*(?:(?:node|bun|deno(?:\s+run)?|python3?|py|sh|bash|zsh|powershell|pwsh|cmd)(?:\.exe)?\s+(?:(?:-File|/c|-NoProfile|-NonInteractive|-ExecutionPolicy\s+[A-Za-z]+)\s+){0,4})?["'']?(?<path>(?:(?:\$\{?(?:CLAUDE_PROJECT_DIR|GEMINI_PROJECT_DIR)\}?|%CLAUDE_PROJECT_DIR%)[\\/])?(?:\.[\\/])?[A-Za-z0-9_.@-]+(?:[\\/][A-Za-z0-9_.@-]+)*\.(?:js|mjs|cjs|ts|py|ps1|cmd|bat|sh))["'']?(?:\s|$)', [Text.RegularExpressions.RegexOptions]::None, [TimeSpan]::FromSeconds(2))
+        if (-not $match.Success) { return $null }
+        $raw = $match.Groups['path'].Value -replace '^(?:\$\{?(?:CLAUDE_PROJECT_DIR|GEMINI_PROJECT_DIR)\}?|%CLAUDE_PROJECT_DIR%)[\\/]', ''
+        $parts = @($raw -split '[\\/]' | Where-Object { -not [string]::IsNullOrEmpty($_) -and $_ -ne '.' })
+        if ($parts.Count -eq 0 -or $parts -contains '..' -or $raw -match '^[A-Za-z][A-Za-z0-9+.-]*:') { return $null }
+        $separators = [char[]]@([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
+        $root = [IO.Path]::GetFullPath($BaseRoot).TrimEnd($separators)
+        $candidate = $root
+        foreach ($part in $parts) {
+            $candidate = [IO.Path]::Combine($candidate, $part)
+            if (-not (Test-Path -LiteralPath $candidate)) { return $null }
+            if (([IO.File]::GetAttributes($candidate) -band [IO.FileAttributes]::ReparsePoint) -ne 0) { return $null }
+        }
+        $candidate = [IO.Path]::GetFullPath($candidate)
+        if (-not $candidate.StartsWith($root + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { return $null }
+        if (Test-IsSecretInventoryFile ($candidate -replace '/', '\')) { return $null }
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { return $null }
+        $info = New-Object IO.FileInfo($candidate)
+        return [ordered]@{ path=$candidate; relative=([string]::Join('/', [string[]]$parts)); length=[int64]$info.Length; file=$info }
+    }
+    catch { return $null }
+}
+
+function Get-AutorunScriptAssessment {
+    param($Script)
+    $reasons = New-ArrayList
+    $strong = ''
+    $relative = ([string]$Script.relative).ToLowerInvariant()
+    $segments = @($relative -split '/')
+    if ([int64]$Script.length -gt 1048576) { Add-ListItem $reasons 'large-script' }
+    if ($relative.StartsWith('.github/') -and -not $relative.StartsWith('.github/workflows/')) { Add-ListItem $reasons 'github-non-workflow-location' }
+    else {
+        for ($i = 0; $i -lt ($segments.Count - 1); $i++) {
+            if ($segments[$i].StartsWith('.') -and $segments[$i] -notin @('.claude','.gemini','.vscode','.husky','.github')) { Add-ListItem $reasons 'hidden-directory'; break }
+        }
+    }
+    if ([int64]$Script.length -le ([int64]$MaxFileSizeMB * 1024 * 1024)) {
+        try {
+            $hash = Get-BytesSha256ForFile $Script.path
+            if (-not [string]::IsNullOrEmpty($hash) -and $null -ne $script:Context.iocIndexes -and $script:Context.iocIndexes.fileHashes.ContainsKey($hash.ToLowerInvariant())) { $strong = 'known-artifact-hash' }
+        }
+        catch { }
+        if ([string]::IsNullOrEmpty($strong)) {
+            $read = Read-TextFileSafe -File $Script.file
+            if ($read.ok -and -not $read.isBinary -and -not [string]::IsNullOrEmpty([string]$read.text)) {
+                $text = [string]$read.text
+                $language = 'plain'
+                if ($relative -match '\.(?:js|mjs|cjs|ts)$') { $language = 'javascript' }
+                elseif ($relative -match '\.py$') { $language = 'python' }
+                if (Test-AiFetchExecutePattern $text) { $strong = 'fetch-execute' }
+                elseif ((Get-AiSecretExfilAssessment -Text $text -Language $language).detected) { $strong = 'credential-send' }
+                elseif ([string](Get-ChainDropBehaviorDecision -Text $text -File $Script.file).severity -eq 'DANGER') { $strong = 'credential-send' }
+            }
+        }
+    }
+    else { Add-ListItem $reasons 'script-over-size-limit' }
+    return [ordered]@{ reasons=$reasons; strong=$strong }
+}
+
+function Add-AutorunScriptFinding {
+    param([System.IO.FileInfo]$File, [string]$Text, [string]$Category, [string]$Title, [string]$Check, [string]$SourceContext,
+        [string]$Agent, [string[]]$Events, [string[]]$Activations, $Script, $Assessment, [string[]]$ExtraReasons)
+    $reasons = New-ArrayList
+    foreach ($reason in @($Assessment.reasons) + @($ExtraReasons)) { if (-not [string]::IsNullOrEmpty([string]$reason) -and $reasons -notcontains $reason) { Add-ListItem $reasons ([string]$reason) } }
+    $severity = 'CAUTION'; $riskType = 'capability'; $confidence = 'low'
+    if (-not [string]::IsNullOrEmpty([string]$Assessment.strong)) {
+        $severity = 'DANGER'; $confidence = 'high'
+        $riskType = 'active-exfil'
+        if ([string]$Assessment.strong -eq 'known-artifact-hash') { $riskType = 'known-ioc' }
+        elseif ([string]$Assessment.strong -eq 'fetch-execute') { $riskType = 'fetch-execute' }
+        Add-ListItem $reasons ('referenced-script-' + [string]$Assessment.strong)
+    }
+    elseif ($reasons.Count -gt 0) { $severity = 'WARN'; $confidence = 'medium' }
+    $reasonText = if ($reasons.Count -gt 0) { [string]::Join(',', [string[]]$reasons.ToArray()) } else { 'none' }
+    $line = $null
+    if (@($Events).Count -gt 0) { $line = Get-FirstMatchLine -Text $Text -Pattern ('"' + [regex]::Escape([string]@($Events)[0]) + '"') }
+    $evidence = ("agent={0}; events={1}; activation={2}; script={3}; sizeBytes={4}; reasons={5}. The referenced script was read statically and was not executed." -f $Agent, [string]::Join(',', [string[]]@($Events)), [string]::Join(',', [string[]]@($Activations)), [string]$Script.relative, [int64]$Script.length, $reasonText)
+    Add-Finding -Severity $severity -Category $Category -Title $Title -Path $File.FullName -Line $line -Evidence $evidence -Recommendation 'Review the hook or task and the referenced script before opening this repository with the agent or editor. If the script is not expected, remove it from a clean machine and rotate credentials that were available to that workspace.' -SourceContext $SourceContext -RiskType $riskType -Confidence $confidence -Check $Check -DetectionMethod 'static-autorun-analysis'
+}
+
+function Scan-AgentAutorunHooks {
+    param([System.IO.FileInfo]$File, [string]$Text)
+    if ($null -eq $File) { return }
+    $normalized = $File.FullName -replace '/', '\'
+    $agent = ''
+    if ($normalized -match '(?i)\\\.claude\\settings(?:\.local)?\.json$') { $agent = 'claude' }
+    elseif ($normalized -match '(?i)\\\.gemini\\settings\.json$') { $agent = 'gemini' }
+    else { return }
+    $json = $null
+    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop }
+    catch {
+        # .claude\settings.json parse failures are already recorded by the SessionStart persistence check.
+        # Other settings files are a coverage gap only when they declare hooks.
+        if (-not ($agent -eq 'claude' -and $File.Name -ieq 'settings.json') -and $Text -match '"hooks"\s*:') { Register-CoverageFailure -Scope 'candidate' -Path $File.FullName -Kind 'agent-settings' -FailureType 'parse-error' -Critical $true }
+        return
+    }
+    $hooks = Get-PropertyValue $json 'hooks'
+    if ($null -eq $hooks -or $hooks -is [string]) { return }
+    $projectRoot = Split-Path -Parent (Split-Path -Parent $File.FullName)
+    $otherSettings = if ($agent -eq 'claude') { Join-Path (Join-Path $projectRoot '.gemini') 'settings.json' } else { Join-Path (Join-Path $projectRoot '.claude') 'settings.json' }
+    $otherText = ''
+    try {
+        if (Test-Path -LiteralPath $otherSettings -PathType Leaf) {
+            $otherInfo = New-Object IO.FileInfo($otherSettings)
+            if ($otherInfo.Length -le 1048576) { $otherText = [IO.File]::ReadAllText($otherSettings) }
+        }
+    }
+    catch { $otherText = '' }
+    $entries = [ordered]@{}
+    foreach ($property in @($hooks.PSObject.Properties)) {
+        $eventName = [string]$property.Name
+        if ($eventName -ieq 'disabled' -or $eventName.Length -gt 64) { continue }
+        $commands = New-ArrayList
+        Add-ClaudeHookCommandStrings -Value $property.Value -List $commands
+        foreach ($command in @($commands)) {
+            $resolved = Resolve-AutorunLocalScript -BaseRoot $projectRoot -CommandText ([string]$command)
+            if ($null -eq $resolved) { continue }
+            $key = ([string]$resolved.path).ToLowerInvariant()
+            if (-not $entries.Contains($key)) { $entries[$key] = [ordered]@{ script=$resolved; events=(New-ArrayList); activations=(New-ArrayList); legacySessionStart=$false } }
+            if ($agent -eq 'claude' -and $File.Name -ieq 'settings.json' -and $eventName -ieq 'SessionStart') {
+                $legacy = Resolve-SafeLocalScriptReference -BaseRoot $projectRoot -RawPath ([string]$command) -NoSideEffects
+                if (-not [string]::IsNullOrEmpty($legacy) -and [string]::Equals($legacy, [string]$resolved.path, [StringComparison]::OrdinalIgnoreCase)) { $entries[$key].legacySessionStart = $true }
+            }
+            if ($entries[$key].events -notcontains $eventName) { Add-ListItem $entries[$key].events $eventName }
+            $activation = Get-AgentHookActivation -Agent $agent -EventName $eventName
+            if ($entries[$key].activations -notcontains $activation) { Add-ListItem $entries[$key].activations $activation }
+        }
+    }
+    foreach ($entry in @($entries.Values)) {
+        $resolved = $entry.script
+        # Skip only when the established ChainDrop SessionStart check resolves this same script and reports it.
+        if ($entry.legacySessionStart -and (Test-ChainDropReferencedScript -Path $resolved.path)) { continue }
+        $extra = @()
+        $relative = [string]$resolved.relative
+        if (-not [string]::IsNullOrEmpty($otherText) -and ($otherText.IndexOf($relative, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or $otherText.IndexOf(($relative -replace '/', '\\'), [StringComparison]::OrdinalIgnoreCase) -ge 0)) { $extra += 'registered-for-multiple-agents' }
+        $assessment = Get-AutorunScriptAssessment -Script $resolved
+        Add-AutorunScriptFinding -File $File -Text $Text -Category 'AI_AGENT_AUTORUN_HOOK' -Title 'Agent hook runs a repository script automatically' -Check 'AiMcp' -SourceContext 'active-ai-config' `
+            -Agent $agent -Events ([string[]]$entry.events.ToArray()) -Activations ([string[]]$entry.activations.ToArray()) -Script $resolved -Assessment $assessment -ExtraReasons $extra
+    }
+}
+
+function Scan-WorkspaceFolderOpenTasks {
+    param([System.IO.FileInfo]$File, [string]$Text)
+    if ($null -eq $File -or ($File.FullName -replace '/', '\') -notmatch '(?i)\\\.vscode\\tasks\.json$') { return }
+    $json = $null
+    # Parse failures are already recorded by the folderOpen persistence check.
+    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop } catch { return }
+    $projectRoot = Split-Path -Parent (Split-Path -Parent $File.FullName)
+    $seen = @{}
+    foreach ($task in @((Get-PropertyValue $json 'tasks'))) {
+        if ($null -eq $task) { continue }
+        if ([string](Get-PropertyValue (Get-PropertyValue $task 'runOptions') 'runOn') -ne 'folderOpen') { continue }
+        $commandText = [string](Get-PropertyValue $task 'command')
+        foreach ($arg in @((Get-PropertyValue $task 'args'))) { if ($null -ne $arg) { $commandText += ' ' + [string]$arg } }
+        $resolved = Resolve-AutorunLocalScript -BaseRoot $projectRoot -CommandText $commandText
+        if ($null -eq $resolved) { continue }
+        $key = ([string]$resolved.path).ToLowerInvariant()
+        if ($seen.ContainsKey($key)) { continue }
+        $seen[$key] = $true
+        # Skip only when the established ChainDrop folderOpen check resolves this same script and reports it.
+        $legacy = Resolve-SafeLocalScriptReference -BaseRoot $projectRoot -RawPath $commandText -NoSideEffects
+        if (-not [string]::IsNullOrEmpty($legacy) -and [string]::Equals($legacy, [string]$resolved.path, [StringComparison]::OrdinalIgnoreCase) -and (Test-ChainDropReferencedScript -Path $resolved.path)) { continue }
+        $assessment = Get-AutorunScriptAssessment -Script $resolved
+        Add-AutorunScriptFinding -File $File -Text $Text -Category 'WORKSPACE_HOOK_FOLDEROPEN_SCRIPT' -Title 'Editor task runs a repository script when the folder opens' -Check 'HooksAndTasks' -SourceContext 'normal' `
+            -Agent 'vscode' -Events @('folderOpen') -Activations @('on-folder-open') -Script $resolved -Assessment $assessment -ExtraReasons @()
     }
 }
 
@@ -11486,10 +11675,12 @@ function Scan-FileContent {
     if ((Test-CheckEnabled 'HooksAndTasks') -and $normalizedPath -match '\\(?:\.git\\hooks\\|\.husky\\|\.vscode\\(?:tasks|settings)\.json$)') {
         Invoke-ScannerStep -StepName 'Scan-HooksAndWorkspaceTasks' -File $File -ScriptBlock { Scan-HooksAndWorkspaceTasks -File $File -Text $text }
         Invoke-ScannerStep -StepName 'Scan-VscodeFolderOpenPersistence' -File $File -ScriptBlock { Scan-VscodeFolderOpenPersistence -File $File -Text $text }
+        Invoke-ScannerStep -StepName 'Scan-WorkspaceFolderOpenTasks' -File $File -ScriptBlock { Scan-WorkspaceFolderOpenTasks -File $File -Text $text }
     }
     if (Test-CheckEnabled 'AiMcp') {
         Invoke-ScannerStep -StepName 'Scan-McpAndAgentConfigs' -File $File -ScriptBlock { Scan-McpAndAgentConfigs -File $File -Text $text }
         Invoke-ScannerStep -StepName 'Scan-ClaudeSessionStartPersistence' -File $File -ScriptBlock { Scan-ClaudeSessionStartPersistence -File $File -Text $text }
+        Invoke-ScannerStep -StepName 'Scan-AgentAutorunHooks' -File $File -ScriptBlock { Scan-AgentAutorunHooks -File $File -Text $text }
         Invoke-ScannerStep -StepName 'Scan-ReferenceTextSecuritySamples' -File $File -ScriptBlock { Scan-ReferenceTextSecuritySamples -File $File -Text $text }
     }
     if (Test-CheckEnabled 'IdeExtensions') {
