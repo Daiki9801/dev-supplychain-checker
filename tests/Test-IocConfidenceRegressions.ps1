@@ -8,6 +8,24 @@ $artifactRoot=Join-Path $repoRoot ('reports/ioc-confidence-regression-'+[Guid]::
 [void][IO.Directory]::CreateDirectory($artifactRoot)
 $assertions=0; $cases=0
 function Assert-Confidence { param([bool]$Condition,[string]$Message); $script:assertions++; if (-not $Condition) { throw $Message } }
+# Shipped IOC data expires on a calendar schedule and then adds WARNs unrelated to
+# the fixture. Require those WARNs exactly when the report marks data stale, derive
+# exit 1 only from them, and keep every other DANGER/WARN/CAUTION as a failure.
+$script:DataFreshnessCategories=@('IOC_DATA_STALE','CAMPAIGN_IOC_DATA_STALE','NODE_RUNTIME_DATA_STALE')
+function Assert-ConfidenceCleanExceptFreshness {
+    param($Report,[int]$ExitCode,[string]$Name)
+    $stale=@($Report.findings | Where-Object {$_.category -in $script:DataFreshnessCategories})
+    $baseline=@($Report.findings | Where-Object {$_.category -eq 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    $other=@($Report.findings | Where-Object {$_.severity -in @('DANGER','WARN','CAUTION') -and $_.category -notin $script:DataFreshnessCategories -and $_.category -ne 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    Assert-Confidence ($other.Count -eq 0) ($Name+': unexpected findings: '+[string]::Join(',',[string[]]@($other | ForEach-Object {$_.category})))
+    Assert-Confidence ($stale.Count -eq [int]$Report.iocData.staleCount -and @($stale | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': stale-data warnings do not match iocData.staleCount')
+    $expectedBaseline=0
+    if ($null -ne $Report.http2ShellAssessment -and [string]$Report.http2ShellAssessment.baselineStatus -notin @('current','not-selected')) { $expectedBaseline=1 }
+    Assert-Confidence ($baseline.Count -eq $expectedBaseline -and @($baseline | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': HTTP2Shell baseline warning does not match baselineStatus')
+    $expectedExit=0
+    if (($stale.Count + $baseline.Count) -gt 0) { $expectedExit=1 }
+    Assert-Confidence ($ExitCode -eq $expectedExit) ($Name+': unexpected exit '+$ExitCode+' (expected '+$expectedExit+')')
+}
 function Write-ConfidenceFixture {
     param([string]$Relative,[string]$Text)
     $path=[IO.Path]::GetFullPath((Join-Path $artifactRoot $Relative))
@@ -19,12 +37,13 @@ function Write-ConfidenceFixture {
     return $path
 }
 function Invoke-ConfidenceScan {
-    param([string]$Name,[string]$Target,[string]$Checks='Packages',[int]$ExpectedExit=1,[string]$Executable=$scanner,[string[]]$Extra=@())
+    param([string]$Name,[string]$Target,[string]$Checks='Packages',[int]$ExpectedExit=1,[string]$Executable=$scanner,[string[]]$Extra=@(),[switch]$ExpectCleanExceptFreshness)
     $json=Join-Path $artifactRoot ($Name+'.json'); $txt=Join-Path $artifactRoot ($Name+'.txt')
     & $winPS -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $Executable -Path $Target -Checks $Checks -JsonOut $json -TextOut $txt -Quiet -NoColor @Extra | Out-Null
     $code=$LASTEXITCODE; $global:LASTEXITCODE=0
-    Assert-Confidence ($code -eq $ExpectedExit) ($Name+': unexpected exit '+$code)
+    if (-not $ExpectCleanExceptFreshness) { Assert-Confidence ($code -eq $ExpectedExit) ($Name+': unexpected exit '+$code) }
     $r=[IO.File]::ReadAllText($json,[Text.Encoding]::UTF8) | ConvertFrom-Json
+    if ($ExpectCleanExceptFreshness) { Assert-ConfidenceCleanExceptFreshness $r $code $Name }
     Assert-Confidence ($r.scanComplete -and $r.completionStatus -eq 'complete') ($Name+': incomplete scan')
     Assert-Confidence (-not $r.mode.userProfile -and -not $r.mode.majorLocations -and -not $r.mode.endpointTelemetry) ($Name+': host mode escaped')
     Assert-Confidence ($r.executionSafety.networkAccess -eq 'none' -and $r.executionSafety.externalCommands -eq 'none' -and $r.executionSafety.targetCodeExecution -eq 'none') ($Name+': execution safety')
@@ -70,7 +89,7 @@ Assert-Confidence ($matches.Count -eq 39) 'Explicit primary-report version cover
 foreach ($f in $matches) {Assert-Confidence ($f.severity -eq 'DANGER' -and $f.confidence -eq 'high' -and $f.sourceId -eq 'S12' -and $f.evidence -match 'primary-report-exact') 'Confirmed report evidence weakened or provenance lost'}
 foreach ($version in @('1.20.20','1.20.22')) {[void](Write-ConfidenceLock ('neighbors/'+$version+'/package-lock.json') $pending $version)}
 [void](Write-ConfidenceLock 'neighbors/payment/package-lock.json' $payment '1.0.4')
-$r=Invoke-ConfidenceScan 'neighbors' (Join-Path $artifactRoot 'neighbors') -ExpectedExit 0
+$r=Invoke-ConfidenceScan 'neighbors' (Join-Path $artifactRoot 'neighbors') -ExpectCleanExceptFreshness
 Assert-Confidence (@($r.findings | Where-Object {$_.category -match 'INCIDENT_CORRELATION|KNOWN_COMPROMISED_PACKAGE'}).Count -eq 0) 'Neighbor version matched an IOC'
 
 $actions=[IO.File]::ReadAllText((Join-Path $repoRoot 'iocs/known-actions.json')) | ConvertFrom-Json

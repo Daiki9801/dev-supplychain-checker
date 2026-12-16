@@ -1,0 +1,294 @@
+{
+  "reviewedOn": "2026-12-16",
+  "scope": "Official Node.js December 9, 2026 High advisories added to the bounded Critical/recent-High baseline, and all 24 retained advisories rechecked against their nine official announcements; no binary download or execution",
+  "requests": {
+    "attempted": 13,
+    "successful": 13,
+    "connectionFailures": 0,
+    "approvedScope": "nodejs.org: the December 2026 advisory, the 22.24.0, 24.24.0 and 26.15.0 release notes, and the nine advisories referenced by the retained entries"
+  },
+  "node": {
+    "advisoryCount": 28,
+    "officialSeverityCounts": {
+      "critical": 0,
+      "high": 4,
+      "medium": 12,
+      "low": 1
+    },
+    "affectedLineStatement": "This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "fixedReleases": {
+      "22": "22.24.0",
+      "24": "24.24.0",
+      "26": "26.15.0"
+    },
+    "releaseNotesListAllFourHigh": true,
+    "excludedBySeverityPolicy": "12 Medium and 1 Low advisories in the same release",
+    "newAdvisories": [
+      {
+        "id": "CVE-2026-143941",
+        "upstreamSeverity": "HIGH",
+        "published": "2026-12-09",
+        "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "affectedRanges": [
+          {
+            "minInclusive": "22.0.0",
+            "maxExclusive": "22.24.0"
+          },
+          {
+            "minInclusive": "24.0.0",
+            "maxExclusive": "24.24.0"
+          },
+          {
+            "minInclusive": "26.0.0",
+            "maxExclusive": "26.15.0"
+          }
+        ],
+        "fixedVersions": [
+          {
+            "major": 22,
+            "version": "22.24.0"
+          },
+          {
+            "major": 24,
+            "version": "24.24.0"
+          },
+          {
+            "major": 26,
+            "version": "26.15.0"
+          }
+        ],
+        "conditions": [
+          "http2-server",
+          "respondWithFD",
+          "stream-reset-during-pending-read"
+        ]
+      },
+      {
+        "id": "CVE-2026-143942",
+        "upstreamSeverity": "HIGH",
+        "published": "2026-12-09",
+        "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "affectedRanges": [
+          {
+            "minInclusive": "22.0.0",
+            "maxExclusive": "22.24.0"
+          },
+          {
+            "minInclusive": "24.0.0",
+            "maxExclusive": "24.24.0"
+          },
+          {
+            "minInclusive": "26.0.0",
+            "maxExclusive": "26.15.0"
+          }
+        ],
+        "fixedVersions": [
+          {
+            "major": 22,
+            "version": "22.24.0"
+          },
+          {
+            "major": 24,
+            "version": "24.24.0"
+          },
+          {
+            "major": 26,
+            "version": "26.15.0"
+          }
+        ],
+        "conditions": [
+          "tls-server",
+          "tls12-renegotiation",
+          "requestCert-without-rejectUnauthorized",
+          "authorized-flag-authentication"
+        ]
+      },
+      {
+        "id": "CVE-2026-143943",
+        "upstreamSeverity": "HIGH",
+        "published": "2026-12-09",
+        "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "affectedRanges": [
+          {
+            "minInclusive": "22.0.0",
+            "maxExclusive": "22.24.0"
+          },
+          {
+            "minInclusive": "24.0.0",
+            "maxExclusive": "24.24.0"
+          },
+          {
+            "minInclusive": "26.0.0",
+            "maxExclusive": "26.15.0"
+          }
+        ],
+        "fixedVersions": [
+          {
+            "major": 22,
+            "version": "22.24.0"
+          },
+          {
+            "major": 24,
+            "version": "24.24.0"
+          },
+          {
+            "major": 26,
+            "version": "26.15.0"
+          }
+        ],
+        "conditions": [
+          "tls-client",
+          "bracketed-ipv6-hostname",
+          "ip-san-verification"
+        ]
+      },
+      {
+        "id": "CVE-2026-143948",
+        "upstreamSeverity": "HIGH",
+        "published": "2026-12-09",
+        "source": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        "affectedRanges": [
+          {
+            "minInclusive": "22.0.0",
+            "maxExclusive": "22.24.0"
+          },
+          {
+            "minInclusive": "24.0.0",
+            "maxExclusive": "24.24.0"
+          },
+          {
+            "minInclusive": "26.0.0",
+            "maxExclusive": "26.15.0"
+          }
+        ],
+        "fixedVersions": [
+          {
+            "major": 22,
+            "version": "22.24.0"
+          },
+          {
+            "major": 24,
+            "version": "24.24.0"
+          },
+          {
+            "major": 26,
+            "version": "26.15.0"
+          }
+        ],
+        "conditions": [
+          "crypto-public-key-parsing",
+          "untrusted-pem-input",
+          "stdin-idle-pipe-or-console"
+        ]
+      }
+    ],
+    "lastUpdated": "2026-12-16",
+    "retainedReview": {
+      "entriesRechecked": 24,
+      "pagesRechecked": 9,
+      "severityMatches": 24,
+      "fixedVersionsListedOnPage": 24,
+      "publicationDatesMatch": 24,
+      "pagesUpdatedAfterPreviousReview": 0,
+      "notes": [
+        "CVE-2026-21637: the advisory states it affects versions that received the earlier CVE-2026-21637 fix, including 20.x, 22.x, 24.x and 25.x; lower bounds 20.20.0/22.22.0/24.13.0/25.3.0 are the January 13, 2026 releases listed on the December 2025 announcement.",
+        "CVE-2026-105483: the advisory names 26.x and 24.x only; lower bounds 24.20.0/26.6.0 keep the November 7 source comparison (docs/ioc-maintenance-20261107-ja.md), which was not repeated in this review.",
+        "CVE-2019-15605: the February 2020 announcement states all supported versions (10.x, 12.x and 13.x) are vulnerable."
+      ]
+    }
+  },
+  "sources": [
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "retrievedAtUtc": "2026-12-15T23:56:43Z",
+      "status": 200,
+      "sha256": "4e2861d4178842b366dffc692f6009dcfb5204241c378b2196896777e6576b18",
+      "bytes": 343271
+    },
+    {
+      "url": "https://nodejs.org/en/blog/release/v22.24.0",
+      "retrievedAtUtc": "2026-12-15T23:56:43Z",
+      "status": 200,
+      "sha256": "5f9517b923b76fdb8f6fa2f9c44d1d77d180832d14f67e47dcc6304e7b907e2a",
+      "bytes": 321837
+    },
+    {
+      "url": "https://nodejs.org/en/blog/release/v24.24.0",
+      "retrievedAtUtc": "2026-12-15T23:56:44Z",
+      "status": 200,
+      "sha256": "a32bf03befeefe2094bea12bb13d0a810ad7decd749ee0bd27aac91d829a6c16",
+      "bytes": 300421
+    },
+    {
+      "url": "https://nodejs.org/en/blog/release/v26.15.0",
+      "retrievedAtUtc": "2026-12-15T23:56:44Z",
+      "status": 200,
+      "sha256": "d54b3d6f8d31046575deb46c4b263f55ef44098b44af5e2f2ec40ff9a5694f31",
+      "bytes": 306230
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/february-2020-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:46Z",
+      "status": 200,
+      "sha256": "4e1108de6d9258f8a5a85455b790f37ebb07ed86b1e43b9318af240b97a8ad03",
+      "bytes": 269018
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/september-2020-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:46Z",
+      "status": 200,
+      "sha256": "a2aebad4066094ad217a26cdeae0110b4739fde0da9f5ede16146e2756f71553",
+      "bytes": 269561
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/february-2021-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:46Z",
+      "status": 200,
+      "sha256": "97cbc82d66839adaba9193f9f14d106d8c1128181eb0dd973235a4d379b8db1e",
+      "bytes": 264410
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2025-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:47Z",
+      "status": 200,
+      "sha256": "b8a023c3d2561c91372a817748dfcf908cd5cad0e81e20c85c408734e548301b",
+      "bytes": 308577
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/march-2026-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:47Z",
+      "status": 200,
+      "sha256": "8967cf7e00e7d918c41fbf83b9f91d64d9be6f71868f9039c975a0e651a691a0",
+      "bytes": 293950
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/june-2026-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:47Z",
+      "status": 200,
+      "sha256": "384d62cbba4f0d01420c33e56ebbe7adc278857762fd6626d5cc17bf731db126",
+      "bytes": 295295
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/july-2026-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:47Z",
+      "status": 200,
+      "sha256": "a3806344fe1cf4fa5a826f768b5a152f380fd75389eaf1ca95971ef28c345936",
+      "bytes": 293856
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:48Z",
+      "status": 200,
+      "sha256": "c1fe65bc1c61d062d1b84fcf06ffa50fc750ca37066ef8b9b0272efde0d72429",
+      "bytes": 300347
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "retrievedAtUtc": "2026-12-16T00:07:48Z",
+      "status": 200,
+      "sha256": "a3817476b4cc2121a26fe6a3f0e40b8320f32e0c11f04675a6876b7518b65023",
+      "bytes": 328575
+    }
+  ],
+  "notes": "HTML hashes identify the retrieved copies only; the pages can change without a new release."
+}

@@ -20,6 +20,24 @@ function Assert-Execution {
     $script:assertions++
     if (-not $Condition) { throw $Message }
 }
+# Shipped IOC data expires on a calendar schedule and then adds WARNs unrelated to
+# the fixture. Require those WARNs exactly when the report marks data stale, derive
+# exit 1 only from them, and keep every other DANGER/WARN/CAUTION as a failure.
+$script:DataFreshnessCategories=@('IOC_DATA_STALE','CAMPAIGN_IOC_DATA_STALE','NODE_RUNTIME_DATA_STALE')
+function Assert-ExecutionCleanExceptFreshness {
+    param($Report,[int]$ExitCode,[string]$Name)
+    $stale=@($Report.findings | Where-Object {$_.category -in $script:DataFreshnessCategories})
+    $baseline=@($Report.findings | Where-Object {$_.category -eq 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    $other=@($Report.findings | Where-Object {$_.severity -in @('DANGER','WARN','CAUTION') -and $_.category -notin $script:DataFreshnessCategories -and $_.category -ne 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED'})
+    Assert-Execution ($other.Count -eq 0) ($Name+': unexpected findings: '+[string]::Join(',',[string[]]@($other | ForEach-Object {$_.category})))
+    Assert-Execution ($stale.Count -eq [int]$Report.iocData.staleCount -and @($stale | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': stale-data warnings do not match iocData.staleCount')
+    $expectedBaseline=0
+    if ($null -ne $Report.http2ShellAssessment -and [string]$Report.http2ShellAssessment.baselineStatus -notin @('current','not-selected')) { $expectedBaseline=1 }
+    Assert-Execution ($baseline.Count -eq $expectedBaseline -and @($baseline | Where-Object {$_.severity -ne 'WARN'}).Count -eq 0) ($Name+': HTTP2Shell baseline warning does not match baselineStatus')
+    $expectedExit=0
+    if (($stale.Count + $baseline.Count) -gt 0) { $expectedExit=1 }
+    Assert-Execution ($ExitCode -eq $expectedExit) ($Name+': unexpected exit '+$ExitCode+' (expected '+$expectedExit+')')
+}
 function Write-NewExecutionFixture {
     param([string]$Path,[byte[]]$Bytes)
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
@@ -166,7 +184,8 @@ $compressedJson=Join-Path $artifactRoot 'compressed.json'
 & $windowsPowerShell -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $scannerPath -Path $compressedRoot -Checks Recommended -JsonOut $compressedJson -TextOut (Join-Path $artifactRoot 'compressed.txt') -Quiet -NoColor | Out-Null
 $scanExit=$LASTEXITCODE; $global:LASTEXITCODE=0
 $compressed=[IO.File]::ReadAllText($compressedJson,[Text.Encoding]::UTF8) | ConvertFrom-Json
-Assert-Execution ($scanExit -eq 0 -and $compressed.scanComplete -and $compressed.executionStatus -eq 'completed') 'Compression scan failed.'
+Assert-Execution ($compressed.scanComplete -and $compressed.executionStatus -eq 'completed') 'Compression scan failed.'
+Assert-ExecutionCleanExceptFreshness $compressed $scanExit 'Compression scan'
 Assert-Execution ($compressed.scanStats.compressedFilesSkipped -eq 3 -and $compressed.scanStats.filesScanned -eq 2) 'Compressed streams decoded or disguised text skipped.'
 Assert-Execution (@($compressed.findings | Where-Object category -eq 'TEXT_DEFAULT_ENCODING_USED').Count -eq 0) 'Compressed encoding noise remains.'
 Assert-Execution (@($compressed.findings | Where-Object category -eq 'COMPRESSED_DATA_SKIPPED').Count -eq 1) 'Compressed skip evidence not aggregated.'

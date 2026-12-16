@@ -72,7 +72,8 @@ $requiredJsonPaths = @(
   '.\iocs\suspicious-patterns.json',
   '.\tests\samples\manifest.json',
   '.\docs\ioc-maintenance-20261006-evidence.json',
-  '.\docs\node-http2shell-20261116-evidence.json'
+  '.\docs\node-http2shell-20261116-evidence.json',
+  '.\docs\node-20261209-evidence.json'
 )
 foreach ($relativePath in $requiredJsonPaths) {
   try {
@@ -125,7 +126,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 
 同テストは `Test-IocConfidenceRegressions.ps1` もWindows PowerShell 5.1で呼び出します。未確認Injective 2組のWARN、一次報告39組と悪性コミット3件のDANGER、タグ15件の現行参照未確認、内蔵フォールバック、隣接版、TXT/JSON一致を確認します。npm global/cacheのケースは `-SyntheticValidation` とリポジトリ内の2つの明示ルートを必須とし、実PCへ探索を広げません。
 
-さらに `Test-NodeSecurity20261116.ps1` で新規7 CVEの140境界、通常／欠落／不正データの3走査、TXT／JSON、NodeとHTTP2Shellの修正境界の違いを検証します。実PCのNodeを探索せず、明示した合成 `.nvmrc` だけを読みます。固定版fixtureとCIの合成PE版情報は22.23.5／24.22.3／26.13.1に更新済みです。
+さらに `Test-NodeSecurity20261116.ps1` で、11月のHigh 7件の140境界と12月のHigh 4件の92境界、通常／欠落／不正データの3走査（各15ピン）、TXT／JSON、NodeとHTTP2Shellの修正境界の違いを検証します。実PCのNodeは探索せず、明示した合成 `.nvmrc` だけを読みます。固定版fixtureとCIの合成PE版情報は22.24.0／24.24.0／26.15.0です。11月の修正版22.23.5／24.22.3／26.13.1は、12月の4件にだけ一致することを確認します。
 
 `Test-Http2ShellAudit.ps1` のlockfileケースは専用基準がcurrentなら終了0、stale等なら終了1と `HTTP2SHELL_BASELINE_REVIEW_REQUIRED` のWARNを確認します。基準の確認日を延長してテストを通すことはせず、他の予期しない警告も許容しません。回帰合格と専用基準の鮮度合格は別です。
 
