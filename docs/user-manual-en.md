@@ -191,6 +191,7 @@ $r.findings | Where-Object severity -eq 'CAUTION' |
 | WASM or decoder capability | Check reachability from the selected entrypoint and nearby process, download, or secret-transfer behavior. A capability can also be normal library functionality. |
 | Isolated invisible characters | Distinguish documentation, emoji, and synthetic data from characters tied to a decoder or execution flow. |
 | Configuration or tooling capability | Distinguish manual workflows and reference text from active AI/MCP settings, then check purpose and provenance. |
+| Automatic hooks and tasks | `AI_AGENT_AUTORUN_HOOK` covers Claude Code and Gemini CLI hooks; `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT` covers VS Code tasks that run when the folder opens. Use `events` and `activation` in the evidence (session start, every prompt, tool use, folder open) to see when the script would run. The script is read statically and never executed. Confirm that you added the hook and that the script does what it says; if not, investigate before opening the folder with an AI tool or editor. |
 
 Record each finding as explained normal functionality, needing further investigation, or being handled in its owning project, with its path and supporting evidence. Do not suppress findings solely by package name or run install/build, package code, or hooks to investigate them. Access denied does not prove that a directory is empty; review `coverage.summary` and obtain access to the exact affected scope before rerunning it.
 

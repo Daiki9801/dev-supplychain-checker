@@ -93,6 +93,7 @@ $regressionPaths = @(
   '.\tests\Test-SecurityUpdate20261006.ps1',
   '.\tests\Test-IocMaintenance.ps1',
   '.\tests\Test-IocReview20261216.ps1',
+  '.\tests\Test-AgentAutorunHooks.ps1',
   '.\tests\Test-Http2ShellAudit.ps1',
   '.\tests\Test-PythonMetadataRegressions.ps1',
   '.\tests\Test-StaticTriageRegressions.ps1',
@@ -131,6 +132,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 さらに `Test-NodeSecurity20261116.ps1` で、11月のHigh 7件の140境界と12月のHigh 4件の92境界、通常／欠落／不正データの3走査（各15ピン）、TXT／JSON、NodeとHTTP2Shellの修正境界の違いを検証します。実PCのNodeは探索せず、明示した合成 `.nvmrc` だけを読みます。固定版fixtureとCIの合成PE版情報は22.24.0／24.24.0／26.15.0です。11月の修正版22.23.5／24.22.3／26.13.1は、12月の4件にだけ一致することを確認します。
 
 `Test-Http2ShellAudit.ps1` のlockfileケースは専用基準がcurrentなら終了0、stale等なら終了1と `HTTP2SHELL_BASELINE_REVIEW_REQUIRED` のWARNを確認します。基準の確認日を延長してテストを通すことはせず、他の予期しない警告も許容しません。回帰合格と専用基準の鮮度合格は別です。
+
+`Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
 
 ローカル合格はGitHubの必須チェック合格を代替しません。現行workflowはPR更新とmainへのpushで起動するため、Actions追加実行が未承認の場合はpush・mergeの前に承認を得てください。既存ログの読み取りだけではActionsは起動しません。
 

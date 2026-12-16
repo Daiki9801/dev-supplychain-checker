@@ -140,6 +140,11 @@ jobs:
         run: |
           .\tests\Test-IocReview20261216.ps1
 
+      - name: Check agent autorun hook regressions
+        shell: powershell
+        run: |
+          .\tests\Test-AgentAutorunHooks.ps1
+
       - name: Check Python metadata and binary classification regressions
         shell: powershell
         run: |
