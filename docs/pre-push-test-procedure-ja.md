@@ -94,6 +94,7 @@ $regressionPaths = @(
   '.\tests\Test-IocMaintenance.ps1',
   '.\tests\Test-IocReview20261216.ps1',
   '.\tests\Test-AgentAutorunHooks.ps1',
+  '.\tests\Test-JsoncSettings.ps1',
   '.\tests\Test-Http2ShellAudit.ps1',
   '.\tests\Test-PythonMetadataRegressions.ps1',
   '.\tests\Test-StaticTriageRegressions.ps1',
@@ -134,6 +135,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 `Test-Http2ShellAudit.ps1` のlockfileケースは、専用基準とIOCデータ7件の鮮度に合わせて結果を確認します。専用基準がstale等なら `HTTP2SHELL_BASELINE_REVIEW_REQUIRED` のWARNを1件、IOCデータが期限切れなら `iocData.staleCount` と同数の期限切れWARN（`IOC_DATA_STALE`・`CAMPAIGN_IOC_DATA_STALE`・`NODE_RUNTIME_DATA_STALE`）を求めます。どちらかがあれば終了1、どちらもなければ終了0です。基準の確認日を延長してテストを通すことはせず、それ以外の警告は許容しません。回帰合格と専用基準の鮮度合格は別です。
 
 `Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
+
+`Test-JsoncSettings.ps1` は、実行中のPowerShellが厳密なJSONの読み取りでコメントと末尾のカンマを拒むかを、最初にログへ記録します。そのうえで、コメント付きの設定（`tasks.json`、`.vscode/mcp.json`、`devcontainer.json`、Claude・Geminiのフック設定）を `reports/` 配下の合成データで検査し、コメントを除いた再読み取りで検出と完了状態が保たれることを確認します。文字列の中の `//` や `/*` を壊さないこと、コメントを除いても読めない `tasks.json` は従来どおり重要な読み取り失敗になること（Windowsのみ）も確かめます。
 
 ローカル合格はGitHubの必須チェック合格を代替しません。現行workflowはPR更新とmainへのpushで起動するため、Actions追加実行が未承認の場合はpush・mergeの前に承認を得てください。既存ログの読み取りだけではActionsは起動しません。
 

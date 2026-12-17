@@ -145,6 +145,11 @@ jobs:
         run: |
           .\tests\Test-AgentAutorunHooks.ps1
 
+      - name: Check JSONC settings regressions
+        shell: powershell
+        run: |
+          .\tests\Test-JsoncSettings.ps1
+
       - name: Check Python metadata and binary classification regressions
         shell: powershell
         run: |

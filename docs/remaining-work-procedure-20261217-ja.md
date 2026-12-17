@@ -100,7 +100,7 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 | ID | 内容 | 種類 | 期限・緊急度 | 規模 |
 |---|---|---|---|---|
 | A | 手順書の記載ずれ 2 件 | 文書の修正 | **この手順書と同じ PR で対応済み** | 小 |
-| B | コメント付き設定ファイル（JSONC）の扱いの確認 | 確認、必要なら規則の修正 | 中 | 小〜中 |
+| B | コメント付き設定ファイル（JSONC）の扱いの確認 | 確認、必要なら規則の修正 | **対応済み（PR #16。5.1 が拒むことを CI で確認し、修正した）** | 小〜中 |
 | C | HTTP2Shell 基準の更新と周期の見直し（フェーズ 4） | 照会、データ、方針 | 高（11/24 から stale、リリースの前提） | 中 |
 | D | trivy-action の収録判断（フェーズ 5） | 方針、照会、データ | 中 | 小〜中 |
 | E | Qwen-TTS 名義のローダーと `floktokbok` の ID | 方針、照会、データ | 中 | 中 |
@@ -110,10 +110,9 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 | I | 次回の IOC 定期レビュー | 照会、データ | **2027-01-15 が期限** | 大 |
 | J | リリース v0.1.29（フェーズ 6） | 文書、Git | C の後 | 中 |
 
-**推奨の順番：** B → C → J → I（D・E・G の照会は I にまとめる）→ H。F は方針を記録するだけにする。A は対応済み。
+**推奨の順番：** C → J → I（D・E・G の照会は I にまとめる）→ H。F は方針を記録するだけにする。A と B は対応済み。
 
 **理由：**
-- B は小さく、C や J の検証の前に片付けておくと、確認の手間が減る。
 - J の条件は「IOC 7 件が current」かつ「HTTP2Shell の基準が current」である。IOC は 2027-01-15 まで current なので、C を終えてから 1 月 15 日までにリリースすれば、IOC の再レビューを待たずに済む。
 - D・E・G の照会は、照会先が I と重なるので、まとめると承認と通信の回数が減る。
 
@@ -139,6 +138,13 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 - **戻し方：** コミットを revert する。
 
 ### B. コメント付き設定ファイル（JSONC）の扱いの確認
+
+**状態（2026-12-17）：** 利用者の判断で、確認と修正（案 1）を 1 つの PR（#16）で行った。
+
+- **確認の結果（事実）：** PR #16 の Windows の CI で、`tests/Test-JsoncSettings.ps1` が `Strict ConvertFrom-Json rejects comments and trailing commas: True (PowerShell 5.1.26100.33822)` と出力した。Windows PowerShell 5.1 の厳密な読み取りは、コメントと末尾のカンマを拒む。下の「推測」は正しかった。
+- **修正の結果（事実）：** 同じ CI で、テストは 6 走査・60 件の確認に合格した。コメント付きの合成ファイル 5 種は、コメントを除いた再読み取り（`scanStats.jsonCommentFallbackParses`）で最後まで読まれ、検出も保たれた。コメントを除いても読めない `tasks.json` は、従来どおり重要な読み取り失敗として記録された。
+
+対象は、`tasks.json`、`devcontainer.json`、Claude と Gemini の設定、JSON/JSONC の MCP 設定（`.vscode/mcp.json` など）である。以下は、着手前に書いた手順である。
 
 **現状：**
 - **事実：** 既存の `Scan-VscodeFolderOpenPersistence`（`Scan-DevSupplyChain.ps1` 9788 行付近）は、`.vscode/tasks.json` を `ConvertFrom-Json` で読み、失敗すると「重要な候補の読み取り失敗」として記録する。その場合、走査は不完全（`scanComplete=false`）になる。
@@ -337,7 +343,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 ### J. リリース v0.1.29（フェーズ 6）
 
-**前提：** C が終わっていること。B は済ませておくのが望ましい。リリース時点で次がすべて成り立つこと。
+**前提：** C が終わっていること。リリース時点で次がすべて成り立つこと。
 
 | 条件 | 確かめ方 |
 |---|---|
@@ -374,7 +380,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 | 時期 | 作業 |
 |---|---|
-| 12 月中 | B、C（周期の判断を含む） |
+| 12 月中 | C（周期の判断を含む） |
 | C の直後（1 月 15 日より前） | J（v0.1.29） |
 | 1 月 8 日ごろ〜15 日 | I（D・E・G の照会を含む） |
 | I の後 | H（残すホストの判断） |
