@@ -186,7 +186,8 @@ jobs:
             '.\docs\ioc-maintenance-20261006-evidence.json',
             '.\docs\node-http2shell-20261116-evidence.json',
             '.\docs\node-20261209-evidence.json',
-            '.\docs\ioc-maintenance-20261216-evidence.json'
+            '.\docs\ioc-maintenance-20261216-evidence.json',
+            '.\docs\http2shell-20261217-evidence.json'
           )
           foreach ($relativePath in $requiredJsonPaths) {
             try {

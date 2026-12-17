@@ -74,7 +74,8 @@ $requiredJsonPaths = @(
   '.\docs\ioc-maintenance-20261006-evidence.json',
   '.\docs\node-http2shell-20261116-evidence.json',
   '.\docs\node-20261209-evidence.json',
-  '.\docs\ioc-maintenance-20261216-evidence.json'
+  '.\docs\ioc-maintenance-20261216-evidence.json',
+  '.\docs\http2shell-20261217-evidence.json'
 )
 foreach ($relativePath in $requiredJsonPaths) {
   try {
@@ -115,7 +116,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 合格条件:
 
 - parser errorが0件。
-- 必須12 JSON（7 IOC、fixture manifest、4つの証拠記録）がUTF-8で例外なく読み込める。欠落・解析エラーを無視せず、ファイル名だけで失敗を報告する。
+- 必須13 JSON（7 IOC、fixture manifest、5つの証拠記録）がUTF-8で例外なく読み込める。欠落・解析エラーを無視せず、ファイル名だけで失敗を報告する。
 - Git取得の39ケース（全Gitコマンドとworkspace照会をモック、複数Git候補の優先順位を含む）、CIのPowerShellブロック解析、launcher scope契約、実行ファイル探索・scanner-self・環境ルート境界の合成回帰テストが合格する。
 - Python短縮バージョン、PEP 440の同一性、METADATAヘッダー境界、ロックファイルの対応関係、OCR/署名バイナリとハッシュ検査の合成回帰が合格する。
 - 実行状態の回帰で合格メッセージが出る。`Test-ScanExecutionRegressions.ps1` はリポジトリ内の合成パイプラインだけを停止し、保存レポートの中断状態・未着手npm・圧縮判定と保持ハッシュ・キャッシュ内MCP・タイムアウト情報の秘匿を検証する。npmは明示的な合成ルートへ限定し、実プロファイル・端末ログ・実npm/Node配置は読まない。

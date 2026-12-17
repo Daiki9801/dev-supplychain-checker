@@ -129,7 +129,7 @@ function Invoke-NodeReviewScan {
         }
     }
     Assert-NodeReview (@($r.findings | Where-Object severity -eq 'DANGER').Count -eq 0) ($Name+': version-only evidence became DANGER')
-    Assert-NodeReview ($r.http2ShellAssessment.lastReviewed -eq '2026-11-16') ($Name+': HTTP2Shell review date missing')
+    Assert-NodeReview ($r.http2ShellAssessment.lastReviewed -eq '2026-12-17') ($Name+': HTTP2Shell review date missing')
     $script:scans++
 }
 Invoke-NodeReviewScan 'shipped' $scanner

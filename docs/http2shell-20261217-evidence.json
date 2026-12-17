@@ -1,0 +1,633 @@
+{
+  "reviewedOn": "2026-12-17",
+  "scope": "HTTP2Shell (CVE-2026-111497) component-reference re-review using public identifiers only; no binary download, installation or execution",
+  "requests": {
+    "attempted": 28,
+    "successful": 27,
+    "refused": 1,
+    "refusedDetail": "GitHub API for google/brotli is outside this session's repository scope; the public release page was read instead"
+  },
+  "http2Shell": {
+    "lastReviewed": "2026-12-17",
+    "reviewAfterDays": 30,
+    "staleFromUtc": "2027-01-17",
+    "reviewCycleChange": "7 days to 30 days by maintainer decision on 2026-12-17; unlisted versions remain unknown, so a longer cycle does not mark new builds fixed",
+    "electron": [
+      {
+        "version": "43.8.11",
+        "chromium": "150.0.7871.250",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.8.12",
+        "chromium": "150.0.7871.250",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.8.13",
+        "chromium": "150.0.7871.250",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.9.0",
+        "chromium": "150.0.7871.250",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.9.1",
+        "chromium": "150.0.7871.250",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.9.2",
+        "chromium": "150.0.7871.250",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "43.10.0",
+        "chromium": "150.0.7871.250",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.9.2",
+        "chromium": "152.0.7977.167",
+        "node": "24.22.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.9.3",
+        "chromium": "152.0.7977.167",
+        "node": "24.22.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.10.0",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.10.1",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.10.2",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.11.0",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.11.1",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.11.2",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.11.3",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "44.11.4",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.11.5",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.11.6",
+        "chromium": "152.0.7977.169",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.12.0",
+        "chromium": "152.0.7977.169",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.12.1",
+        "chromium": "152.0.7977.169",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.12.2",
+        "chromium": "152.0.7977.169",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.13.0",
+        "chromium": "152.0.7977.169",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.13.1",
+        "chromium": "152.0.7977.169",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "44.13.2",
+        "chromium": "152.0.7977.169",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.0.0",
+        "chromium": "156.0.8078.48",
+        "node": "24.22.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.1.0",
+        "chromium": "156.0.8078.49",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.2.0",
+        "chromium": "156.0.8078.49",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.2.1",
+        "chromium": "156.0.8078.75",
+        "node": "24.22.1",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.2.2",
+        "chromium": "156.0.8078.80",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.2.3",
+        "chromium": "156.0.8078.80",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.3.0",
+        "chromium": "156.0.8078.96",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.3.1",
+        "chromium": "156.0.8078.96",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.3.2",
+        "chromium": "156.0.8078.100",
+        "node": "24.22.2",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.3.3",
+        "chromium": "156.0.8078.100",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-11-16 or earlier"
+      },
+      {
+        "version": "45.3.4",
+        "chromium": "156.0.8078.100",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.4.1",
+        "chromium": "156.0.8078.100",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.5.0",
+        "chromium": "156.0.8078.109",
+        "node": "24.22.3",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.6.0",
+        "chromium": "156.0.8078.114",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.6.1",
+        "chromium": "156.0.8078.129",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.6.2",
+        "chromium": "156.0.8078.129",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.7.0",
+        "chromium": "156.0.8078.129",
+        "node": "24.23.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.8.0",
+        "chromium": "156.0.8078.149",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      },
+      {
+        "version": "45.8.1",
+        "chromium": "156.0.8078.157",
+        "node": "24.24.0",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "addedOn": "2026-12-17"
+      }
+    ],
+    "electronLinks": [
+      {
+        "electron": "43.10.0",
+        "removesNodeDepsBrotli": true,
+        "linksChromiumBrotliDec": true,
+        "linksChromiumBrotliEnc": true
+      },
+      {
+        "electron": "44.13.2",
+        "removesNodeDepsBrotli": true,
+        "linksChromiumBrotliDec": true,
+        "linksChromiumBrotliEnc": true
+      },
+      {
+        "electron": "45.8.1",
+        "removesNodeDepsBrotli": true,
+        "linksChromiumBrotliDec": true,
+        "linksChromiumBrotliEnc": true
+      }
+    ],
+    "chromiumBrotliPins": [
+      {
+        "chromium": "150.0.7871.250",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      },
+      {
+        "chromium": "156.0.8078.109",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      },
+      {
+        "chromium": "156.0.8078.114",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      },
+      {
+        "chromium": "156.0.8078.129",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      },
+      {
+        "chromium": "156.0.8078.149",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      },
+      {
+        "chromium": "156.0.8078.157",
+        "brotliRevision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+        "readmeSha256": "227ddaffa9d6c90b6fb33b7d141726cc655ee1ce82c1a8aa2c09717434850470"
+      }
+    ],
+    "fixedDecoderCheck": {
+      "revision": "cfa184a997ac19454d5a3ae97f6d600aac2445a6",
+      "blockSwitchReturnsFormatError": true,
+      "sameFixPatternAs": "google/brotli v1.2.1; absent from v1.2.0"
+    },
+    "electronNotAdded": "Builds released before the previous review in lines 43 and 44 (for example 43.5.0-43.8.10 and 44.0.0-44.9.1) were not reviewed for addition and stay unknown",
+    "dotnet11": {
+      "11.0.0": "unknown; decode.c is byte-identical in 11.0.0-rc.2 (affected), 11.0.0-rc.3 (declared fixed) and 11.0.0, so the decoder source cannot establish the fix",
+      "11.0.1": "upstream-fixed-version; the decode.c change from 11.0.0 to 11.0.1 equals the upstream Brotli 1.2.0 to 1.2.1 change line for line (89 changed lines). The 11.0.1 release notes do not list CVE-2026-111497; this is a source comparison, not a vendor statement",
+      "other11": "unknown until reviewed"
+    },
+    "unchanged": {
+      "brotliUpstream": "No release after v1.2.1; v1.2.1, v1.1.1 and v1.0.10 cite CVE-2026-111497",
+      "node": "October 2026 advisory still states 22.23.4 / 24.22.1 / 26.12.1",
+      "bun": "brotli.ts at bun-v1.4.3 pins Brotli v1.2.0 and at bun-v1.4.4 pins v1.2.1; both hashes equal the November record",
+      "python": "PyPI latest brotli 1.2.1 and brotlicffi 1.2.1.0; no later release",
+      "dotnet8to10": "8.0.33 / 9.0.22 / 10.0.14 retained from the November record; not re-queried",
+      "cisaKev": "Catalog 2026.12.16 lists CVE-2026-111497 with dateAdded 2026-10-27"
+    },
+    "gitForWindows": "Release notes of v2.56.0.windows.4 state that the bundled brotli was upgraded to v1.2.1 to address CVE-2026-111497. Recorded only; no scanner threshold is applied to git.exe",
+    "remainingUnknowns": [
+      "Unlisted Electron builds",
+      "Unreviewed .NET 11 builds other than 11.0.1",
+      "Vendor-bundled decoder copies",
+      "Runtime use and untrusted input reachability",
+      "Completed remediation"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://releases.electronjs.org/releases.json",
+      "retrievedAtUtc": "2026-12-17T05:44:02.266262+00:00",
+      "status": 200,
+      "sha256": "2836fdbff6eb52f62723dd97adfc80d2d1ea23f3e99cd94307745b9c9bd34969",
+      "bytes": 1397058,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/150.0.7871.250/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:28.900018+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.109/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:29.048308+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.114/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:29.756506+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.129/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:30.285034+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.149/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:31.159764+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://chromium.googlesource.com/chromium/src/+/156.0.8078.157/third_party/brotli/README.chromium?format=TEXT",
+      "retrievedAtUtc": "2026-12-17T05:44:31.412562+00:00",
+      "status": 200,
+      "sha256": "9fc76420ab175d01714636f555f9aeb6e53c7055fd2ca58fe43ec6ef91ed0afe",
+      "bytes": 1544,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/electron/electron/v43.10.0/patches/node/build_add_gn_build_files.patch",
+      "retrievedAtUtc": "2026-12-17T05:44:53.978265+00:00",
+      "status": 200,
+      "sha256": "160d3a93e9d98aa9050066bce46f18fe7c3473b4b7bb05373d1b025c3356bd81",
+      "bytes": 17017,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/electron/electron/v44.13.2/patches/node/build_add_gn_build_files.patch",
+      "retrievedAtUtc": "2026-12-17T05:44:54.310299+00:00",
+      "status": 200,
+      "sha256": "9d690da63918e212d085caed60bca28e9228f2508f332258692192a4071f6539",
+      "bytes": 16467,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.8.1/patches/node/build_add_gn_build_files.patch",
+      "retrievedAtUtc": "2026-12-17T05:44:54.466878+00:00",
+      "status": 200,
+      "sha256": "9d690da63918e212d085caed60bca28e9228f2508f332258692192a4071f6539",
+      "bytes": 16467,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/brotli/cfa184a997ac19454d5a3ae97f6d600aac2445a6/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:56.806276+00:00",
+      "status": 200,
+      "sha256": "d48bc54c60553238d50db2fcd606522efd447d33a37d6a2d5c2ea1ece22067c3",
+      "bytes": 109313,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/brotli/v1.2.0/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:08.174273+00:00",
+      "status": 200,
+      "sha256": "f7749b1296128c0add4eaa454b9d82ee1c7b0451c1c9ed47d96733e6de6f2d7b",
+      "bytes": 107780,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/brotli/v1.2.1/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:08.350273+00:00",
+      "status": 200,
+      "sha256": "8d7beeafed5ff9f3f00f6e528e92ad6a36059b3549356bed5a9ca3ee16938438",
+      "bytes": 109324,
+      "errorType": null
+    },
+    {
+      "url": "https://api.github.com/repos/google/brotli/releases?per_page=10",
+      "retrievedAtUtc": "2026-12-17T05:46:02.627862+00:00",
+      "status": 403,
+      "sha256": null,
+      "bytes": null,
+      "errorType": "GitHub access to this repository is not enabled for this session"
+    },
+    {
+      "url": "https://github.com/google/brotli/releases",
+      "retrievedAtUtc": null,
+      "status": 200,
+      "sha256": null,
+      "bytes": null,
+      "errorType": null,
+      "note": "read with a read-only page fetch tool; no hash recorded"
+    },
+    {
+      "url": "https://github.com/git-for-windows/git/releases",
+      "retrievedAtUtc": null,
+      "status": 200,
+      "sha256": null,
+      "bytes": null,
+      "errorType": null,
+      "note": "read with a read-only page fetch tool; first page only; no hash recorded"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/11.0/releases.json",
+      "retrievedAtUtc": "2026-12-17T05:46:03.018269+00:00",
+      "status": 200,
+      "sha256": "73f6aa5fca7878ac8a65748476932edec68d1f1cf3970870d42fd9a61cff797a",
+      "bytes": 648011,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v11.0.0-rc.2.26504.105/src/native/external/brotli/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:07.578273+00:00",
+      "status": 200,
+      "sha256": "15fac5373afcd33daff148eeb7826108c97d35a3c3d9446e1c8bb2d6e9b7aecf",
+      "bytes": 104033,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v11.0.0-rc.3.26522.148/src/native/external/brotli/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:07.234273+00:00",
+      "status": 200,
+      "sha256": "15fac5373afcd33daff148eeb7826108c97d35a3c3d9446e1c8bb2d6e9b7aecf",
+      "bytes": 104033,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v11.0.0/src/native/external/brotli/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:07.778273+00:00",
+      "status": 200,
+      "sha256": "15fac5373afcd33daff148eeb7826108c97d35a3c3d9446e1c8bb2d6e9b7aecf",
+      "bytes": 104033,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dotnet/runtime/v11.0.1/src/native/external/brotli/c/dec/decode.c",
+      "retrievedAtUtc": "2026-12-17T05:47:07.978273+00:00",
+      "status": 200,
+      "sha256": "86c10d759a2a4a9bec64aee0d2d6e7a5b73698791936825d2c1bcd1dda7022ef",
+      "bytes": 105577,
+      "errorType": null
+    },
+    {
+      "url": "https://pypi.org/pypi/brotli/json",
+      "retrievedAtUtc": "2026-12-17T05:46:03.146269+00:00",
+      "status": 200,
+      "sha256": "5e6ba73f6e7ccdc331de8780a253a0352605966f7a947f6e1d1c923162b8cc7c",
+      "bytes": 660460,
+      "errorType": null
+    },
+    {
+      "url": "https://pypi.org/pypi/brotlicffi/json",
+      "retrievedAtUtc": "2026-12-17T05:46:03.250269+00:00",
+      "status": 200,
+      "sha256": "38b0e36bcbdb265c1338d65ce87d5cf1b09fa940636be7ea91817f9f008a6698",
+      "bytes": 206822,
+      "errorType": null
+    },
+    {
+      "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+      "retrievedAtUtc": "2026-12-17T05:47:32.314275+00:00",
+      "status": 200,
+      "sha256": "015e5b9bf496164c7242f8abf738c44c91aa532a615bc9f93ea46c4d72cb750c",
+      "bytes": 337420,
+      "errorType": null
+    },
+    {
+      "url": "https://bun.com/blog/bun-v1.4.4",
+      "retrievedAtUtc": "2026-12-17T05:46:04.154269+00:00",
+      "status": 200,
+      "sha256": "ebcef3ce4ff9e2a2f07afc14ad64030fd2e1ab0250960adb3ab008b98a0b7896",
+      "bytes": 791784,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.4.3/scripts/build/deps/brotli.ts",
+      "retrievedAtUtc": "2026-12-17T05:48:23.545522+00:00",
+      "status": 200,
+      "sha256": "59c55f082972d26bacd5bd2f3f87b62b7c472247dab1b199d543acfbab6653d8",
+      "bytes": 1734,
+      "errorType": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.4.4/scripts/build/deps/brotli.ts",
+      "retrievedAtUtc": "2026-12-17T05:48:23.796854+00:00",
+      "status": 200,
+      "sha256": "bd62d6e4eae1a81ef25bf4452c0ae7a69641bf3c23d6ef24868c2c7f25c7e90b",
+      "bytes": 1734,
+      "errorType": null
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "retrievedAtUtc": "2026-12-17T05:46:03.714269+00:00",
+      "status": 200,
+      "sha256": "e0db6314adf0ad784753d9afb371cf848a98ecd849be06aa226b7de25ec86ffa",
+      "bytes": 1980560,
+      "errorType": null
+    }
+  ]
+}

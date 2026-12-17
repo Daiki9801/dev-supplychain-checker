@@ -4590,19 +4590,22 @@ function Get-Http2ShellSources {
         [ordered]@{ id='H2S-PYTHON'; url='https://github.com/advisories/GHSA-9v8h-qqgm-4m35' },
         [ordered]@{ id='H2S-DOTNET'; url='https://github.com/dotnet/announcements/issues/494' },
         [ordered]@{ id='H2S-DOTNET-11'; url='https://github.com/dotnet/core/blob/main/release-notes/11.0/releases.json' },
+        [ordered]@{ id='H2S-DOTNET-11-FIX'; url='https://github.com/dotnet/runtime/blob/v11.0.1/src/native/external/brotli/c/dec/decode.c' },
         [ordered]@{ id='H2S-ELECTRON'; url='https://releases.electronjs.org/releases.json' },
-        [ordered]@{ id='H2S-ELECTRON-LINK'; url='https://github.com/electron/electron/blob/v45.3.3/patches/node/build_add_gn_build_files.patch' },
-        [ordered]@{ id='H2S-ELECTRON-LINK44'; url='https://github.com/electron/electron/blob/v44.11.3/patches/node/build_add_gn_build_files.patch' },
+        [ordered]@{ id='H2S-ELECTRON-LINK'; url='https://github.com/electron/electron/blob/v45.8.1/patches/node/build_add_gn_build_files.patch' },
+        [ordered]@{ id='H2S-ELECTRON-LINK44'; url='https://github.com/electron/electron/blob/v44.13.2/patches/node/build_add_gn_build_files.patch' },
+        [ordered]@{ id='H2S-ELECTRON-LINK43'; url='https://github.com/electron/electron/blob/v43.10.0/patches/node/build_add_gn_build_files.patch' },
         [ordered]@{ id='H2S-CHROMIUM'; url='https://chromium.googlesource.com/chromium/src/+/152.0.7977.167/third_party/brotli/README.chromium' },
-        [ordered]@{ id='H2S-CHROMIUM156'; url='https://chromium.googlesource.com/chromium/src/+/156.0.8078.100/third_party/brotli/README.chromium' },
+        [ordered]@{ id='H2S-CHROMIUM150'; url='https://chromium.googlesource.com/chromium/src/+/150.0.7871.250/third_party/brotli/README.chromium' },
+        [ordered]@{ id='H2S-CHROMIUM156'; url='https://chromium.googlesource.com/chromium/src/+/156.0.8078.157/third_party/brotli/README.chromium' },
         [ordered]@{ id='H2S-CHROMIUM-FIX'; url='https://github.com/google/brotli/blob/cfa184a997ac19454d5a3ae97f6d600aac2445a6/c/dec/decode.c' }
     )
 }
 
 function Get-Http2ShellBaseline {
     param([DateTime]$AsOf = [DateTime]::UtcNow)
-    $lastReviewed = '2026-11-16'
-    $reviewAfterDays = 7
+    $lastReviewed = '2026-12-17'
+    $reviewAfterDays = 30
     $age = ($AsOf.Date - [DateTime]::ParseExact($lastReviewed,'yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)).Days
     $status = if ($age -lt 0) { 'future-dated' } elseif ($age -gt $reviewAfterDays) { 'stale' } else { 'current' }
     return [ordered]@{ lastReviewed=$lastReviewed; reviewAfterDays=$reviewAfterDays; status=$status }
@@ -4682,15 +4685,25 @@ function Get-Http2ShellVersionAssessment {
                 $result.fixedVersion=$fixed[$v.Major]
                 $result.status=if ($v -lt [version]$result.fixedVersion) {'upstream-affected-version'} else {'upstream-fixed-version'}
             }
+            elseif ($v -eq [version]'11.0.1.0') {
+                # The 11.0.1 decoder source carries the upstream block-switch fix. 11.0.0 GA and
+                # other unreviewed 11.x builds stay unresolved.
+                $result.fixedVersion='11.0.1'
+                $result.status='upstream-fixed-version'
+                $result.sourceId='H2S-DOTNET-11-FIX'
+            }
         }
         'electron' {
             $result.sourceId='H2S-ELECTRON'
             # Exact official builds linked to the reviewed Chromium decoder.
             if ($result.version -in @(
+                '43.8.11','43.8.12','43.8.13','43.9.0','43.9.1','43.9.2','43.10.0',
                 '44.9.2','44.9.3','44.10.0','44.10.1','44.10.2',
-                '44.11.0','44.11.1','44.11.2','44.11.3',
+                '44.11.0','44.11.1','44.11.2','44.11.3','44.11.4','44.11.5','44.11.6',
+                '44.12.0','44.12.1','44.12.2','44.13.0','44.13.1','44.13.2',
                 '45.0.0','45.1.0','45.2.0','45.2.1','45.2.2','45.2.3',
-                '45.3.0','45.3.1','45.3.2','45.3.3'
+                '45.3.0','45.3.1','45.3.2','45.3.3','45.3.4','45.4.1','45.5.0',
+                '45.6.0','45.6.1','45.6.2','45.7.0','45.8.0','45.8.1'
             )) {
                 $result.status='upstream-fixed-version'
                 $result.fixedVersion=$result.version
@@ -8572,7 +8585,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='7520a775a307ca61ab3e2f5ff1ea24978bd38d0b7c2afbee44925ca70f45a8af';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='765689ca618d63d885af9707621617ef3871b31000ece09463ea5a6ed699bd96';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }

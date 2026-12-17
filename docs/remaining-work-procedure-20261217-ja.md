@@ -15,7 +15,7 @@
 | main | `82a36a9`。フェーズ 0〜3（PR #12・#13・#14）を取り込み済み。main への push で動いた CI（`Scanner contract`）は成功 |
 | スキャナーの版 | `0.1.28`（`Scan-DevSupplyChain.ps1` 29 行目）。CHANGELOG の `[Unreleased]` に PR #10〜#14 の変更がたまっている |
 | IOC データ 7 件 | すべて 2026-12-16 に照合済み。30 日で期限が切れるため、**2027-01-15 に stale になる** |
-| HTTP2Shell の専用基準 | `lastReviewed=2026-11-16`、確認周期 7 日。**2026-11-24 から stale** |
+| HTTP2Shell の専用基準 | `lastReviewed=2026-11-16`、確認周期 7 日。**2026-11-24 から stale**（項目 C で更新。§4-C の状態を参照） |
 | 公開判定 | IOC は current だが、HTTP2Shell の基準が stale のため、リリースの条件（§4-J）を満たしていない |
 | 作業ブランチ | `claude/compassionate-bohr-wliy25` は、この手順書の PR のために main（`82a36a9`）から作り直した。PR がマージされると、ブランチの履歴は再び main と分かれるので、次の作業の前に §2.2 のとおり作り直す |
 | ネットワーク許可リスト | 個人用の Default 環境に 6 ホスト（`www.aikido.dev`、`socket.dev`、`safedep.io`、`afine.com`、`cursor.com`、`www.stepsecurity.io`）を追加したまま |
@@ -101,7 +101,7 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 |---|---|---|---|---|
 | A | 手順書の記載ずれ 2 件 | 文書の修正 | **この手順書と同じ PR で対応済み** | 小 |
 | B | コメント付き設定ファイル（JSONC）の扱いの確認 | 確認、必要なら規則の修正 | **対応済み（PR #16。5.1 が拒むことを CI で確認し、修正した）** | 小〜中 |
-| C | HTTP2Shell 基準の更新と周期の見直し（フェーズ 4） | 照会、データ、方針 | 高（11/24 から stale、リリースの前提） | 中 |
+| C | HTTP2Shell 基準の更新と周期の見直し（フェーズ 4） | 照会、データ、方針 | **2026-12-17 に実施（30 日周期）** | 中 |
 | D | trivy-action の収録判断（フェーズ 5） | 方針、照会、データ | 中 | 小〜中 |
 | E | Qwen-TTS 名義のローダーと `floktokbok` の ID | 方針、照会、データ | 中 | 中 |
 | F | AI Hulud 固有の痕跡（計画の 3-3） | 方針 | 低 | 小 |
@@ -110,7 +110,7 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 | I | 次回の IOC 定期レビュー | 照会、データ | **2027-01-15 が期限** | 大 |
 | J | リリース v0.1.29（フェーズ 6） | 文書、Git | C の後 | 中 |
 
-**推奨の順番：** C → J → I（D・E・G の照会は I にまとめる）→ H。F は方針を記録するだけにする。A と B は対応済み。
+**推奨の順番：** J → I（D・E・G の照会は I にまとめる）→ H。F は方針を記録するだけにする。A・B・C は対応済み。
 
 **理由：**
 - J の条件は「IOC 7 件が current」かつ「HTTP2Shell の基準が current」である。IOC は 2027-01-15 まで current なので、C を終えてから 1 月 15 日までにリリースすれば、IOC の再レビューを待たずに済む。
@@ -185,6 +185,8 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 - **戻し方：** コミットを revert する。
 
 ### C. HTTP2Shell 基準の更新と周期の見直し（フェーズ 4）
+
+**状態（2026-12-17）：** 利用者の判断で確認周期を 30 日にし、許可リストに 4 ホストを加えて照会した。Electron 25 版と .NET 11.0.1 を加え、`lastReviewed=2026-12-17`（2027-01-17 UTC から stale）とした。結果と範囲は [12 月 17 日の記録](http2shell-20261217-ja.md) を参照。前回より前の 43.x・44.x の版の扱いと、Git for Windows を版で判定する規則は、別の判断として残っている。以下は、着手前に書いた手順である。
 
 **現状：**
 - **事実：** 専用基準は `lastReviewed=2026-11-16`、`reviewAfterDays=7`（`Get-Http2ShellBaseline`、4598 行付近）。Electron の照合表は 45.3.3 と 44.11.3 まで（4687〜4689 行付近）。
@@ -351,7 +353,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 | IOC がすべて current | `iocData.currentCount=7`、`iocData.releaseReady=true` |
 | HTTP2Shell の基準が current | `http2ShellAssessment.baselineStatus=current` |
 
-**時期：** IOC が current なのは 2027-01-15 までである。7 日周期のままなら、C の確認日から 7 日以内に出す必要がある。
+**時期：** IOC が current なのは 2027-01-15 まで、HTTP2Shell の基準が current なのは 2027-01-16 まで（30 日周期）である。この期間内に出すか、I の後に出す。
 
 **手順：**
 1. 版を上げる。
@@ -380,7 +382,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 | 時期 | 作業 |
 |---|---|
-| 12 月中 | C（周期の判断を含む） |
+| 12 月 17 日 | C（実施済み） |
 | C の直後（1 月 15 日より前） | J（v0.1.29） |
 | 1 月 8 日ごろ〜15 日 | I（D・E・G の照会を含む） |
 | I の後 | H（残すホストの判断） |
