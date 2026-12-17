@@ -100,7 +100,7 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 | ID | 内容 | 種類 | 期限・緊急度 | 規模 |
 |---|---|---|---|---|
 | A | 手順書の記載ずれ 2 件 | 文書の修正 | **この手順書と同じ PR で対応済み** | 小 |
-| B | コメント付き設定ファイル（JSONC）の扱いの確認 | 確認、必要なら規則の修正 | 中 | 小〜中 |
+| B | コメント付き設定ファイル（JSONC）の扱いの確認 | 確認、必要なら規則の修正 | **確認と修正（案 1）を同じ PR で実施** | 小〜中 |
 | C | HTTP2Shell 基準の更新と周期の見直し（フェーズ 4） | 照会、データ、方針 | 高（11/24 から stale、リリースの前提） | 中 |
 | D | trivy-action の収録判断（フェーズ 5） | 方針、照会、データ | 中 | 小〜中 |
 | E | Qwen-TTS 名義のローダーと `floktokbok` の ID | 方針、照会、データ | 中 | 中 |
@@ -139,6 +139,8 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 - **戻し方：** コミットを revert する。
 
 ### B. コメント付き設定ファイル（JSONC）の扱いの確認
+
+**状態（2026-12-17）：** 利用者の判断で、確認と修正（案 1）を 1 つの PR で行った。Windows PowerShell 5.1 が厳密な読み取りでコメントを拒むかは、その PR の CI で `tests/Test-JsoncSettings.ps1` が出力する 1 行（`Strict ConvertFrom-Json rejects comments and trailing commas: ...`）で確かめる。対象は、`tasks.json`、`devcontainer.json`、Claude と Gemini の設定、JSON/JSONC の MCP 設定（`.vscode/mcp.json` など）である。以下は、着手前に書いた手順である。
 
 **現状：**
 - **事実：** 既存の `Scan-VscodeFolderOpenPersistence`（`Scan-DevSupplyChain.ps1` 9788 行付近）は、`.vscode/tasks.json` を `ConvertFrom-Json` で読み、失敗すると「重要な候補の読み取り失敗」として記録する。その場合、走査は不完全（`scanComplete=false`）になる。

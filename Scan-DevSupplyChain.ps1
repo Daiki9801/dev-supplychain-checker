@@ -1202,6 +1202,7 @@ function Add-ScanStat {
         'fileHashComputations',
         'pythonDistributionHeadersRead',
         'incidentScriptReferencesResolved',
+        'jsonCommentFallbackParses',
         'criticalCandidateFailures',
         'nonCriticalCandidateFailures',
         'criticalDirectoryFailures',
@@ -2001,6 +2002,7 @@ function Initialize-ScannerContext {
             fileHashComputations = 0
             pythonDistributionHeadersRead = 0
             incidentScriptReferencesResolved = 0
+            jsonCommentFallbackParses = 0
             criticalCandidateFailures = 0
             nonCriticalCandidateFailures = 0
             criticalDirectoryFailures = 0
@@ -2262,6 +2264,7 @@ function Get-ScanStatsForReport {
         fileHashComputations = [int]$script:Context.scanStats.fileHashComputations
         pythonDistributionHeadersRead = [int]$script:Context.scanStats.pythonDistributionHeadersRead
         incidentScriptReferencesResolved = [int]$script:Context.scanStats.incidentScriptReferencesResolved
+        jsonCommentFallbackParses = [int]$script:Context.scanStats.jsonCommentFallbackParses
         criticalCandidateFailures = [int]$script:Context.scanStats.criticalCandidateFailures
         nonCriticalCandidateFailures = [int]$script:Context.scanStats.nonCriticalCandidateFailures
         criticalDirectoryFailures = [int]$script:Context.scanStats.criticalDirectoryFailures
@@ -3031,6 +3034,7 @@ function Write-Reports {
     Add-ListItem $lines ("FileHashComputations: {0}" -f $scanStats.fileHashComputations)
     Add-ListItem $lines ("PythonDistributionHeadersRead: {0}" -f $scanStats.pythonDistributionHeadersRead)
     Add-ListItem $lines ("IncidentScriptReferencesResolved: {0}" -f $scanStats.incidentScriptReferencesResolved)
+    Add-ListItem $lines ("JsonCommentFallbackParses: {0}" -f $scanStats.jsonCommentFallbackParses)
     Add-ListItem $lines ("CriticalCandidateFailures: {0}" -f $scanStats.criticalCandidateFailures)
     Add-ListItem $lines ("NonCriticalCandidateFailures: {0}" -f $scanStats.nonCriticalCandidateFailures)
     Add-ListItem $lines ("CriticalDirectoryFailures: {0}" -f $scanStats.criticalDirectoryFailures)
@@ -4522,7 +4526,7 @@ function Scan-NodeRuntimeReference {
     }
     if ($path -match '\\.devcontainer\\devcontainer\.json$') {
         try {
-            $json = $Text | ConvertFrom-Json -ErrorAction Stop
+            $json = ConvertFrom-JsonSettingsText -Text $Text
             $imageValue = [string](Get-PropertyValue $json 'image')
             $match = [regex]::Match($imageValue, '(?i)(?:^|/)node:[vV]?([0-9]+\.[0-9]+\.[0-9]+)')
             if ($match.Success) { Add-NodeRuntimeTextReference -Value $match.Groups[1].Value -File $File -EvidenceKind 'container-image-pin' }
@@ -7116,6 +7120,33 @@ function Get-BoundedTextRegexMatch {
     return (Get-CachedBoundedRegex $Pattern).Match($Text)
 }
 
+# Editor and agent settings are often JSON with comments (JSONC). Windows PowerShell 5.1
+# ConvertFrom-Json rejects comments and trailing commas, so these settings are parsed strictly
+# first and, only when that fails, once more after the comments and trailing commas outside
+# strings are removed. A file that still fails is reported through the caller's existing path.
+function Remove-JsonCommentsAndTrailingCommas {
+    param([string]$Text)
+    # Strings match first and are kept, so // or /* inside a value is preserved. Comments become
+    # a space (insignificant in JSON) so that neighboring tokens are never joined.
+    $withoutComments = (Get-CachedBoundedRegex '("(?>[^"\\]+|\\.)*")|//[^\r\n]*|/\*(?>[^*]+|\*(?!/))*\*/').Replace($Text, '$1 ')
+    return (Get-CachedBoundedRegex '("(?>[^"\\]+|\\.)*")|,(?=\s*[}\]])').Replace($withoutComments, '$1')
+}
+
+function ConvertFrom-JsonSettingsText {
+    param([string]$Text)
+    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop; return ,$json }
+    catch {
+        $strictError = $_
+        if ([string]::IsNullOrEmpty($Text) -or $Text.Length -gt 1048576 -or ($Text.IndexOf([char]'/') -lt 0 -and $Text.IndexOf([char]',') -lt 0)) { throw $strictError }
+        $normalized = $null
+        try { $normalized = Remove-JsonCommentsAndTrailingCommas -Text $Text } catch { $normalized = $null }
+        if ([string]::IsNullOrEmpty($normalized)) { throw $strictError }
+        $json = $normalized | ConvertFrom-Json -ErrorAction Stop
+        Add-ScanStat -Name 'jsonCommentFallbackParses'
+        return ,$json
+    }
+}
+
 function Get-BoundedTextRegexMatches {
     param([string]$Text, [string]$Pattern, [int]$MaximumMatches = [int]::MaxValue)
     if ([string]::IsNullOrEmpty($Text) -or [string]::IsNullOrEmpty($Pattern)) {
@@ -8541,7 +8572,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='c53f5224d5b06c5bd164c9217aa0c994808f49292c3ce12a2737c11a43512a93';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='7520a775a307ca61ab3e2f5ff1ea24978bd38d0b7c2afbee44925ca70f45a8af';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }
@@ -9789,7 +9820,7 @@ function Scan-VscodeFolderOpenPersistence {
     param([System.IO.FileInfo]$File, [string]$Text)
     if ($File.FullName -notmatch '(?i)\\\.vscode\\tasks\.json$') { return }
     try {
-        $json = $Text | ConvertFrom-Json -ErrorAction Stop
+        $json = ConvertFrom-JsonSettingsText -Text $Text
         $projectRoot = Split-Path -Parent (Split-Path -Parent $File.FullName)
         foreach ($task in @((Get-PropertyValue $json 'tasks'))) {
             $runOptions = Get-PropertyValue $task 'runOptions'
@@ -9830,7 +9861,7 @@ function Add-ClaudeHookCommandStrings {
 function Scan-ClaudeSessionStartPersistence {
     param([System.IO.FileInfo]$File, [string]$Text)
     if ($File.FullName -notmatch '(?i)\\\.claude\\settings\.json$') { return }
-    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop } catch { Register-CoverageFailure -Scope 'candidate' -Path $File.FullName -Kind 'claude-settings' -FailureType 'parse-error' -Critical $true; return }
+    try { $json = ConvertFrom-JsonSettingsText -Text $Text } catch { Register-CoverageFailure -Scope 'candidate' -Path $File.FullName -Kind 'claude-settings' -FailureType 'parse-error' -Critical $true; return }
     $hooks = Get-PropertyValue $json 'hooks'
     $sessionStart = Get-PropertyValue $hooks 'SessionStart'
     if ($null -eq $sessionStart) { return }
@@ -9956,7 +9987,7 @@ function Scan-AgentAutorunHooks {
     elseif ($normalized -match '(?i)\\\.gemini\\settings\.json$') { $agent = 'gemini' }
     else { return }
     $json = $null
-    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop }
+    try { $json = ConvertFrom-JsonSettingsText -Text $Text }
     catch {
         # .claude\settings.json parse failures are already recorded by the SessionStart persistence check.
         # Other settings files are a coverage gap only when they declare hooks.
@@ -10013,7 +10044,7 @@ function Scan-WorkspaceFolderOpenTasks {
     if ($null -eq $File -or ($File.FullName -replace '/', '\') -notmatch '(?i)\\\.vscode\\tasks\.json$') { return }
     $json = $null
     # Parse failures are already recorded by the folderOpen persistence check.
-    try { $json = $Text | ConvertFrom-Json -ErrorAction Stop } catch { return }
+    try { $json = ConvertFrom-JsonSettingsText -Text $Text } catch { return }
     $projectRoot = Split-Path -Parent (Split-Path -Parent $File.FullName)
     $seen = @{}
     foreach ($task in @((Get-PropertyValue $json 'tasks'))) {
@@ -10958,7 +10989,7 @@ function Get-McpCommandText {
     $jsonInvalid=$false
     $started=[Diagnostics.Stopwatch]::GetTimestamp()
     try {
-        $json = $Text | ConvertFrom-Json -ErrorAction Stop
+        $json = if ($null -ne $File -and $File.Extension -in @('.json','.jsonc')) { ConvertFrom-JsonSettingsText -Text $Text } else { $Text | ConvertFrom-Json -ErrorAction Stop }
         Add-McpCommandFragmentsFromObject -Object $json -List $fragments -PropertyName '' -State $state
     }
     catch {
