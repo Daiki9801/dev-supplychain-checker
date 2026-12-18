@@ -13,7 +13,7 @@
 | 項目 | 状態 |
 |---|---|
 | main | `82a36a9`。フェーズ 0〜3（PR #12・#13・#14）を取り込み済み。main への push で動いた CI（`Scanner contract`）は成功 |
-| スキャナーの版 | `0.1.28`（`Scan-DevSupplyChain.ps1` 29 行目）。CHANGELOG の `[Unreleased]` に PR #10〜#14 の変更がたまっている |
+| スキャナーの版 | `0.1.28`（`Scan-DevSupplyChain.ps1` 29 行目。項目 J で 0.1.29 に上げる）。CHANGELOG の `[Unreleased]` に PR #10〜#14 の変更がたまっている |
 | IOC データ 7 件 | すべて 2026-12-16 に照合済み。30 日で期限が切れるため、**2027-01-15 に stale になる** |
 | HTTP2Shell の専用基準 | `lastReviewed=2026-11-16`、確認周期 7 日。**2026-11-24 から stale**（項目 C で更新。§4-C の状態を参照） |
 | 公開判定 | IOC は current だが、HTTP2Shell の基準が stale のため、リリースの条件（§4-J）を満たしていない |
@@ -108,12 +108,12 @@ grep -n "validate.yml'=@{hash=" Scan-DevSupplyChain.ps1
 | G | フェーズ 3 の制限への対応 | 任意 | 低 | 小 |
 | H | 許可リストの 6 ホストの扱い | 環境設定 | 低 | 小 |
 | I | 次回の IOC 定期レビュー | 照会、データ | **2027-01-15 が期限** | 大 |
-| J | リリース v0.1.29（フェーズ 6） | 文書、Git | C の後 | 中 |
+| J | リリース v0.1.29（フェーズ 6） | 文書、Git | **2026-12-18 に版の更新を PR へ** | 中 |
 
 **推奨の順番：** J → I（D・E・G の照会は I にまとめる）→ H。F は方針を記録するだけにする。A・B・C は対応済み。
 
 **理由：**
-- J の条件は「IOC 7 件が current」かつ「HTTP2Shell の基準が current」である。IOC は 2027-01-15 まで current なので、C を終えてから 1 月 15 日までにリリースすれば、IOC の再レビューを待たずに済む。
+- J の条件は「IOC 7 件が current」かつ「HTTP2Shell の基準が current」である。IOC は 2027-01-14 まで current（2027-01-15 から stale）なので、C を終えてから 1 月 14 日までにリリースすれば、IOC の再レビューを待たずに済む。
 - D・E・G の照会は、照会先が I と重なるので、まとめると承認と通信の回数が減る。
 
 ## 4. 各項目の手順
@@ -345,6 +345,8 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 ### J. リリース v0.1.29（フェーズ 6）
 
+**状態（2026-12-18）：** 版を 0.1.29 に上げ、CHANGELOG の `[Unreleased]` を `[0.1.29] - 2026-12-18` の見出しと節に分けた。README と利用者向けマニュアル（日本語・英語）に v0.1.29 と、それまで書かれていなかった v0.1.28 のメニュー `11` を追記した。利用者の PC での手順 4（§2〜§4、§7〜§9）と、タグ・GitHub リリースを作るかは、利用者の判断で残っている。以下は、着手前に書いた手順である。
+
 **前提：** C が終わっていること。リリース時点で次がすべて成り立つこと。
 
 | 条件 | 確かめ方 |
@@ -353,7 +355,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 | IOC がすべて current | `iocData.currentCount=7`、`iocData.releaseReady=true` |
 | HTTP2Shell の基準が current | `http2ShellAssessment.baselineStatus=current` |
 
-**時期：** IOC が current なのは 2027-01-15 まで、HTTP2Shell の基準が current なのは 2027-01-16 まで（30 日周期）である。この期間内に出すか、I の後に出す。
+**時期：** IOC は 2027-01-14 まで current で、2027-01-15 から stale になる（確認日 + 30 日を過ぎた時点で stale）。HTTP2Shell の基準は 2027-01-16（UTC）まで current（30 日周期）である。この期間内に出すか、I の後に出す。
 
 **手順：**
 1. 版を上げる。

@@ -1,6 +1,10 @@
 # Beginner User Manual
 
-Current scanner version: **0.1.27**. Updated: **2026-10-16**.
+Current scanner version: **0.1.29**. Updated: **2026-12-18**.
+
+Version 0.1.29 reports agent hooks and editor tasks that make an AI agent (Claude Code, Gemini CLI) or VS Code run a repository script just because the folder is opened: `AI_AGENT_AUTORUN_HOOK` and `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT`. See the review table under "Reviewing Many CAUTION Findings". Settings files with comments (such as `tasks.json`) are now read completely. Bundled data was checked on 2026-12-16 (IOCs) and 2026-12-17 (HTTP2Shell baseline); IOCs are current through 2027-01-14 (stale from 2027-01-15) and the HTTP2Shell baseline through 2027-01-16 UTC.
+
+Version 0.1.28 added menu `11`, a special HTTP2Shell (CVE-2026-111497) audit. It either scans a folder you choose or, after you type `YES`, reads known application/runtime metadata on the PC. It never executes programs or decompresses data. See the [HTTP2Shell audit](http2shell-audit-ja.md) (Japanese).
 
 Version 0.1.27 prints severity totals beside finding classes. `ConfigReview=153` is not a WARN count; read `Findings by severity`, execution status and coverage completion separately. Menus 3/4/5 inspect the current folder with their selected checks and shared Unicode/IOC checks.
 
@@ -68,6 +72,7 @@ A PowerShell 7 terminal can launch the BAT file. The BAT uses Windows PowerShell
 8. Custom checks for current folder - advanced
 9. Comprehensive bounded scan (target + major locations + profile + endpoint) - confirm
 10. Exit
+11. Special audit: HTTP2Shell / CVE-2026-111497 - folder or confirmed PC metadata
 ```
 
 Use `1` for the current working folder, or `2` to select another project explicitly. Double-clicking the launcher can make the checker folder itself the working folder. Modes `3`, `4`, `5` and `8` also default to the working folder. Modes `6`, `7`, and `9` read broader real-PC locations and require typing `YES` before running.

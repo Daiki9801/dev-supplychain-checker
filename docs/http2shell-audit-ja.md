@@ -1,6 +1,6 @@
 # HTTP2Shell / CVE-2026-111497 特別監査
 
-**2026-12-17 JST 再レビュー**。前回は 2026-11-16、初回調査は 2026-10-26。対象バージョンは **0.1.28**。今回の出典・確認限界は [HTTP2Shell基準の再照合](http2shell-20261217-ja.md) と [公開証拠台帳](http2shell-20261217-evidence.json) に、前回分は [Node IOC・HTTP2Shell再照合](node-http2shell-20261116-ja.md) と [公開証拠台帳](node-http2shell-20261116-evidence.json) に記録した。
+**2026-12-17 JST 再レビュー**。前回は 2026-11-16、初回調査は 2026-10-26。対象バージョンは **0.1.29**。今回の出典・確認限界は [HTTP2Shell基準の再照合](http2shell-20261217-ja.md) と [公開証拠台帳](http2shell-20261217-evidence.json) に、前回分は [Node IOC・HTTP2Shell再照合](node-http2shell-20261116-ja.md) と [公開証拠台帳](node-http2shell-20261116-evidence.json) に記録した。
 
 引き継ぎ資料 `HTTP2Shell_CLAUDE_CODE_HANDOFF_2026-10-25.md` を起点に、公開一次情報と固定ソースを再確認した。この文書は一般配布用の判定根拠であり、資料にある特定PCの製品版・PID・署名・更新状態を再観測した記録ではない。資料内の過去の許可を、今回の実機読み取り・設定変更・他プロジェクト更新の許可として扱っていない。
 
