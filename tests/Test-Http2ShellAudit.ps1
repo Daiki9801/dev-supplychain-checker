@@ -61,12 +61,12 @@ foreach ($definition in $ast.FindAll({param($n) $n -is [Management.Automation.La
 $script:LeafCheckOrder=@('Packages','Http2Shell','ScannerSelf')
 foreach ($macro in @('Recommended','MajorRecommended','AllSafe')) {Assert-H2S ('Http2Shell' -notin @(Expand-CheckMacro $macro)) ($macro+': special audit implicitly enabled')}
 foreach ($case in @(
-    @('2026-11-15','future-dated'),@('2026-11-16','current'),
-    @('2026-11-23','current'),@('2026-11-24','stale')
+    @('2026-12-16','future-dated'),@('2026-12-17','current'),
+    @('2027-01-16','current'),@('2027-01-17','stale')
 )) {
     $asOf=[DateTime]::ParseExact($case[0],'yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)
     $baseline=Get-Http2ShellBaseline -AsOf $asOf
-    Assert-H2S ($baseline.lastReviewed -eq '2026-11-16' -and $baseline.status -eq $case[1]) ('Baseline date boundary: '+$case[0])
+    Assert-H2S ($baseline.lastReviewed -eq '2026-12-17' -and $baseline.reviewAfterDays -eq 30 -and $baseline.status -eq $case[1]) ('Baseline date boundary: '+$case[0])
 }
 $versionCases=@(
     @('brotli-native','1.0.2','unknown'),@('brotli-native','1.0.3','upstream-affected-version'),
@@ -88,6 +88,7 @@ $versionCases=@(
     @('dotnet-runtime','11.0.0-rc.2.26504.105','upstream-affected-version'),
     @('dotnet-runtime','11.0.0-rc.3.26522.148','upstream-fixed-version'),
     @('dotnet-runtime','11.0.0-rc.3.26522.147','unknown'),@('dotnet-runtime','11.0.0','unknown'),
+    @('dotnet-runtime','11.0.1','upstream-fixed-version'),@('dotnet-runtime','11.0.2','unknown'),
     @('electron','44.9.2','upstream-fixed-version'),@('electron','44.9.3','upstream-fixed-version'),
     @('electron','44.10.2','upstream-fixed-version'),@('electron','45.0.0','upstream-fixed-version'),
     @('electron','45.2.3','upstream-fixed-version'),@('electron','45.2.4','unknown'),
@@ -95,7 +96,12 @@ $versionCases=@(
     @('electron','44.11.2','upstream-fixed-version'),@('electron','44.11.3','upstream-fixed-version'),
     @('electron','45.3.0','upstream-fixed-version'),@('electron','45.3.1','upstream-fixed-version'),
     @('electron','45.3.2','upstream-fixed-version'),@('electron','45.3.3','upstream-fixed-version'),
-    @('electron','44.11.4','unknown'),@('electron','45.3.4','unknown'),@('electron','46.0.0','unknown'),
+    @('electron','44.11.4','upstream-fixed-version'),@('electron','44.13.2','upstream-fixed-version'),
+    @('electron','45.3.4','upstream-fixed-version'),@('electron','45.4.1','upstream-fixed-version'),
+    @('electron','45.8.1','upstream-fixed-version'),@('electron','43.8.11','upstream-fixed-version'),
+    @('electron','43.10.0','upstream-fixed-version'),@('electron','43.8.10','unknown'),
+    @('electron','44.13.3','unknown'),@('electron','45.4.0','unknown'),@('electron','45.8.2','unknown'),
+    @('electron','46.0.0','unknown'),
     @('electron','45.2.3-custom','unknown'),@('claude-code-embedded-runtime','2.1.309','unknown'),
     @('codex-embedded-runtime','1.4.4','unknown'),@('node','>=24.22.1','unknown')
 )
