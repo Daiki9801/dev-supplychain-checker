@@ -1,6 +1,10 @@
 # IT初心者向け 使い方マニュアル
 
-対象バージョン: **0.1.27**。更新日: **2026-10-16**。
+対象バージョン: **0.1.29**。更新日: **2026-12-18**。
+
+v0.1.29では、リポジトリを開いただけでAIエージェント（Claude Code・Gemini CLI）やVS Codeがリポジトリ内のスクリプトを自動で動かす設定を、`AI_AGENT_AUTORUN_HOOK`・`WORKSPACE_HOOK_FOLDEROPEN_SCRIPT` として報告します。確かめ方は「CAUTIONが多い場合の精査」の表を見てください。コメント付きの設定ファイル（`tasks.json` など）も最後まで読めるようになりました。同梱データはIOCを2026-12-16、HTTP2Shellの基準を2026-12-17に確認済みで、IOCは2027-01-14まで（2027-01-15から期限切れ）、HTTP2Shellの基準は2027-01-16（UTC）まで期限内です。
+
+v0.1.28では、メニュー `11` にHTTP2Shell（CVE-2026-111497）の特別監査を追加しました。選んだフォルダだけを調べる方法と、`YES` で確認したうえでPCの既知のアプリ・ランタイムのメタデータを読む方法があります。プログラムの実行や圧縮データの展開はしません。詳しくは [HTTP2Shell 特別監査](http2shell-audit-ja.md) を参照してください。
 
 v0.1.27では `Findings by severity` に重大度別件数も表示します。`ConfigReview=153` は分類の件数で、WARNが153件という意味ではありません。重大度、`Execution`、`Completion` をそれぞれ確認します。メニュー3・4・5は現在フォルダ内の用途別検査と共通のUnicode／IOC検査を行います。
 
@@ -73,6 +77,7 @@ PowerShell 7のターミナルからBATを起動しても構いません。BAT�
 8. Custom checks for current folder - advanced
 9. Comprehensive bounded scan (target + major locations + profile + endpoint) - confirm
 10. Exit
+11. Special audit: HTTP2Shell / CVE-2026-111497 - folder or confirmed PC metadata
 ```
 
 各項目の意味は次の通りです。
@@ -89,8 +94,9 @@ PowerShell 7のターミナルからBATを起動しても構いません。BAT�
 | 8 | 現在フォルダ用の検査種類を組み合わせる | 詳しい人向け。実PC範囲は追加しない |
 | 9 | 指定フォルダ、主要な開発場所、ユーザー設定、端末ログをまとめて調べる | 管理者や詳しい人と一緒に |
 | 10 | 終了 | 終わる時 |
+| 11 | HTTP2Shell（CVE-2026-111497）の特別監査。フォルダを選ぶか、確認のうえPCの既知のアプリ・ランタイムのメタデータを読む | 対象のCVEを個別に確かめたい時 |
 
-`6`、`7`、`9` は実PCの情報を読むため、実行前に `YES` と入力する確認があります。
+`6`、`7`、`9` と、`11` でPCのメタデータを選んだ場合は、実PCの情報を読むため、実行前に `YES` と入力する確認があります。
 
 ## 4. パソコンの主要箇所だけを調べる場合
 
