@@ -23,6 +23,7 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 ### Documentation
 
 - Updates both user manuals from 0.1.27 to 0.1.29 and documents the v0.1.28 HTTP2Shell menu `11`, which they had not described. Corrects the IOC expiry wording: data checked on 2026-12-16 is current through 2027-01-14 and stale from 2027-01-15.
+- Adds a notice near the top of `README.md`, and a note in `SECURITY.md` and its Japanese companion, that `tests/samples` intentionally holds synthetic fixtures expected to be flagged. They are not real malware, contain no usable credentials, and are omitted from release ZIPs.
 
 ## [0.1.28] - 2026-10-26
 

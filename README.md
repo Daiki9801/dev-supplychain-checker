@@ -4,6 +4,10 @@ Dependency-free Windows developer environment supply-chain IOC checker.
 
 This tool is a BAT launcher plus a single Windows PowerShell 5.1-compatible scanner. It performs offline, read-only static checks against project files, package metadata, explicitly declared Node.js runtime versions, CI/CD workflows, MCP/AI-agent configs, IDE extensions, and optional endpoint telemetry.
 
+> **About `tests/samples`:** This repository intentionally keeps small, hand-written synthetic fixtures under [`tests/samples`](tests/samples/README.md) so that regression tests can confirm detections. Scanning them directly is expected to report `CAUTION`, `WARN`, or `DANGER`. They are not real malware, are read only as static text and never run, and contain no usable credentials. Release ZIPs omit them and keep only `tests/samples/README.md` and `tests/samples/manifest.json`; a full clone includes them. Please do not report them as malware or leaked secrets.
+>
+> **`tests/samples` について:** 検出を確かめるテストのために、手作りの合成ファイルを意図して置いています。直接スキャンすると `CAUTION`・`WARN`・`DANGER` が出るのは想定どおりです。本物のマルウェアではなく、静的なテキストとして読むだけで実行はせず、使える認証情報も含みません。配布用 ZIP には入っていません（`tests/samples/README.md` と `tests/samples/manifest.json` だけが入ります）。
+
 Current scanner version: **0.1.29**. Repository: [Daiki9801/dev-supplychain-checker](https://github.com/Daiki9801/dev-supplychain-checker).
 
 v0.1.29 reports agent hooks and editor folder-open tasks that run repository scripts automatically (`AI_AGENT_AUTORUN_HOOK`, `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT`) and reads editor and agent settings written as JSON with comments, which Windows PowerShell 5.1 rejects in strict parsing. Its bundled data is current at release: the seven IOC datasets were rechecked on 2026-12-16 (next review due 2027-01-15), the Node.js baseline lists 28 High advisories, and the HTTP2Shell baseline was rechecked on 2026-12-17 on a 30-day cycle (current through 2027-01-16 UTC). Details follow below and in the [CHANGELOG](CHANGELOG.md).
