@@ -676,13 +676,15 @@ if errorlevel 1 echo %~2
 exit /b 0
 
 :Ask
-rem Arguments: variable name, Japanese prompt name, English prompt.
+rem Arguments: variable name, Japanese prompt name, English prompt. The Japanese
+rem question is a line of its own; cmd.exe always prints the input field itself, so
+rem an answer cannot arrive while PowerShell is still closing.
 if defined PROMPT_SHOWN goto AskRead
 call :Ja %2
 if errorlevel 1 goto AskEnglish
 :AskRead
 set "PROMPT_SHOWN="
-set /p "%~1="
+set /p "%~1=> "
 exit /b 0
 :AskEnglish
 set /p "%~1=%~3"

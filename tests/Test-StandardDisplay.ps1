@@ -59,7 +59,7 @@ try {
     foreach ($name in $names) {
         $block = Get-LauncherTextBlock -Name $name
         Assert-Display ($null -ne $block -and [string]::Join('', [string[]]@($block)) -match $japanesePattern) ('Launcher text has no Japanese block: ' + $name)
-        Assert-Display ($name -notlike 'Ask*' -or (@($block).Count -eq 1 -and ([string]$block).EndsWith(': '))) ('Launcher prompt is not one line ending with a colon and a space: ' + $name)
+        Assert-Display ($name -notlike 'Ask*' -or (@($block).Count -eq 1 -and ([string]$block).EndsWith(':'))) ('Launcher question is not one line ending with a colon: ' + $name)
     }
     $labels = @([regex]::Matches($bat, '(?m)^:([A-Za-z]\w*)') | ForEach-Object { $_.Groups[1].Value })
     Assert-Display ($labels.Count -eq @($labels | Sort-Object -Unique).Count) 'The launcher defines a label twice.'
@@ -67,14 +67,15 @@ try {
         Assert-Display ($labels -contains $target) ('The launcher jumps to a missing label: ' + $target)
     }
 
-    # Prompts stay on one line; one-line messages still end with a line break.
+    # Every text ends with a line break; cmd.exe prints the input field itself.
+    Assert-Display ($bat -match '(?m)^set /p "%~1=> "\r?$' -and $bat -notmatch '(?m)^set /p "%~1="') 'The launcher does not print its own input field.'
     $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'ja'
     foreach ($name in @('AskMode', 'UnknownSelection')) {
         $record = @(& $scanner -LauncherText $name 6>&1)
-        Assert-Display ($LASTEXITCODE -eq 0 -and $record.Count -eq 1 -and [bool]$record[0].MessageData.NoNewLine -eq ($name -like 'Ask*')) ('Launcher text line break is wrong: ' + $name)
+        Assert-Display ($LASTEXITCODE -eq 0 -and $record.Count -eq 1 -and -not [bool]$record[0].MessageData.NoNewLine) ('Launcher text line break is wrong: ' + $name)
     }
     $record = @(& $scanner -LauncherText 'Traversal,AskTraversal' 6>&1)
-    Assert-Display ($LASTEXITCODE -eq 0 -and $record.Count -gt 2 -and [bool]$record[-1].MessageData.NoNewLine -and -not [bool]$record[0].MessageData.NoNewLine) 'A block and its prompt were not printed together.'
+    Assert-Display ($LASTEXITCODE -eq 0 -and $record.Count -gt 2 -and [string]$record[-1] -ceq (Get-LauncherTextBlock -Name 'AskTraversal')) 'A block and its prompt were not printed together.'
     $record = @(& $scanner -LauncherText 'Menu,Unknown' 6>&1)
     Assert-Display ($LASTEXITCODE -eq 1 -and $record.Count -eq 0) 'An unknown launcher text name printed output.'
     $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'en'

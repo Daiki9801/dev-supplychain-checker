@@ -300,14 +300,24 @@ $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'ja'
 try {
     $japanese = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
         @('Ctrl+C', $null),
-        @(': ', '2'),
-        @(': ', $target),
-        @('[1]: ', '')
+        @('> ', '2'),
+        @('> ', $target),
+        @('[1]:', $null),
+        @('> ', '')
+    )
+    $japaneseCancel = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
+        @('Ctrl+C', $null),
+        @('> ', '2'),
+        @('> ', (Join-Path $target 'missing-folder')),
+        @('missing-folder', $null),
+        @('> ', '')
     )
 }
 finally { $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'en' }
 Assert-Usability -Condition (-not $japanese.TimedOut -and $japanese.ExitCode -in @(0, 1, 2)) -Message ($label + ': the Japanese menu did not complete a scan. Output: ' + $japanese.Output + ' Standard error: ' + $japanese.ErrorText)
 Assert-Usability -Condition ($japanese.Output -match '(?m)^TXT:\s+\S' -and $japanese.Output.Contains($targetLeaf) -and $japanese.Output -notmatch 'Select mode:|Path to scan:') -Message ($label + ': the Japanese menu showed English prompts or did not scan the target. Output: ' + $japanese.Output)
+
+Assert-Usability -Condition (-not $japaneseCancel.TimedOut -and $japaneseCancel.ExitCode -eq 0 -and $japaneseCancel.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': the Japanese prompt did not ask again for a missing path and cancel. Output: ' + $japaneseCancel.Output)
 
 # Diagnostic only: record whether cmd.exe finds the labels of an LF-only copy.
 # The release archive no longer ships one; this keeps the evidence in the log.

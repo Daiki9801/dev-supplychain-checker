@@ -340,14 +340,14 @@ function Get-LauncherTextBlock {
         'FinishError' { return @('', '検査かレポートの保存に失敗しました。この結果で安全かどうかは判断できません。') }
         'FinishInvalid' { return @('', '指定が正しくないため、検査できませんでした。') }
         'Pause' { return @('', '何かキーを押すと閉じます。') }
-        'AskMode' { return '番号を入力してください: ' }
-        'AskPath' { return '調べるフォルダーの場所: ' }
-        'AskTraversal' { return '検査の方法 [1]: ' }
-        'AskChecks' { return '行う検査: ' }
-        'AskConfirm' { return '続けるには YES と入力してください: ' }
-        'AskAuditScope' { return '調べる範囲 [1]: ' }
-        'AskAuditFolder' { return '調べるフォルダー: ' }
-        'AskProjectFolder' { return '調べるフォルダーの場所（取り消すには Enter）: ' }
+        'AskMode' { return '番号を入力してください:' }
+        'AskPath' { return '調べるフォルダーの場所:' }
+        'AskTraversal' { return '検査の方法 [1]:' }
+        'AskChecks' { return '行う検査:' }
+        'AskConfirm' { return '続けるには YES と入力してください:' }
+        'AskAuditScope' { return '調べる範囲 [1]:' }
+        'AskAuditFolder' { return '調べるフォルダー:' }
+        'AskProjectFolder' { return '調べるフォルダーの場所（取り消すには Enter）:' }
     }
     return $null
 }
@@ -358,9 +358,7 @@ if (-not [string]::IsNullOrEmpty($LauncherText)) {
     $launcherNames = @($LauncherText -split ',' | Where-Object { $_ -ne '' })
     foreach ($launcherName in $launcherNames) { if ($null -eq (Get-LauncherTextBlock -Name $launcherName)) { exit 1 } }
     foreach ($launcherName in $launcherNames) {
-        # Prompts keep the cursor on the same line.
-        if ($launcherName -like 'Ask*') { Write-Host (Get-LauncherTextBlock -Name $launcherName) -NoNewline }
-        else { foreach ($launcherLine in @(Get-LauncherTextBlock -Name $launcherName)) { Write-Host $launcherLine } }
+        foreach ($launcherLine in @(Get-LauncherTextBlock -Name $launcherName)) { Write-Host $launcherLine }
     }
     exit 0
 }
