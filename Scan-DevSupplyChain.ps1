@@ -8585,7 +8585,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='765689ca618d63d885af9707621617ef3871b31000ece09463ea5a6ed699bd96';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='829ea2eec87643fd6fa6f4f3fc858edfc7606f9254021a726c3f2e4d5c80e387';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }

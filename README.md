@@ -114,7 +114,7 @@ The beginner manuals include commands to group and review CAUTION findings witho
 
 ## Usage
 
-Menu `1` scans the current working folder; double-clicking the BAT may make this checker folder the target. Use `2` to enter another project folder and start with Recommended traversal. Entries `3`, `4`, `5` and `8` also use the working folder by default. Entries `6`, `7` and `9` identify broader PC scope and require confirmation; their numbers and scopes are unchanged.
+Menu `1` scans the current working folder, which the menu shows. When that folder is the checker's own folder, as after double-clicking the BAT, entries `1`, `3`, `4`, `5` and `8` ask for the project folder instead. Use `2` to enter another project folder and start with Recommended traversal. Entries `6`, `7` and `9` identify broader PC scope and require confirmation; their numbers and scopes are unchanged. `0` exits (`10` still works). Typed paths may be wrapped in quotes, as Explorer's Copy as path adds; a path that does not exist or an invalid choice is asked again, and an interactive window waits for a key before it closes.
 
 Menu `11` opens the HTTP2Shell special audit. `run-checker.bat http2shell <path> [--no-pause]` scans the selected project/application folder. `run-checker.bat http2shellpc` discloses known PC application/runtime metadata scope, requires `YES`, and rejects `--no-pause`. Exit remains menu `10`. Binaries and compressed data are never executed or decompressed; no live processes or loaded DLLs are inspected.
 
