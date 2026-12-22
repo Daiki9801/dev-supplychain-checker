@@ -9,6 +9,9 @@ param()
 # synthetic folders are scanned.
 
 $ErrorActionPreference = 'Stop'
+# These assertions read English output; Japanese Windows would otherwise show Japanese.
+$savedDisplayLanguage=$env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG='en'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $cmd = if ($env:SystemRoot) { Join-Path $env:SystemRoot 'System32\cmd.exe' } else { $null }
 if ([string]::IsNullOrEmpty($cmd) -or -not (Test-Path -LiteralPath $cmd -PathType Leaf)) {
@@ -207,7 +210,7 @@ foreach ($lineEnding in @('CRLF')) {
         @('Path to scan:', '')
     )
     Assert-Usability -Condition ($missing.ExitCode -eq 0 -and $missing.Output -match 'Cancelled\.') -Message ($label + ': missing path was not re-prompted and cancelled. Output: ' + $missing.Output)
-    Assert-Usability -Condition ($missing.Output -notmatch 'Phase 1/') -Message ($label + ': a scan started for a missing path.')
+    Assert-Usability -Condition ($missing.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': a scan started for a missing path.')
 
     # An unsupported traversal choice is asked again instead of closing.
     $traversal = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
@@ -254,9 +257,33 @@ foreach ($lineEnding in @('CRLF')) {
         $exitSession = Invoke-LauncherSession -Distribution $dist -Arguments '' -WorkingDirectory $dist -Steps @(
             ,@('Select mode:', $exitChoice)
         )
-        Assert-Usability -Condition ($exitSession.ExitCode -eq 0 -and $exitSession.Output -notmatch 'Phase 1/') -Message ($label + ': menu choice ' + $exitChoice + ' did not exit cleanly.')
+        Assert-Usability -Condition ($exitSession.ExitCode -eq 0 -and $exitSession.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': menu choice ' + $exitChoice + ' did not exit cleanly.')
     }
 }
+
+# --detail selects the technical display, in either order with --no-pause.
+foreach ($flags in @('--no-pause --detail', '--detail --no-pause')) {
+    $detail = Invoke-LauncherSession -Distribution $dist -Arguments ('path "' + $target + '" ' + $flags) -WorkingDirectory $dist
+    Assert-ScannedTarget -Session $detail -Label ($label + ' ' + $flags)
+    Assert-Usability -Condition ($detail.Output -match 'Phase 1/' -and $detail.Output -match '(?m)^OverallResult:') -Message ($label + ' ' + $flags + ': the technical display was not selected. Output: ' + $detail.Output)
+}
+$badFlag = Invoke-LauncherSession -Distribution $dist -Arguments ('path "' + $target + '" --no-pause --detail unexpected') -WorkingDirectory $dist
+Assert-Usability -Condition ($badFlag.ExitCode -eq 4 -and $badFlag.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': an extra fifth argument was accepted.')
+
+# Japanese prompts come from the scanner. The console code page of the test host
+# may not hold Japanese, so the steps wait only for ASCII parts of the text.
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'ja'
+try {
+    $japanese = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
+        @('Ctrl+C', $null),
+        @(': ', '2'),
+        @(': ', $target),
+        @('[1]: ', '')
+    )
+}
+finally { $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'en' }
+Assert-Usability -Condition (-not $japanese.TimedOut -and $japanese.ExitCode -in @(0, 1, 2)) -Message ($label + ': the Japanese menu did not complete a scan. Output: ' + $japanese.Output + ' Standard error: ' + $japanese.ErrorText)
+Assert-Usability -Condition ($japanese.Output -match '(?m)^TXT:\s+\S' -and $japanese.Output.Contains($targetLeaf) -and $japanese.Output -notmatch 'Select mode:|Path to scan:') -Message ($label + ': the Japanese menu showed English prompts or did not scan the target. Output: ' + $japanese.Output)
 
 # Diagnostic only: record whether cmd.exe finds the labels of an LF-only copy.
 # The release archive no longer ships one; this keeps the evidence in the log.
@@ -270,3 +297,4 @@ Write-Host ('LF launcher diagnostic (not asserted): reachedPathPrompt={0}; label
 if (-not [string]::IsNullOrWhiteSpace($lfSession.ErrorText)) { Write-Host ('LF launcher diagnostic standard error: ' + $lfSession.ErrorText.Trim()) }
 
 Write-Host ('Launcher usability regressions passed: {0} assertions. Artifacts: {1}' -f $script:assertions, $artifactRoot)
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG=$savedDisplayLanguage

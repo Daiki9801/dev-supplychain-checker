@@ -91,6 +91,7 @@ $regressionPaths = @(
   '.\tests\Test-CheckoutContract.ps1',
   '.\tests\Test-LauncherScopeContracts.ps1',
   '.\tests\Test-LauncherUsability.ps1',
+  '.\tests\Test-StandardDisplay.ps1',
   '.\tests\Test-SecurityBoundaryRegressions.ps1',
   '.\tests\Test-SecurityUpdate20261006.ps1',
   '.\tests\Test-IocMaintenance.ps1',
@@ -137,6 +138,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 `Test-Http2ShellAudit.ps1` のlockfileケースは、専用基準とIOCデータ7件の鮮度に合わせて結果を確認します。専用基準がstale等なら `HTTP2SHELL_BASELINE_REVIEW_REQUIRED` のWARNを1件、IOCデータが期限切れなら `iocData.staleCount` と同数の期限切れWARN（`IOC_DATA_STALE`・`CAMPAIGN_IOC_DATA_STALE`・`NODE_RUNTIME_DATA_STALE`）を求めます。どちらかがあれば終了1、どちらもなければ終了0です。基準の確認日を延長してテストを通すことはせず、それ以外の警告は許容しません。回帰合格と専用基準の鮮度合格は別です。
 
 `Test-LauncherUsability.ps1` は、`run-checker.bat` を `cmd.exe` から入力付きで動かし、BATの使い勝手を確かめます。`reports/` 配下に、CRLF改行のBATを含む配布物の写しを作り、次を検証します。引用符付きのパスを受け付けること、存在しないパスと不正な選択は入力し直しになること、`[1]` の質問で何も入力しないと既定の `1` になること、末尾が `\` のパスでも後ろの引数が崩れないこと、チェッカー自身のフォルダーでメニュー `1` を選ぶと対象フォルダーを聞くこと、取り消し時に閉じる前にキー入力を待つこと、メニュー `0` と従来の `10` で終了できることです。検査するのは、空白・括弧・`&` を名前に含む合成フォルダーだけです。配布ZIPと作業コピーのBATは `.gitattributes` の `*.bat text eol=crlf` でCRLFになります。LF改行の写しは、ラベルを見つけられるかの診断として1回だけ動かし、結果を `LF launcher diagnostic` の行に記録します（合否には使いません）。
+
+`Test-StandardDisplay.ps1` は、標準の画面（日本語・英語）、詳しい画面、TXTの先頭の要約、BATが使う日本語の文面を、`reports/` 配下の合成フォルダーだけで確かめます。検査が不完全なときに「見つかりませんでした」とだけ書かないこと、`-NoColor` で色が消えること、JSONが表示言語で変わらないことも見ます。
 
 `Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
 
@@ -317,6 +320,9 @@ if (@(Get-ChildItem -LiteralPath $defaultRoot -Filter *.json -File).Count -ne 2)
 $specialTarget = Join-Path $safetyRoot 'clean & echo BATCH_INJECTION_PROBE & rem'
 New-Item -ItemType Directory -Path $specialTarget -Force | Out-Null
 [System.IO.File]::WriteAllText((Join-Path $specialTarget 'sample.js'), 'console.log("synthetic clean sample");')
+# 以下は英語の表示を確かめるため、表示言語を英語に固定する。
+$savedDisplayLanguage = $env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'en'
 $launcherOutput = @(& .\run-checker.bat path $specialTarget --no-pause 2>&1)
 if ($LASTEXITCODE -notin @(0, 1, 2)) { throw 'BAT launcher special-character path test failed.' }
 if (@($launcherOutput | Where-Object { [string]$_ -match '^BATCH_INJECTION_PROBE\s*$' }).Count -gt 0) {
@@ -338,6 +344,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Empty custom-check input did not cancel.' }
 if (@($emptyCustomOutput | Where-Object { [string]$_ -match 'Cancelled\.' }).Count -lt 1) {
   throw 'Empty custom-check input was not reported as cancelled.'
 }
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG = $savedDisplayLanguage
 ```
 
 合格条件:

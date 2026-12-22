@@ -104,7 +104,8 @@ foreach ($f in $refs) {Assert-Confidence ($f.severity -eq 'WARN' -and $f.evidenc
 foreach ($f in $commits) {Assert-Confidence ($f.severity -eq 'DANGER' -and $f.confidence -eq 'high') 'Known malicious immutable commit weakened'}
 
 # Each fallback is a new synthetic distribution; source files are never removed.
-$source=[IO.File]::ReadAllText($scanner)
+# Keep the BOM that Windows PowerShell 5.1 needs to read the scanner.
+$source=[string][char]0xFEFF+[IO.File]::ReadAllText($scanner)
 foreach ($mode in @('missing','invalid')) {
     $copy=Write-ConfidenceFixture ($mode+'/Scan-DevSupplyChain.ps1') $source
     if ($mode -eq 'invalid') {[void](Write-ConfidenceFixture ($mode+'/iocs/known-packages.json') '{invalid')}

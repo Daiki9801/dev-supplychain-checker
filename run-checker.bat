@@ -18,8 +18,12 @@ set "MODE=%~1"
 set "TARGET=%~2"
 set "ARG3=%~3"
 set "ARG4=%~4"
+set "ARG5=%~5"
 set "CHECKS=Recommended"
 set "NO_PAUSE="
+set "DETAIL_ARG="
+set "UI_JA="
+set "PROMPT_SHOWN="
 set "MENU_RUN="
 set "LEAVE_CODE=0"
 
@@ -28,7 +32,7 @@ if not exist "%POWERSHELL_EXE%" (
   exit /b 3
 )
 
-"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "$allowed=@('help','/?','-h','--help','current','path','deep','packages','ai','cicd','npmstatic','major','userprofile','full','http2shell','http2shellpc','--no-pause'); if((-not [string]::IsNullOrEmpty($env:MODE) -and $allowed -inotcontains $env:MODE) -or (-not [string]::IsNullOrEmpty($env:ARG3) -and $env:ARG3 -ine '--no-pause') -or (-not [string]::IsNullOrEmpty($env:ARG4)) -or (-not [string]::IsNullOrEmpty($env:TARGET) -and $env:TARGET.IndexOf([char]34) -ge 0)){exit 4}"
+"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "$allowed=@('help','/?','-h','--help','current','path','deep','packages','ai','cicd','npmstatic','major','userprofile','full','http2shell','http2shellpc','--no-pause','--detail'); $flags=@('','--no-pause','--detail'); if((-not [string]::IsNullOrEmpty($env:MODE) -and $allowed -inotcontains $env:MODE) -or ($flags -inotcontains [string]$env:ARG3) -or ($flags -inotcontains [string]$env:ARG4) -or (-not [string]::IsNullOrEmpty($env:ARG5)) -or (-not [string]::IsNullOrEmpty($env:TARGET) -and $env:TARGET.IndexOf([char]34) -ge 0)){exit 4}"
 if errorlevel 1 (
   echo ERROR: Unsupported mode, extra argument, or quoted target path.
   exit /b 4
@@ -38,14 +42,24 @@ if /I "%MODE%"=="--no-pause" (
   set "NO_PAUSE=1"
   set "MODE="
 )
-"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:TARGET -ieq '--no-pause'){exit 0}else{exit 1}"
-if not errorlevel 1 (
+if /I "%MODE%"=="--detail" (
+  set "DETAIL_ARG=-VerboseProgress"
+  set "MODE="
+)
+"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:TARGET -ieq '--no-pause'){exit 10}; if($env:TARGET -ieq '--detail'){exit 11}; exit 0"
+set "TARGET_FLAG=%ERRORLEVEL%"
+if "%TARGET_FLAG%"=="10" (
   set "NO_PAUSE=1"
   set "TARGET="
 )
-if /I "%ARG3%"=="--no-pause" (
-  set "NO_PAUSE=1"
+if "%TARGET_FLAG%"=="11" (
+  set "DETAIL_ARG=-VerboseProgress"
+  set "TARGET="
 )
+if /I "%ARG3%"=="--no-pause" set "NO_PAUSE=1"
+if /I "%ARG4%"=="--no-pause" set "NO_PAUSE=1"
+if /I "%ARG3%"=="--detail" set "DETAIL_ARG=-VerboseProgress"
+if /I "%ARG4%"=="--detail" set "DETAIL_ARG=-VerboseProgress"
 
 if /I "%MODE%"=="help" goto Usage
 if /I "%MODE%"=="/?" goto Usage
@@ -58,6 +72,14 @@ if not exist "%SCRIPT%" (
   set "LEAVE_CODE=4"
   goto Leave
 )
+
+rem Japanese Windows shows Japanese text, which the scanner prints because this
+rem file stays ASCII. The detailed technical display is always English.
+rem DEV_SUPPLYCHAIN_CHECKER_LANG=en or ja overrides the Windows display language.
+if defined DETAIL_ARG goto LanguageReady
+"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "$l=$env:DEV_SUPPLYCHAIN_CHECKER_LANG; if($l -ieq 'ja' -or ($l -ine 'en' -and (Get-UICulture).TwoLetterISOLanguageName -eq 'ja')){exit 0}else{exit 1}" <nul
+if not errorlevel 1 set "UI_JA=1"
+:LanguageReady
 
 set "DIST_WARN="
 if not exist "%BASE%README.md" set "DIST_WARN=1"
@@ -113,6 +135,8 @@ if /I "%MODE%"=="http2shell" goto ScanHttp2Shell
 if /I "%MODE%"=="http2shellpc" goto ScanHttp2ShellHost
 
 :Menu
+call :Ja Menu AskMode
+if not errorlevel 1 goto MenuShown
 echo Dev Supply Chain IOC Checker
 echo.
 echo Current folder: "%CD%"
@@ -135,11 +159,12 @@ echo Modes 6, 7, and 9 read PC locations outside the project. Mode 9 also reads 
 echo Deep in mode 2 is separate and requires confirmation.
 echo Ctrl+C interrupts the scan; review Execution and Completion in any saved report.
 echo.
+:MenuShown
 set "MODE="
-set /p "MODE=Select mode: "
+call :Ask MODE AskMode "Select mode: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "$allowed=@('0','1','2','3','4','5','6','7','8','9','10','11'); if($allowed -notcontains $env:MODE){exit 4}"
 if errorlevel 1 (
-  echo Unknown selection.
+  call :Say UnknownSelection "Unknown selection."
   goto Menu
 )
 
@@ -177,22 +202,26 @@ echo   run-checker.bat userprofile
 echo   run-checker.bat full [path]  ^(bounded comprehensive scan; not full-disk or Deep^)
 echo.
 echo deep, npmstatic, major, userprofile, full, and http2shellpc modes require typing YES and do not support --no-pause.
+echo Add --detail to any scan for the English technical display with phases, timings and per-file progress.
 exit /b 0
 
 :PromptPath
-call :PromptFolder "Path to scan: "
+call :PromptFolder AskPath "Path to scan: "
 if errorlevel 1 goto CancelLeave
 :PromptTraversal
+call :Ja Traversal AskTraversal
+if not errorlevel 1 goto TraversalShown
 echo.
 echo 1. Recommended traversal
 echo 2. Deep traversal ^(dependencies, build, and cache; higher load^)
+:TraversalShown
 set "TRAVERSAL="
-set /p "TRAVERSAL=Traversal mode [1]: "
+call :Ask TRAVERSAL AskTraversal "Traversal mode [1]: "
 rem Empty input keeps the variable undefined; use the default shown in brackets.
 if not defined TRAVERSAL set "TRAVERSAL=1"
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if(@('','1','2') -notcontains $env:TRAVERSAL){exit 4}"
 if errorlevel 1 (
-  echo Unsupported traversal selection. Enter 1 or 2.
+  call :Say BadTraversal "Unsupported traversal selection. Enter 1 or 2."
   goto PromptTraversal
 )
 if "%TRAVERSAL%"=="2" goto ConfirmDeep
@@ -220,18 +249,21 @@ if errorlevel 1 (
   goto Leave
 )
 call :PrepareTargetArg
+call :Ja RunInfo
+if not errorlevel 1 goto RunInfoShown
 echo.
 echo Scanner path: "%SCRIPT%"
 echo Target path: "%TARGET%"
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo.
+:RunInfoShown
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass ^
   -File "%SCRIPT%" ^
   -Path "%TARGET_ARG%" ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ScanPackages
@@ -267,6 +299,8 @@ if not exist "%TARGET%" (
   goto Leave
 )
 call :PrepareTargetArg
+call :Ja DeepInfo AskConfirm
+if not errorlevel 1 goto DeepInfoShown
 echo.
 echo Deep traversal enters dependency, build, and cache directories that a recommended scan skips.
 echo It remains read-only and does not add npm global/cache, user profile, or endpoint telemetry.
@@ -276,8 +310,9 @@ echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo MaxFiles: 200000
 echo.
+:DeepInfoShown
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 goto RunDeep
@@ -289,7 +324,7 @@ goto RunDeep
   -Deep ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ScanAi
@@ -307,6 +342,8 @@ if errorlevel 1 goto CancelLeave
 goto RunPath
 
 :PromptCustomChecks
+call :Ja CustomChecks AskChecks
+if not errorlevel 1 goto CustomChecksShown
 echo.
 echo Available checks:
 echo   Packages,LifecycleScripts,NodeRuntime,InvisibleUnicode,CiCd,AiMcp,IdeExtensions,HooksAndTasks,SecretsInventory,ScannerSelf
@@ -314,12 +351,13 @@ echo Host-scoped npm checks are available only through confirmed modes 6, 7, and
 echo Example:
 echo   Packages,AiMcp,CiCd
 echo.
+:CustomChecksShown
 set "CHECKS="
-set /p "CHECKS=Checks to run: "
+call :Ask CHECKS AskChecks "Checks to run: "
 if not defined CHECKS goto CancelLeave
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "$allowed=@('Packages','LifecycleScripts','NodeRuntime','InvisibleUnicode','CiCd','AiMcp','IdeExtensions','HooksAndTasks','SecretsInventory','ScannerSelf','Recommended'); foreach($item in @($env:CHECKS -split ',')){if($allowed -notcontains $item.Trim()){exit 4}}"
 if errorlevel 1 (
-  echo Unsupported or unsafe check list. Use names from the list above, separated by commas.
+  call :Say BadChecks "Unsupported or unsafe check list. Use names from the list above, separated by commas."
   goto PromptCustomChecks
 )
 call :UseCurrentFolder
@@ -328,6 +366,8 @@ goto RunPath
 
 :ScanNpmStatic
 set "CHECKS=NpmGlobal,NpmCache"
+call :Ja NpmInfo
+if not errorlevel 1 goto NpmInfoShown
 echo This mode statically inspects common npm global and npm cache metadata paths.
 echo It does not execute npm root -g or npm cache ls.
 echo Cache findings are weak context unless paired with installed package or executable findings.
@@ -337,13 +377,14 @@ echo Target path: npm global/cache static paths
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo.
+:NpmInfoShown
 if defined NO_PAUSE (
   echo Non-interactive execution is not allowed for npm global/cache static checks.
   set "LEAVE_CODE=4"
   goto Leave
 )
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 
@@ -351,11 +392,13 @@ if errorlevel 1 goto CancelLeave
   -File "%SCRIPT%" ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ScanMajor
 set "CHECKS=MajorRecommended"
+call :Ja MajorInfo
+if not errorlevel 1 goto MajorInfoShown
 echo This mode scans common developer folders plus user profile IDE and AI-agent metadata.
 echo It also inspects static npm global metadata and bounded Program Files/PATH/version-manager Node.js file metadata.
 echo It does not scan the whole C: drive and does not read endpoint telemetry.
@@ -366,13 +409,14 @@ echo Target path: Major PC locations
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo.
+:MajorInfoShown
 if defined NO_PAUSE (
   echo Non-interactive execution is not allowed for Major PC locations scan.
   set "LEAVE_CODE=4"
   goto Leave
 )
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 
@@ -381,11 +425,13 @@ if errorlevel 1 goto CancelLeave
   -MajorLocations ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ScanUserProfile
 set "CHECKS=Recommended"
+call :Ja UserProfileInfo
+if not errorlevel 1 goto UserProfileInfoShown
 echo This mode scans your real user profile metadata and credential-file inventory.
 echo It also inspects bounded Program Files/PATH/version-manager Node.js file metadata.
 echo Known credential files are inventory-only and are not read. Other configuration text is statically read; secret-like report evidence is redacted.
@@ -395,13 +441,14 @@ echo Target path: "%USERPROFILE%"
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo.
+:UserProfileInfoShown
 if defined NO_PAUSE (
   echo Non-interactive execution is not allowed for user profile scan.
   set "LEAVE_CODE=4"
   goto Leave
 )
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 
@@ -410,7 +457,7 @@ if errorlevel 1 goto CancelLeave
   -UserProfile ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ScanFull
@@ -426,6 +473,8 @@ if errorlevel 1 (
 )
 call :PrepareTargetArg
 
+call :Ja FullInfo
+if not errorlevel 1 goto FullInfoShown
 echo Comprehensive mode scans the target path, common developer locations, your real user profile, and endpoint telemetry.
 echo It also performs static npm global/cache checks and bounded known-path/PATH Node.js metadata checks.
 echo Endpoint telemetry may read DNS cache, event logs, startup entries, and scheduled task metadata.
@@ -438,13 +487,14 @@ echo Target path: "%TARGET%"
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
 echo.
+:FullInfoShown
 if defined NO_PAUSE (
   echo Non-interactive execution is not allowed for full scan.
   set "LEAVE_CODE=4"
   goto Leave
 )
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 
@@ -456,24 +506,27 @@ if errorlevel 1 goto CancelLeave
   -EndpointTelemetry ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :PromptHttp2Shell
+call :Ja Http2ShellMenu AskAuditScope
+if not errorlevel 1 goto Http2ShellMenuShown
 echo.
 echo HTTP2Shell / CVE-2026-111497 - offline metadata audit
 echo 1. Choose a project or application folder
 echo 2. Known PC application/runtime metadata - confirmation required
+:Http2ShellMenuShown
 set "H2S_MODE="
-set /p "H2S_MODE=Audit scope [1]: "
+call :Ask H2S_MODE AskAuditScope "Audit scope [1]: "
 if not defined H2S_MODE set "H2S_MODE=1"
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if(@('','1','2') -notcontains $env:H2S_MODE){exit 4}"
 if errorlevel 1 (
-  echo Unsupported audit scope. Enter 1 or 2.
+  call :Say BadTraversal "Unsupported audit scope. Enter 1 or 2."
   goto PromptHttp2Shell
 )
 if "%H2S_MODE%"=="2" goto ScanHttp2ShellHost
-call :PromptFolder "Folder to audit: "
+call :PromptFolder AskAuditFolder "Folder to audit: "
 if errorlevel 1 goto CancelLeave
 goto ScanHttp2Shell
 
@@ -489,6 +542,8 @@ if defined TARGET (
   set "LEAVE_CODE=4"
   goto Leave
 )
+call :Ja Http2ShellHostInfo
+if not errorlevel 1 goto Http2ShellHostInfoShown
 echo.
 echo HTTP2Shell inspects bounded known PC application and runtime metadata.
 echo Scope: Program Files Node/Git/curl/.NET/Chrome/Edge/WebView2, local PATH directories,
@@ -502,13 +557,14 @@ echo Scanner path: "%SCRIPT%"
 echo Target path: bounded known PC application/runtime metadata
 echo Report dir: "%REPORTS%"
 echo Checks: "%CHECKS%"
+:Http2ShellHostInfoShown
 if defined NO_PAUSE (
   echo Non-interactive execution is not allowed for HTTP2Shell PC metadata audit.
   set "LEAVE_CODE=4"
   goto Leave
 )
 set "CONFIRM="
-set /p "CONFIRM=Type YES to continue: "
+call :Ask CONFIRM AskConfirm "Type YES to continue: "
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if($env:CONFIRM -ieq 'YES'){exit 0}else{exit 1}"
 if errorlevel 1 goto CancelLeave
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass ^
@@ -516,7 +572,7 @@ if errorlevel 1 goto CancelLeave
   -Http2ShellHost ^
   -Checks "%CHECKS%" ^
   -ReportDir "%REPORTS%" ^
-  -LauncherPath "%~f0"
+  -LauncherPath "%~f0" %DETAIL_ARG%
 goto Finish
 
 :ValidateTarget
@@ -534,15 +590,17 @@ if "%TARGET_ARG:~-1%"=="\" set "TARGET_ARG=%TARGET_ARG%."
 exit /b 0
 
 :PromptFolder
-rem Ask for a folder or file path; the first argument is the prompt. Windows paths cannot contain
-rem double quotes, so quotes added by "Copy as path" or drag and drop are removed.
+rem Ask for a folder or file path. Arguments: Japanese text name, English prompt.
+rem Windows paths cannot contain double quotes, so quotes added by "Copy as path" or drag and drop are removed.
 rem Exit code 1 means cancelled with empty input.
 set "TARGET="
-set /p "TARGET=%~1"
+call :Ask TARGET %1 "%~2"
 if not defined TARGET exit /b 1
 set "TARGET=%TARGET:"=%"
 if not defined TARGET exit /b 1
 if exist "%TARGET%" exit /b 0
+call :Ja PathNotFound
+if not errorlevel 1 goto PromptFolder
 echo Path not found: "%TARGET%"
 echo Check the path and try again, or press Enter to cancel.
 goto PromptFolder
@@ -553,15 +611,26 @@ rem when the current folder is this checker's own folder.
 set "TARGET=%CD%"
 if not defined MENU_RUN exit /b 0
 if not defined CWD_IS_CHECKER exit /b 0
+call :Ja OwnFolder AskProjectFolder
+if not errorlevel 1 goto OwnFolderShown
 echo.
 echo The current folder is this checker's own folder:
 echo   "%CD%"
 echo Scanning it would only check the checker itself. Enter your project folder.
-call :PromptFolder "Project folder to scan (Enter to cancel): "
+:OwnFolderShown
+call :PromptFolder AskProjectFolder "Project folder to scan (Enter to cancel): "
 exit /b %ERRORLEVEL%
 
 :Finish
 set "EXITCODE=%ERRORLEVEL%"
+rem The standard display already explains exit codes 0 to 2 in its result.
+if defined DETAIL_ARG goto FinishDetail
+if "%EXITCODE%"=="0" goto FinishPause
+if "%EXITCODE%"=="1" goto FinishPause
+if "%EXITCODE%"=="2" goto FinishPause
+if "%EXITCODE%"=="4" (call :Ja FinishInvalid) else (call :Ja FinishError)
+if not errorlevel 1 goto FinishPause
+:FinishDetail
 echo.
 echo Scan process returned exit code %EXITCODE%.
 if "%EXITCODE%"=="0" echo No WARN/CAUTION/DANGER findings; also verify Completion.
@@ -572,11 +641,12 @@ if "%EXITCODE%"=="4" echo Invalid input or declined confirmation.
 echo Severity and execution completion are separate; counts are findings, not infections.
 echo Reports are under: "%REPORTS%"
 echo.
-if not defined NO_PAUSE pause
+:FinishPause
+if not defined NO_PAUSE call :Pause
 exit /b %EXITCODE%
 
 :CancelLeave
-echo Cancelled.
+call :Say Cancelled "Cancelled."
 set "LEAVE_CODE=0"
 goto Leave
 
@@ -584,6 +654,41 @@ goto Leave
 rem Interactive runs wait before closing so a double-clicked window keeps the message.
 if not defined NO_PAUSE (
   echo.
-  pause
+  call :Pause
 )
 exit /b %LEAVE_CODE%
+
+:Ja
+rem Print one Japanese text block by name. Exit code 1 means it was not shown and
+rem the caller prints its English text instead. An optional second name is the
+rem prompt that follows; both are printed by one PowerShell start, and the next
+rem :Ask then only reads the answer. Piped menu input must not reach PowerShell.
+if not defined UI_JA exit /b 1
+"%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%SCRIPT%" -LauncherText "%~1,%~2" <nul
+if not "%ERRORLEVEL%"=="0" exit /b 1
+if not "%~2"=="" set "PROMPT_SHOWN=1"
+exit /b 0
+
+:Say
+rem Arguments: Japanese text name, English text.
+call :Ja %1
+if errorlevel 1 echo %~2
+exit /b 0
+
+:Ask
+rem Arguments: variable name, Japanese prompt name, English prompt.
+if defined PROMPT_SHOWN goto AskRead
+call :Ja %2
+if errorlevel 1 goto AskEnglish
+:AskRead
+set "PROMPT_SHOWN="
+set /p "%~1="
+exit /b 0
+:AskEnglish
+set /p "%~1=%~3"
+exit /b 0
+
+:Pause
+call :Ja Pause
+if errorlevel 1 (pause) else (pause >nul)
+exit /b 0

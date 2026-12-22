@@ -61,6 +61,8 @@ A PowerShell 7 terminal can launch the BAT file. The BAT uses Windows PowerShell
 
 ## 3. Launcher Menu
 
+The menu, the standard display and the summary at the top of the TXT report are Japanese when the Windows display language is Japanese, and English otherwise. Set the environment variable `DEV_SUPPLYCHAIN_CHECKER_LANG` to `en` or `ja` to override this. The detailed display and JSON are always English.
+
 ```text
 1. Recommended project scan - current folder
 2. Scan selected path - choose folder, then Recommended or Deep
@@ -87,9 +89,9 @@ After menu item `2` asks for a path, choose `Recommended` for normal use or `Dee
 
 A parent-folder scan discovers child npm, Python, and Composer projects within bounded depth (4 normally, 8 in Deep). Targeted dependency files use at most `min(10,000, floor(MaxFiles * 0.5))`, are divided fairly across discovered projects, and have a 2,000-file per-project ceiling. This leaves at least half of `MaxFiles` for ordinary source, CI/CD, and AI configuration files and prevents a few large dependency trees from dominating a parent scan. Scan one project directly, or use Deep on one trusted project, when broader dependency content is required.
 
-Long scans use compact progress by default. About every 30 seconds, `progress` shows the redacted project root, run-wide deduplicated target count (`queued`), text-content scan count (`scanned`), and elapsed time. It does not normally print each current file, every stage for files of at least 1 MiB, or `slow step completed` lines. For diagnostics, pass `-VerboseProgress` directly to `Scan-DevSupplyChain.ps1` to restore five-second detailed progress; `-Quiet` suppresses progress entirely. Finding line numbers are counted in 64 KiB native string chunks instead of per-character PowerShell loops. Reaching `MaxFiles` or the reserved dependency budget stops the applicable remaining traversal and records incomplete coverage in the report.
+During a scan, the standard display prints one line when it moves to another folder or first meets a kind of file there. After three minutes without other output it prints a still-checking line with the elapsed time and file count. For the technical display with phases, current files and timings, add `--detail` to the BAT command, or pass `-VerboseProgress` directly to `Scan-DevSupplyChain.ps1`; `-Quiet` suppresses console output entirely. Finding line numbers are counted in 64 KiB native string chunks instead of per-character PowerShell loops. Reaching `MaxFiles` or the reserved dependency budget stops the applicable remaining traversal and records incomplete coverage in the report.
 
-Each full-text regular-expression operation has an explicit two-second .NET timeout; this is not a total scan time limit. Pathological input produces a `regex timeout` console line and a `REGEX_SCAN_TIMEOUT` limitation. Other checks and files continue, but the remaining rules in the containing step can be skipped. Runtime credential-subrule isolation specifically preserves its later execution checks. The named rule/step was not completed, so the run cannot be `complete`: it is `partial-non-critical` for a non-critical candidate or `incomplete-critical` when the affected file is a critical candidate such as a lockfile or active configuration. File contents are not included in timeout output. Review the named file and rule; narrowing a folder alone may not fix the same timeout.
+Each full-text regular-expression operation has an explicit two-second .NET timeout; this is not a total scan time limit. Pathological input produces a `regex timeout` line in the detailed display and a `REGEX_SCAN_TIMEOUT` limitation. Other checks and files continue, but the remaining rules in the containing step can be skipped. Runtime credential-subrule isolation specifically preserves its later execution checks. The named rule/step was not completed, so the run cannot be `complete`: it is `partial-non-critical` for a non-critical candidate or `incomplete-critical` when the affected file is a critical candidate such as a lockfile or active configuration. File contents are not included in timeout output. Review the named file and rule; narrowing a folder alone may not fix the same timeout.
 
 ## 4. Risk Checks
 
@@ -131,6 +133,8 @@ run-checker.bat deep C:\Path\To\Project
 Deep still skips VCS directories and reparse points, never reads auth-file contents, and never executes plugin, package, or project code.
 
 ## 5. Reading Results
+
+After a scan, the screen shows the result in one line, up to five items to review first, what to do next, and where the reports are. DANGER is red and WARN is yellow. If the scan did not finish, the result line says so. The TXT report starts with the same result and up to 20 DANGER and WARN items with their action; the full technical report follows.
 
 | Severity | Meaning |
 |---|---|
@@ -242,3 +246,11 @@ Do not immediately:
 - uninstall tools before preserving evidence.
 
 Keep the TXT and JSON reports, review the `Path`, `Category`, `RiskType`, and `Evidence`, and involve an administrator or security specialist when appropriate.
+
+## 9. What To Do After DANGER
+
+1. Keep the `.txt` report.
+2. Find the files listed under `Path`.
+3. Do not run them. Read them as text only.
+4. On a work PC, contact your IT administrator or security team and give them the report.
+5. Let a person decide about rotating tokens and credentials after reviewing the situation.
