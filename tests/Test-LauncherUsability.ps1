@@ -73,7 +73,7 @@ function Invoke-LauncherSession {
         [string]$WorkingDirectory,
         [object[]]$Steps = @(),
         [switch]$ExpectPauseAfterSteps,
-        [int]$TimeoutSeconds = 600,
+        [int]$TimeoutSeconds = 180,
         [int]$PromptTimeoutSeconds = 120,
         [switch]$NoThrowOnMissingPrompt
     )
@@ -112,21 +112,15 @@ function Invoke-LauncherSession {
                 [void]$text.Append($buffer[0])
             }
             if ($null -ne $missingPrompt) { break }
-            if ($null -ne $step[1]) {
-                $process.StandardInput.WriteLine([string]$step[1])
-                $process.StandardInput.Flush()
-            }
+            if ($null -ne $step[1]) { Send-LauncherLine -Process $process -Line ([string]$step[1]) }
         }
         $pausedAfterSteps = $false
         if ($ExpectPauseAfterSteps -and $null -eq $missingPrompt) {
             Start-Sleep -Seconds 3
             $pausedAfterSteps = -not $process.HasExited
-            if (-not $process.HasExited) {
-                $process.StandardInput.WriteLine('')
-                $process.StandardInput.Flush()
-            }
+            if (-not $process.HasExited) { Send-LauncherLine -Process $process -Line '' }
         }
-        try { $process.StandardInput.Close() } catch { }
+        try { $process.StandardInput.BaseStream.Close() } catch { }
         $outputTask = $process.StandardOutput.ReadToEndAsync()
         $waitSeconds = $TimeoutSeconds
         if ($null -ne $missingPrompt) { $waitSeconds = 10 }
@@ -153,8 +147,18 @@ function Invoke-LauncherSession {
     }
     finally {
         if (-not $process.HasExited) { try { $process.Kill() } catch { } }
-        $process.Dispose()
+        try { $process.Dispose() } catch { }
     }
+}
+
+# Writes one input line as a single ASCII write on the raw pipe. The
+# StreamWriter is not used, so no encoding preamble is sent and the line and
+# its CRLF arrive together.
+function Send-LauncherLine {
+    param([Diagnostics.Process]$Process, [string]$Line)
+    $bytes = [Text.Encoding]::ASCII.GetBytes($Line + "`r`n")
+    $Process.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
+    $Process.StandardInput.BaseStream.Flush()
 }
 
 function Get-ProjectRootLine {
@@ -185,6 +189,15 @@ foreach ($lineEnding in @('CRLF')) {
         @('Traversal mode [1]:', '')
     )
     Assert-ScannedTarget -Session $quoted -Label ($label + ' quoted path')
+
+    # Empty input at "Audit scope [1]:" uses the default folder audit.
+    $auditDefault = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
+        @('Select mode:', '11'),
+        @('Audit scope [1]:', ''),
+        @('Folder to audit:', $target)
+    )
+    Assert-ScannedTarget -Session $auditDefault -Label ($label + ' default audit scope')
+    Assert-Usability -Condition ([bool]($auditDefault.Output -match 'HTTP2Shell:')) -Message ($label + ': the default audit scope did not run the HTTP2Shell audit.')
 
     # A path that does not exist is asked again; empty input cancels without a scan.
     $missing = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(

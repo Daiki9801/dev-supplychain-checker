@@ -188,6 +188,8 @@ echo 1. Recommended traversal
 echo 2. Deep traversal ^(dependencies, build, and cache; higher load^)
 set "TRAVERSAL="
 set /p "TRAVERSAL=Traversal mode [1]: "
+rem Empty input keeps the variable undefined; use the default shown in brackets.
+if not defined TRAVERSAL set "TRAVERSAL=1"
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if(@('','1','2') -notcontains $env:TRAVERSAL){exit 4}"
 if errorlevel 1 (
   echo Unsupported traversal selection. Enter 1 or 2.
@@ -464,6 +466,7 @@ echo 1. Choose a project or application folder
 echo 2. Known PC application/runtime metadata - confirmation required
 set "H2S_MODE="
 set /p "H2S_MODE=Audit scope [1]: "
+if not defined H2S_MODE set "H2S_MODE=1"
 "%POWERSHELL_EXE%" -NoLogo -NoProfile -NonInteractive -Command "if(@('','1','2') -notcontains $env:H2S_MODE){exit 4}"
 if errorlevel 1 (
   echo Unsupported audit scope. Enter 1 or 2.
