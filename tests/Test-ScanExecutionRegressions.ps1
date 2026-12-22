@@ -2,6 +2,9 @@
 param()
 
 $ErrorActionPreference='Stop'
+# These assertions read English output; Japanese Windows would otherwise show Japanese.
+$savedDisplayLanguage=$env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG='en'
 $repoRoot=Split-Path -Parent $PSScriptRoot
 $scannerPath=Join-Path $repoRoot 'Scan-DevSupplyChain.ps1'
 $windowsPowerShell=Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
@@ -277,3 +280,4 @@ Assert-Execution ($cancel.executionSafety.networkAccess -eq 'none' -and $cancel.
 $cases++
 
 Write-Output ("Scan execution regressions passed: {0} cases, {1} assertions. Artifacts: {2}" -f $cases,$assertions,$artifactRoot)
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG=$savedDisplayLanguage

@@ -1,6 +1,9 @@
 [CmdletBinding()]
 param([switch]$BenchmarkOnly)
 $ErrorActionPreference='Stop'
+# These assertions read English output; Japanese Windows would otherwise show Japanese.
+$savedDisplayLanguage=$env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG='en'
 $repoRoot=Split-Path -Parent $PSScriptRoot
 $scannerPath=Join-Path $repoRoot 'Scan-DevSupplyChain.ps1'
 $windowsPowerShell=Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
@@ -254,3 +257,4 @@ Assert-Review ($report.scanStats.PSObject.Properties.Match('fileEnumerationEvent
 Assert-Review ($report.executionSafety.networkAccess -eq 'none' -and $report.executionSafety.targetCodeExecution -eq 'none') 'Offline/static contract changed.'
 $cases++
 Write-Host ('Scan review regressions passed: {0} cases, {1} assertions. Artifacts: {2}' -f $cases,$assertions,$artifactRoot)
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG=$savedDisplayLanguage

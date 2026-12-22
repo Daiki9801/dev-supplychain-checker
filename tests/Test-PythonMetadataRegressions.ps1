@@ -244,7 +244,7 @@ Assert-PythonMetadata (@($binary.findings | Where-Object {$_.category -in @('FIL
 # Create an isolated scanner/data copy, never modify the shipped IOC files or existing artifacts.
 $isolatedRoot = Join-Path $artifactRoot 'isolated-checker'
 $isolatedScanner = Join-Path $isolatedRoot 'Scan-DevSupplyChain.ps1'
-Write-NewPythonFixture $isolatedScanner ([IO.File]::ReadAllText($scannerPath))
+Write-NewPythonFixture -Path $isolatedScanner -Bytes ([IO.File]::ReadAllBytes($scannerPath))
 $hashRoot = Join-Path $artifactRoot 'binary-hash'
 $modelPath = Join-Path $hashRoot 'synthetic-model.traineddata'
 Write-NewPythonFixture $modelPath 'inert synthetic binary hash marker'

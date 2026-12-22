@@ -135,7 +135,7 @@ function Invoke-NodeReviewScan {
 Invoke-NodeReviewScan 'shipped' $scanner
 # New synthetic distributions exercise fallback without removing any source file.
 foreach($mode in @('missing','invalid')){
-    $copy=Write-NewNodeReviewFile ($mode+'/Scan-DevSupplyChain.ps1') ([IO.File]::ReadAllText($scanner))
+    $copy=Write-NewNodeReviewFile ($mode+'/Scan-DevSupplyChain.ps1') ([string][char]0xFEFF+[IO.File]::ReadAllText($scanner)) # Keep the BOM that Windows PowerShell 5.1 needs.
     if($mode -eq 'invalid'){[void](Write-NewNodeReviewFile ($mode+'/iocs/known-node-runtimes.json') '{invalid')}
     Invoke-NodeReviewScan $mode $copy
 }

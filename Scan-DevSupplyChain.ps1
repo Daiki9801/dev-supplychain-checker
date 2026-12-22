@@ -1,4 +1,4 @@
-<# 
+﻿<# 
 Dev Supply Chain IOC Checker
 Dependency-free, offline-only, read-only static scanner for Windows developer environments.
 #>
@@ -22,7 +22,8 @@ param(
     [switch]$NoColor,
     [switch]$Quiet,
     [switch]$VerboseProgress,
-    [switch]$SyntheticValidation
+    [switch]$SyntheticValidation,
+    [string]$LauncherText
 )
 
 $script:ScannerName = 'Dev Supply Chain IOC Checker'
@@ -45,7 +46,7 @@ $script:BoundedRegexCache = @{}
 $script:CurrentFileStatPath = ''
 $script:LastProgressElapsedMs = 0
 $script:VerboseProgressEnabled = [bool]$VerboseProgress
-$script:ProgressIntervalMs = if ($script:VerboseProgressEnabled) { 5000 } else { 30000 }
+$script:ProgressIntervalMs = if ($script:VerboseProgressEnabled) { 5000 } else { 180000 }
 $script:DetailedProgressFileMinBytes = 1048576
 $script:SlowScannerStepThresholdMs = 2000
 $script:TargetedPerProjectFileLimit = 2000
@@ -86,6 +87,280 @@ function Add-ListItem {
         $Item
     )
     [void]$List.Add($Item)
+}
+
+# ---- Display language and reader-facing text -------------------------------
+# Standard console output, launcher prompts and the TXT quick summary follow the
+# Windows display language (Japanese or English). Detailed console output, the
+# remaining TXT report and JSON stay English. This file is saved as UTF-8 with a
+# BOM because Windows PowerShell 5.1 misreads Japanese text without one.
+function Get-DisplayLanguage {
+    # DEV_SUPPLYCHAIN_CHECKER_LANG=en|ja overrides the Windows display language.
+    param([switch]$ForConsole)
+    $override = [Environment]::GetEnvironmentVariable('DEV_SUPPLYCHAIN_CHECKER_LANG', 'Process')
+    if ($override -ieq 'en') { return 'en' }
+    if ($override -ieq 'ja') { return 'ja' }
+    if ((Get-UICulture).TwoLetterISOLanguageName -ne 'ja') { return 'en' }
+    if ($ForConsole) {
+        try {
+            $probe = '日本語'
+            $encoding = [Console]::OutputEncoding
+            if ($encoding.GetString($encoding.GetBytes($probe)) -cne $probe) { return 'en' }
+        }
+        catch { return 'en' }
+    }
+    return 'ja'
+}
+
+function Get-UiTextTable {
+    param([string]$Language)
+    if ($Language -eq 'ja') {
+        return @{
+            'phase.LoadIocs' = '照合用データを読み込んでいます'
+            'phase.NodeRuntimeMetadata' = 'Node.js のバージョン情報を確認しています'
+            'phase.Project' = '選んだフォルダーを確認しています'
+            'phase.UserProfile' = 'ユーザーの設定（エディターや AI ツールなど）を確認しています'
+            'phase.MajorLocations' = 'PC の主な開発用フォルダーを確認しています'
+            'phase.EndpointTelemetry' = 'Windows の記録（DNS、イベントログ、自動起動）を確認しています'
+            'phase.NpmGlobal' = 'npm で PC 全体に入れたパッケージの情報を確認しています'
+            'phase.NpmCache' = 'npm のキャッシュの情報を確認しています'
+            'phase.Http2ShellHost' = 'アプリと実行環境のバージョン情報を確認しています'
+            'place' = '      フォルダー: {0}'
+            'kind.ci' = 'GitHub Actions などの自動処理の設定'
+            'kind.extension' = 'エディターの拡張機能'
+            'kind.ai' = 'AI ツールと MCP の設定'
+            'kind.hook' = '自動で動くフックやタスクの設定'
+            'kind.runtime' = 'Node.js のバージョン指定'
+            'kind.package' = 'パッケージの一覧とロックファイル'
+            'kind.dependency' = '導入済みパッケージの中身'
+            'kind.code' = 'プログラムとスクリプト'
+            'kind.other' = 'その他の設定や文書'
+            'kind.line' = '      - {0}'
+            'heartbeat' = '      まだ確認中です（経過 {0}、確認済み {1} 件）'
+            'result.header' = '========== 検査の結果 =========='
+            'conclusion.error' = '検査中にエラーが起きました。この結果で安全かどうかは判断できません。'
+            'conclusion.interrupted' = '検査は途中で中断されました。確認していない範囲があります。'
+            'conclusion.DANGER' = '最優先で確認が必要な項目（DANGER）が {0} 件あります。感染が確定したという意味ではありません。'
+            'conclusion.WARN' = '確認が必要な項目（WARN）が {0} 件あります。'
+            'conclusion.CAUTION' = '念のため確認したい項目（CAUTION）が {0} 件あります。'
+            'conclusion.OK' = '調べた範囲では、確認が必要な項目は見つかりませんでした。安全を保証するものではありません。'
+            'conclusion.OKincomplete' = '検査が最後まで終わっていないため、問題がないとは言えません。'
+            'suffix.incomplete' = '重要な範囲の検査が終わっていません。'
+            'suffix.partial' = '一部に確認していない範囲があります。'
+            'label.conclusion' = '結論: {0}'
+            'label.counts' = '件数: DANGER={0}、WARN={1}、CAUTION={2}、INFO={3}'
+            'label.top' = '先に確認する項目（上位 {0} 件まで）:'
+            'label.same' = '（同じ種類が {0} 件）'
+            'label.line' = '（{0} 行目）'
+            'label.rest' = 'ほかに DANGER={0} 件、WARN={1} 件、CAUTION={2} 件があります。TXT レポートに全件があります。'
+            'label.next' = '次にやること:'
+            'label.reports' = 'レポート（TXT は読む用、JSON は機械処理用）:'
+            'label.http2shell' = 'HTTP2Shell: 影響を受ける版={0}、修正済みの版={1}、不明={2}（基準データ={3}）。版の照合だけの結果です。'
+            'next.keep' = '見つかったファイルを実行・削除しないでください。まずレポートを保存します。'
+            'next.consult' = '会社の PC なら、レポートを添えて IT 管理者かセキュリティ担当に相談してください。'
+            'next.dangerManual' = '説明書の「13. DANGERが出た時にやること」を見てください: {0}'
+            'next.review' = '上の項目から順に、レポートの Path（場所）と Evidence（理由）を確認してください。'
+            'next.resultManual' = '説明書の「8. 結果の見方」を見てください: {0}'
+            'next.coverage' = 'TXT レポートの CoverageAction に、確認できなかった範囲と対処があります。'
+            'next.error' = 'レポートの SCANNER_ERROR を確認し、もう一度検査してください。'
+            'next.rerun' = '必要なら、もう一度検査してください。'
+            'next.none' = '急いで行うことはありません。この結果は、選んだ範囲だけのものです。'
+            'txt.header' = '[はじめに読む要約]'
+            'txt.actions' = '対応が必要な項目（DANGER と WARN、最大 {0} 件）:'
+            'txt.none' = '  なし'
+            'txt.omitted' = '  ほかに DANGER={0} 件、WARN={1} 件があります。'
+            'txt.path' = '     場所: {0}'
+            'txt.action' = '     対応: {0}'
+            'txt.details' = '全件と詳しい理由は、下の [FINDINGS] にあります。ここから下は英語の技術者向けの記録です。'
+        }
+    }
+    return @{
+        'phase.LoadIocs' = 'Loading the offline comparison data'
+        'phase.NodeRuntimeMetadata' = 'Checking Node.js version information'
+        'phase.Project' = 'Checking the selected folder'
+        'phase.UserProfile' = 'Checking user settings (editors, AI tools and similar)'
+        'phase.MajorLocations' = 'Checking the main developer folders on this PC'
+        'phase.EndpointTelemetry' = 'Checking Windows records (DNS, event logs, startup)'
+        'phase.NpmGlobal' = 'Checking globally installed npm package information'
+        'phase.NpmCache' = 'Checking npm cache information'
+        'phase.Http2ShellHost' = 'Checking application and runtime version information'
+        'place' = '      Project root: {0}'
+        'kind.ci' = 'GitHub Actions and other automation settings'
+        'kind.extension' = 'Editor extensions'
+        'kind.ai' = 'AI tool and MCP settings'
+        'kind.hook' = 'Hooks and tasks that can run automatically'
+        'kind.runtime' = 'Node.js version settings'
+        'kind.package' = 'Package lists and lockfiles'
+        'kind.dependency' = 'Contents of installed packages'
+        'kind.code' = 'Programs and scripts'
+        'kind.other' = 'Other settings and documents'
+        'kind.line' = '      - {0}'
+        'heartbeat' = '      Still checking (elapsed {0}, {1} files checked)'
+        'result.header' = '========== Scan result =========='
+        'conclusion.error' = 'The scan hit an error. Do not use this result to decide whether anything is safe.'
+        'conclusion.interrupted' = 'The scan was interrupted. Part of the scope was not checked.'
+        'conclusion.DANGER' = '{0} DANGER finding(s) need review first. This does not confirm an infection.'
+        'conclusion.WARN' = '{0} WARN finding(s) need review.'
+        'conclusion.CAUTION' = '{0} CAUTION finding(s) are worth a look.'
+        'conclusion.OK' = 'Nothing that needs review was found in the checked scope. This is not proof of safety.'
+        'conclusion.OKincomplete' = 'The scan did not finish, so it cannot show that there is no problem.'
+        'suffix.incomplete' = 'Important parts of the scope were not fully checked.'
+        'suffix.partial' = 'Some of the scope was not checked.'
+        'label.conclusion' = 'Result: {0}'
+        'label.counts' = 'Findings by severity: DANGER={0}; WARN={1}; CAUTION={2}; INFO={3}'
+        'label.top' = 'Review these first (up to {0}):'
+        'label.same' = ' ({0} of this kind)'
+        'label.line' = ' (line {0})'
+        'label.rest' = 'Also found: DANGER={0}, WARN={1}, CAUTION={2}. The TXT report lists everything.'
+        'label.next' = 'What to do next:'
+        'label.reports' = 'Reports (TXT for reading, JSON for tools):'
+        'label.http2shell' = 'HTTP2Shell: affected versions={0}, fixed versions={1}, unknown={2} (baseline={3}). Version comparison only.'
+        'next.keep' = 'Do not run or delete the reported files. Keep the report first.'
+        'next.consult' = 'On a work PC, send the report to your IT administrator or security team.'
+        'next.dangerManual' = 'Read "9. What To Do After DANGER" in the manual: {0}'
+        'next.review' = 'Go through the items above and read Path and Evidence for each in the report.'
+        'next.resultManual' = 'Read "5. Reading Results" in the manual: {0}'
+        'next.coverage' = 'CoverageAction in the TXT report lists what was not checked and what to do about it.'
+        'next.error' = 'Read SCANNER_ERROR in the report and run the scan again.'
+        'next.rerun' = 'Run the scan again if you still need the result.'
+        'next.none' = 'Nothing urgent. This result covers only the scope you selected.'
+        'txt.header' = '[READ THIS FIRST]'
+        'txt.actions' = 'Items that need action (DANGER and WARN, up to {0}):'
+        'txt.none' = '  None'
+        'txt.omitted' = '  Also found: DANGER={0}, WARN={1}.'
+        'txt.path' = '     Path: {0}'
+        'txt.action' = '     Action: {0}'
+        'txt.details' = 'Every finding and its evidence is under [FINDINGS] below.'
+    }
+}
+
+function Get-UiText {
+    param([string]$Key, [string]$Language, [object[]]$Values = @())
+    if ($null -eq $script:UiTextTables) { $script:UiTextTables = @{} }
+    if (-not $script:UiTextTables.ContainsKey($Language)) { $script:UiTextTables[$Language] = Get-UiTextTable -Language $Language }
+    $template = [string]$script:UiTextTables[$Language][$Key]
+    if ([string]::IsNullOrEmpty($template)) { return $Key }
+    if (@($Values).Count -eq 0) { return $template }
+    return ($template -f $Values)
+}
+
+function Get-ConsoleLanguage {
+    if ([string]::IsNullOrEmpty($script:ConsoleLanguage)) { $script:ConsoleLanguage = Get-DisplayLanguage -ForConsole }
+    return $script:ConsoleLanguage
+}
+
+function Write-SeverityHost {
+    param([string]$Text, [string]$Severity)
+    if (-not $NoColor -and $Severity -eq 'DANGER') { Write-Host $Text -ForegroundColor Red }
+    elseif (-not $NoColor -and $Severity -eq 'WARN') { Write-Host $Text -ForegroundColor Yellow }
+    else { Write-Host $Text }
+}
+
+# Japanese launcher text. run-checker.bat stays ASCII with its English text and
+# asks for one block by name; exit code 1 makes it print the English text.
+function Get-LauncherTextBlock {
+    param([string]$Name)
+    $commonConfig = '既知の認証ファイルは、あるかどうかだけを記録し、中身は読みません。ほかの設定ファイルは文字として読み、レポートでは秘密情報らしい値を伏せます。'
+    $target = '調べる場所: "{0}"' -f [string]$env:TARGET
+    $reports = 'レポートの保存先: "{0}"' -f [string]$env:REPORTS
+    switch ($Name) {
+        'Menu' {
+            $lines = @('Dev Supply Chain IOC Checker', '', ('いまのフォルダー: "{0}"' -f (Get-Location).Path))
+            if (-not [string]::IsNullOrEmpty($env:CWD_IS_CHECKER)) { $lines += 'ここは、このチェッカー自身のフォルダーです。調べたいフォルダーは 2 で指定してください。' }
+            return $lines + @(
+                '',
+                ' 1. いまのフォルダーを調べる（おすすめの設定）',
+                ' 2. フォルダーを指定して調べる（おすすめ、または詳しい検査）',
+                ' 3. パッケージと Node.js だけを調べる - いまのフォルダー',
+                ' 4. AI ツール・MCP・エディターの設定だけを調べる - いまのフォルダー',
+                ' 5. CI/CD とフックだけを調べる - いまのフォルダー',
+                ' 6. npm の全体用パッケージとキャッシュを調べる - PC の情報を読むため確認あり',
+                ' 7. PC の主な開発用フォルダーを調べる - PC とユーザーの情報を読むため確認あり',
+                ' 8. 検査の種類を選ぶ - いまのフォルダー、詳しい人向け',
+                ' 9. まとめて調べる（フォルダー、PC の主な場所、ユーザー設定、Windows の記録）- 確認あり',
+                '11. HTTP2Shell / CVE-2026-111497 の特別検査 - フォルダー、または確認のうえ PC の情報',
+                ' 0. 終了',
+                '',
+                '迷ったら 2 を選び、調べたいプロジェクトのフォルダーを指定してください。',
+                '6、7、9 はプロジェクトの外にある PC の情報も読みます。9 は Windows の記録も読みます。',
+                '検査中に Ctrl+C を押すと中断できます。',
+                ''
+            )
+        }
+        'UnknownSelection' { return @('その番号はありません。メニューの番号を入力してください。') }
+        'Traversal' { return @('', '1. おすすめの検査', '2. 詳しい検査（導入済みパッケージ、ビルド結果、キャッシュの中も調べます。時間がかかります）') }
+        'BadTraversal' { return @('1 か 2 を入力してください。') }
+        'DeepInfo' {
+            return @('', '詳しい検査では、おすすめの検査で飛ばす、導入済みパッケージ、ビルド結果、キャッシュの中も調べます。',
+                '読み取りだけを行います。npm の全体用パッケージ、ユーザー設定、Windows の記録は調べません。', $target, $reports, '')
+        }
+        'RunInfo' { return @('', $target, $reports, '') }
+        'CustomChecks' {
+            return @('', '選べる検査:', '  Packages,LifecycleScripts,NodeRuntime,InvisibleUnicode,CiCd,AiMcp,IdeExtensions,HooksAndTasks,SecretsInventory,ScannerSelf',
+                'PC 全体の npm を調べる検査は、メニューの 6、7、9 だけで使えます。', '入力の例:', '  Packages,AiMcp,CiCd', '')
+        }
+        'BadChecks' { return @('使えない検査名があります。上の一覧の名前を、コンマで区切って入力してください。') }
+        'NpmInfo' {
+            return @('npm の全体用パッケージとキャッシュの、よくある場所の情報を読みます。', 'npm のコマンド（npm root -g、npm cache ls）は実行しません。',
+                'キャッシュだけで見つかったものは、参考程度の情報です。', '', $reports, '')
+        }
+        'MajorInfo' {
+            return @('PC の主な開発用フォルダーと、ユーザーのエディター・AI ツールの設定を調べます。',
+                'npm の全体用パッケージの情報と、Program Files・PATH・バージョン管理ツールにある Node.js のファイル情報も読みます。',
+                'C: ドライブ全体は調べません。Windows の記録も読みません。', $commonConfig, '', $reports, '')
+        }
+        'UserProfileInfo' {
+            return @('この PC のユーザーの設定情報と、認証ファイルの有無を調べます。',
+                'Program Files・PATH・バージョン管理ツールにある Node.js のファイル情報も読みます。', $commonConfig, '',
+                ('調べる場所: "{0}"' -f [string]$env:USERPROFILE), $reports, '')
+        }
+        'FullInfo' {
+            return @('指定したフォルダー、PC の主な開発用フォルダー、ユーザーの設定、Windows の記録をまとめて調べます。',
+                'npm の全体用パッケージとキャッシュ、既知の場所と PATH にある Node.js の情報も読みます。',
+                'Windows の記録として、DNS キャッシュ、イベントログ、自動起動、タスクの情報を読むことがあります。',
+                'ディスク全体の検査ではありません。導入済みパッケージなどの中までは調べません（必要なら 2 の詳しい検査を使います）。',
+                $commonConfig, '', $target, $reports, '')
+        }
+        'Http2ShellMenu' {
+            return @('', 'HTTP2Shell / CVE-2026-111497 の検査（オフラインでの情報の確認）', '1. プロジェクトかアプリのフォルダーを指定する', '2. PC にある既知のアプリと実行環境の情報を調べる - 確認あり')
+        }
+        'Http2ShellHostInfo' {
+            return @('', 'PC にある既知のアプリと実行環境の、バージョンなどの情報を読みます。',
+                '範囲: Program Files の Node/Git/curl/.NET/Chrome/Edge/WebView2、PATH にあるローカルのフォルダー、',
+                'ユーザーフォルダーの Bun と CLI、Claude-Data、Claude/Codex のエディター拡張機能（一部）、',
+                'Anaconda/Miniconda の情報、よくあるエディターと Claude のインストール先。',
+                'WindowsApps、任意の実行環境、圧縮ファイル、組み込みの展開機能は、フォルダーの指定や提供元への確認が必要です。',
+                '動作中のプログラム、読み込み済みの DLL、レジストリ、イベントログ、認証情報の中身は調べません。',
+                'プログラム、パッケージのスクリプト、Brotli データ、フォントは、実行も展開もしません。',
+                'バージョンの情報だけでは、攻撃を受けうるか、対処が済んだかは分かりません。', $reports)
+        }
+        'OwnFolder' { return @('', 'いまのフォルダーは、このチェッカー自身のフォルダーです:', ('  "{0}"' -f (Get-Location).Path), 'ここを調べても、チェッカー自身の確認にしかなりません。調べたいフォルダーを指定してください。') }
+        'PathNotFound' { return @(('見つかりません: "{0}"' -f [string]$env:TARGET), '場所を確かめて、もう一度入力してください。何も入力せずに Enter を押すと取り消します。') }
+        'Cancelled' { return @('取り消しました。') }
+        'FinishError' { return @('', '検査かレポートの保存に失敗しました。この結果で安全かどうかは判断できません。') }
+        'FinishInvalid' { return @('', '指定が正しくないため、検査できませんでした。') }
+        'Pause' { return @('', '何かキーを押すと閉じます。') }
+        'AskMode' { return '番号を入力してください:' }
+        'AskPath' { return '調べるフォルダーの場所:' }
+        'AskTraversal' { return '検査の方法 [1]:' }
+        'AskChecks' { return '行う検査:' }
+        'AskConfirm' { return '続けるには YES と入力してください:' }
+        'AskAuditScope' { return '調べる範囲 [1]:' }
+        'AskAuditFolder' { return '調べるフォルダー:' }
+        'AskProjectFolder' { return '調べるフォルダーの場所（取り消すには Enter）:' }
+    }
+    return $null
+}
+
+if (-not [string]::IsNullOrEmpty($LauncherText)) {
+    if ((Get-DisplayLanguage -ForConsole) -ne 'ja') { exit 1 }
+    # "Block,Prompt" prints both with one PowerShell start.
+    $launcherNames = @($LauncherText -split ',' | Where-Object { $_ -ne '' })
+    foreach ($launcherName in $launcherNames) { if ($null -eq (Get-LauncherTextBlock -Name $launcherName)) { exit 1 } }
+    foreach ($launcherName in $launcherNames) {
+        foreach ($launcherLine in @(Get-LauncherTextBlock -Name $launcherName)) { Write-Host $launcherLine }
+    }
+    exit 0
 }
 
 $script:LeafCheckOrder = @(
@@ -263,7 +538,7 @@ function Write-ScanHeartbeat {
         Write-Host ("      progress: stage={0}; root={1}; current={2}; discoveryDirs={3}; enumerated={4}; queued={5}; scanned={6}; elapsed={7}" -f $Stage, $redactedRoot, $redactedCurrent, $script:Context.scanStats.projectDiscoveryDirectoriesVisited, $script:Context.scanStats.filesEnumerated, $script:Context.scanStats.uniqueFilesQueued, $script:Context.scanStats.filesScanned, $elapsedText)
     }
     else {
-        Write-Host ("      progress: stage={0}; root={1}; queued={2}; scanned={3}; elapsed={4}" -f $Stage, $redactedRoot, $script:Context.scanStats.uniqueFilesQueued, $script:Context.scanStats.filesScanned, $elapsedText)
+        Write-Host (Get-UiText -Key 'heartbeat' -Language (Get-ConsoleLanguage) -Values @($elapsedText, $script:Context.scanStats.filesScanned))
     }
 }
 
@@ -2086,7 +2361,11 @@ function Invoke-ScanPhase {
             Http2ShellHost='HTTP2Shell known application/runtime metadata'
         }
         $number=[Array]::IndexOf([string[]]@($script:Context.execution.phases.Keys),$Name)+1
-        Write-Host ("Phase {0}/{1}: {2}" -f $number,$script:Context.execution.phases.Count,$labels[$Name])
+        if ($script:VerboseProgressEnabled) { Write-Host ("Phase {0}/{1}: {2}" -f $number,$script:Context.execution.phases.Count,$labels[$Name]) }
+        else {
+            Write-Host ("[{0}/{1}] {2}" -f $number,$script:Context.execution.phases.Count,(Get-UiText -Key ('phase.' + $Name) -Language (Get-ConsoleLanguage)))
+            $script:LastProgressElapsedMs = [int64]$script:RunStopwatch.ElapsedMilliseconds
+        }
     }
     try {
         & $ScriptBlock
@@ -2740,6 +3019,261 @@ function Write-Utf8BomFile {
     }
 }
 
+function Get-StandardFileKind {
+    # Coarse, path-only label for the standard progress display.
+    param([string]$FilePath)
+    $path = '/' + (([string]$FilePath).ToLowerInvariant() -replace '\\', '/').TrimStart('/')
+    $name = $path.Substring($path.LastIndexOf('/') + 1)
+    if ($path -match '/\.github/(?:workflows|actions)/' -or $name -in @('action.yml','action.yaml','.gitlab-ci.yml')) { return 'ci' }
+    if ($path -match '/\.(?:vscode|vscode-insiders|vscode-oss|cursor|windsurf)/extensions/' -or $name -like '*.vsix') { return 'extension' }
+    if ($path -match '/(?:node_modules|site-packages|vendor)/' -and $name -ne 'package.json') { return 'dependency' }
+    if ($path -match '/\.(?:claude|gemini|codex|cursor|windsurf|continue|opencode)/' -or $name -in @('mcp.json','.mcp.json','claude.md','agents.md','gemini.md','.cursorrules','copilot-instructions.md')) { return 'ai' }
+    if ($path -match '/\.(?:vscode|devcontainer|husky|githooks)/|/\.git/hooks/') { return 'hook' }
+    if ($name -in @('.nvmrc','.node-version','.tool-versions','node.exe')) { return 'runtime' }
+    if ($name -match '^(?:package\.json|package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|pipfile(?:\.lock)?|poetry\.lock|uv\.lock|pyproject\.toml|requirements.*\.txt|setup\.(?:py|cfg)|composer\.(?:json|lock)|metadata|record)$') { return 'package' }
+    if ($name -match '\.(?:js|cjs|mjs|jsx|ts|cts|mts|tsx|py|pth|ps1|psm1|bat|cmd|sh|php|rb|go|rs|cs|java|gyp|gypi)$') { return 'code' }
+    return 'other'
+}
+
+function Write-StandardFileKind {
+    # Files of different kinds arrive interleaved, so each kind is shown once per
+    # scanned folder instead of on every change.
+    param([string]$FilePath)
+    if ($Quiet -or $script:VerboseProgressEnabled) { return }
+    if ($null -eq $script:StandardKindsShown) { $script:StandardKindsShown = @{} }
+    $kind = Get-StandardFileKind -FilePath $FilePath
+    $key = [string]$script:CurrentScanRoot + '|' + $kind
+    if ($script:StandardKindsShown.ContainsKey($key)) { return }
+    $script:StandardKindsShown[$key] = $true
+    $language = Get-ConsoleLanguage
+    Write-Host (Get-UiText -Key 'kind.line' -Language $language -Values @((Get-UiText -Key ('kind.' + $kind) -Language $language)))
+    $script:LastProgressElapsedMs = [int64]$script:RunStopwatch.ElapsedMilliseconds
+}
+
+function Get-JapaneseDangerGuide {
+    # Title and next action for the main DANGER categories; other findings keep
+    # their English title and recommendation.
+    param($Finding)
+    if ([string]$Finding.severity -ne 'DANGER') { return $null }
+    $actions = @{
+        'package-lock' = 'この版がロックファイルに記録されています。インストールやビルドをせず、この版が実際に導入されたか（node_modules や仮想環境の有無と日時）を確かめてください。導入していたら、その PC で使えた認証情報は漏れたおそれがあるものとして担当者に相談し、公表されている安全な版へ替えてください。'
+        'package-installed' = 'この版が導入されています。このパッケージを使うプログラムを動かさず、導入した日時を記録してください。その PC で使えた認証情報は漏れたおそれがあるものとして、担当者に相談してください。'
+        'file' = 'ファイルを実行・削除せず、場所と日時を記録して担当者に相談してください。'
+        'code' = 'このコードと、呼び出し元のコマンドを実行しないでください。上の場所のファイルを文字として読み、外部へ送るものや取得して実行するものに心当たりがあるかを確かめます。なければ担当者に相談してください。'
+        'ci' = 'このワークフローを止め、実行履歴を確かめてください。実行されていたら、ワークフローが使えた認証情報を無効にして作り直すかを、担当者と判断してください。'
+        'editor' = 'エディターを使う前に、この拡張機能の提供元と版を確かめてください。心当たりがなければ、削除する前に担当者に相談してください。'
+        'ai' = 'AI ツールをこのフォルダーで起動しないでください。上の場所の設定が実行するコマンドを読み、自分で入れたものかを確かめてください。'
+        'autorun' = 'このフォルダーをエディターや AI ツールで開かないでください。上の場所の設定と、そこから呼ばれるスクリプトを文字として読み、心当たりがあるかを確かめてください。'
+        'python' = 'この環境で Python を動かさないでください（起動するだけで実行されるファイルです）。どのパッケージが置いたものかを確かめてください。'
+        'unicode' = '見えない文字が含まれています。実行せず、信頼できる元のファイルと見比べてください。'
+        'host' = 'この PC が、既知の不正な接続先に接続しようとした可能性があります。記録を残し、担当者に相談してください。'
+    }
+    $guide = switch ([string]$Finding.category) {
+        'KNOWN_COMPROMISED_PACKAGE' { @('侵害が確認された版のパッケージ', $(if ([string]$Finding.evidence -match 'evidenceKind=lockfile-exact') { 'package-lock' } else { 'package-installed' })) }
+        'NPM_GLOBAL_KNOWN_COMPROMISED_PACKAGE' { @('侵害が確認された版の npm パッケージ（PC 全体用）', 'package-installed') }
+        'KNOWN_MALICIOUS_FILE_HASH' { @('既知の不正なファイルと同じ中身のファイル', 'file') }
+        'KNOWN_SUSPICIOUS_FILE_IOC' { @('既知の不審なファイル', 'file') }
+        'KNOWN_IOC_TEXT_PATTERN' { @('既知の攻撃で使われた接続先などの文字列', 'code') }
+        'PACKAGE_LIFECYCLE_SECRET_EXFIL_PATTERN' { @('インストール時に秘密情報を集めて外へ送るスクリプト', 'code') }
+        'PACKAGE_LIFECYCLE_EXTERNAL_EXECUTION' { @('インストール時に外部から取得して実行するスクリプト', 'code') }
+        'PACKAGE_LIFECYCLE_DEV_TOOL_PERSISTENCE_PATTERN' { @('インストール時に開発ツールの設定を書き換えるスクリプト', 'code') }
+        'NPM_GLOBAL_LIFECYCLE_SECRET_EXFIL_PATTERN' { @('インストール時に秘密情報を集めて外へ送る npm パッケージ（PC 全体用）', 'code') }
+        'NPM_GLOBAL_LIFECYCLE_EXTERNAL_EXECUTION' { @('インストール時に外部から取得して実行する npm パッケージ（PC 全体用）', 'code') }
+        'PACKAGE_CODE_SECRET_EXFIL_PATTERN' { @('秘密情報を集めて外へ送るコード', 'code') }
+        'PACKAGE_CODE_EXTERNAL_EXECUTION' { @('外部から取得して実行するコード', 'code') }
+        'PACKAGE_CODE_DEV_TOOL_PERSISTENCE_PATTERN' { @('開発ツールの設定を書き換えるコード', 'code') }
+        'CREDENTIAL_DNS_EXFIL_PATTERN' { @('認証情報を DNS の問い合わせに載せて送るコード', 'code') }
+        'NPM_CHAINDROP_PROPAGATION_CHAIN' { @('npm で自分自身を広げるコード', 'code') }
+        'PYTHON_SETUP_EXTERNAL_EXECUTION' { @('インストール時に外部から取得して実行する setup.py', 'code') }
+        'COMPOSER_SUSPICIOUS_EXECUTION' { @('不審な処理を含む PHP/Composer のファイル', 'code') }
+        'WASM_EXECUTION_COMPOUND' { @('不審な処理と組み合わさった WebAssembly の読み込み', 'code') }
+        'PYTHON_PTH_EXECUTION_HOOK' { @('Python の起動時に自動で動くファイル（.pth）', 'python') }
+        'PYTHON_PTH_BUN_BOOTSTRAP_EXECUTION' { @('Python の起動時に別の実行環境を取得して動かすファイル（.pth）', 'python') }
+        'PYTHON_CUSTOMIZE_SUSPICIOUS' { @('Python の起動時に動く設定の不審な内容', 'python') }
+        'GITHUB_ACTIONS_KNOWN_COMPROMISED_COMMIT' { @('侵害が確認された GitHub Action', 'ci') }
+        'GITHUB_ACTIONS_EXTERNAL_EXECUTION' { @('外部から取得して実行するワークフロー', 'ci') }
+        'GITHUB_ACTIONS_SECRET_EXFIL_PATTERN' { @('秘密情報を外へ送るワークフロー', 'ci') }
+        'GITHUB_ACTIONS_SECRET_HARVEST_EXFIL_PATTERN' { @('秘密情報を集めて外へ送るワークフロー', 'ci') }
+        'GITHUB_ACTIONS_SECRETS_ARTIFACT_EXFIL_PATTERN' { @('秘密情報を成果物に入れるワークフロー', 'ci') }
+        'GITHUB_ACTIONS_PRIVILEGED_PR_HEAD_EXECUTION' { @('強い権限で外部からの変更を実行するワークフロー', 'ci') }
+        'GITHUB_ACTIONS_DISCUSSION_SELF_HOSTED_EXECUTION' { @('投稿された文章を実行できるワークフロー', 'ci') }
+        'CI_PUBLISH_BRIDGE_EXFIL_PATTERN' { @('公開処理の中で認証情報を外へ送るスクリプト', 'ci') }
+        'KNOWN_SUSPICIOUS_IDE_EXTENSION' { @('既知の不審なエディター拡張機能', 'editor') }
+        'IDE_EXTENSION_SECRET_EXFIL_PATTERN' { @('秘密情報を集めて外へ送るエディター拡張機能', 'editor') }
+        'IDE_EXTENSION_LIFECYCLE_EXTERNAL_EXECUTION' { @('導入時に外部から取得して実行するエディター拡張機能', 'editor') }
+        'IDE_EXTENSION_EXTERNAL_EXECUTION_PATTERN' { @('外部から取得して実行するエディター拡張機能', 'editor') }
+        'JETBRAINS_PLUGIN_KNOWN_IOC' { @('既知の不審な JetBrains プラグイン', 'editor') }
+        'JETBRAINS_PLUGIN_SECRET_EXFIL_PATTERN' { @('秘密情報を集めて外へ送る JetBrains プラグイン', 'editor') }
+        'MCP_AGENT_EXTERNAL_EXECUTION' { @('外部から取得して実行する AI ツール・MCP の設定', 'ai') }
+        'AI_TOKEN_PATH_EXFIL_PATTERN' { @('AI ツールの認証情報を外へ送る処理', 'ai') }
+        'AI_AGENT_AUTORUN_HOOK' { @('AI ツールの起動や操作で自動的に動く不審なスクリプト', 'autorun') }
+        'WORKSPACE_HOOK_FOLDEROPEN_SCRIPT' { @('フォルダーを開くと自動的に動く不審なスクリプト', 'autorun') }
+        'WORKSPACE_HOOK_EXTERNAL_EXECUTION' { @('外部から取得して実行するフックやタスク', 'autorun') }
+        'NPM_CHAINDROP_VSCODE_FOLDEROPEN_PERSISTENCE' { @('既知の攻撃と同じ形の、フォルダーを開くと動くタスク', 'autorun') }
+        'NPM_CHAINDROP_CLAUDE_SESSIONSTART_PERSISTENCE' { @('既知の攻撃と同じ形の、Claude の起動で動くフック', 'autorun') }
+        'INVISIBLE_UNICODE_EXECUTION_COMPOUND' { @('見えない文字と実行処理の組み合わせ', 'unicode') }
+        'GLASSWORM_VARIATION_SELECTOR_DECODER_COMPOUND' { @('見えない文字を読み解く処理（GlassWorm の手口）', 'unicode') }
+        'GLASSWORM_VARIATION_SELECTOR_DECODED_PAYLOAD' { @('見えない文字に隠された実行処理', 'unicode') }
+        'GLASSWORM_VARIATION_SELECTOR_CLUSTER' { @('プログラムの中の長い見えない文字列', 'unicode') }
+        'GLASSWORM_C2_EXECUTION_OR_EXFIL_PATTERN' { @('GlassWorm の接続先と実行・送信処理の組み合わせ', 'code') }
+        'DNS_CACHE_IOC' { @('DNS の記録にある既知の不正な接続先', 'host') }
+        'EVENT_LOG_IOC' { @('Windows の記録にある既知の不正な接続先', 'host') }
+        default { $null }
+    }
+    if ($null -eq $guide) { return $null }
+    return [ordered]@{ title=[string]$guide[0]; action=[string]$actions[[string]$guide[1]] }
+}
+
+function Get-ResultItems {
+    # Groups DANGER, WARN and CAUTION findings that share a category, title and
+    # path. Priority findings come first within each severity.
+    param($PriorityFindings)
+    $groups = @{}
+    foreach ($severity in @('DANGER','WARN','CAUTION')) { $groups[$severity] = New-Object System.Collections.Specialized.OrderedDictionary }
+    foreach ($pass in @('priority','all')) {
+        $source = if ($pass -eq 'priority') { @($PriorityFindings) } else { @($script:Context.findings) }
+        foreach ($finding in $source) {
+            if ($null -eq $finding -or -not $groups.ContainsKey([string]$finding.severity)) { continue }
+            $bucket = $groups[[string]$finding.severity]
+            $key = [string]$finding.category + '|' + [string]$finding.title + '|' + [string]$finding.path
+            if (-not $bucket.Contains($key)) { $bucket.Add($key, [ordered]@{ finding=$finding; count=0 }) }
+            if ($pass -eq 'all') { $bucket[$key].count++ }
+        }
+    }
+    $items = New-ArrayList
+    foreach ($severity in @('DANGER','WARN','CAUTION')) { foreach ($item in $groups[$severity].Values) { Add-ListItem $items $item } }
+    return @($items.ToArray())
+}
+
+function Get-ResultItemText {
+    param($Item, [string]$Language)
+    $finding = $Item.finding
+    $title = [string]$finding.title
+    $action = [string]$finding.recommendation
+    if ($Language -eq 'ja') {
+        $guide = Get-JapaneseDangerGuide -Finding $finding
+        if ($null -ne $guide) { $title = $guide.title; $action = $guide.action }
+    }
+    if ([string]$finding.category -match 'KNOWN_COMPROMISED_PACKAGE$' -and [string]$finding.evidence -match 'package[= ](\S+?);? version[= ]([^\s;]+)') {
+        $title += ': ' + $Matches[1] + '@' + $Matches[2]
+    }
+    if ([int]$Item.count -gt 1) { $title += Get-UiText -Key 'label.same' -Language $Language -Values @([int]$Item.count) }
+    $location = [string]$finding.path
+    if (-not [string]::IsNullOrEmpty($location) -and $null -ne $finding.line) { $location += Get-UiText -Key 'label.line' -Language $Language -Values @($finding.line) }
+    return [ordered]@{ severity=[string]$finding.severity; title=$title; location=$location; action=$action }
+}
+
+function Get-ResultOverview {
+    param([string]$Language, $Summary, [string]$Overall, $CoverageSummary)
+    $completion = [string]$CoverageSummary.completionStatus
+    $interrupted = [string]$CoverageSummary.executionStatus -eq 'interrupted'
+    $level = $Overall
+    $countKey = $Overall.ToLowerInvariant()
+    if ($completion -eq 'error') {
+        $conclusion = Get-UiText -Key 'conclusion.error' -Language $Language
+        # The scanner error itself is a WARN finding; mention only DANGER here.
+        if ($Overall -eq 'DANGER') { $conclusion += ' ' + (Get-UiText -Key 'conclusion.DANGER' -Language $Language -Values @($Summary.danger)) }
+        else { $level = 'WARN' }
+    }
+    else {
+        if ($Overall -ne 'OK') { $conclusion = Get-UiText -Key ('conclusion.' + $Overall) -Language $Language -Values @($Summary[$countKey]) }
+        elseif ($completion -eq 'incomplete-critical') { $conclusion = Get-UiText -Key 'conclusion.OKincomplete' -Language $Language; $level = 'WARN' }
+        else { $conclusion = Get-UiText -Key 'conclusion.OK' -Language $Language }
+        if ($interrupted) { $conclusion += ' ' + (Get-UiText -Key 'conclusion.interrupted' -Language $Language) }
+        elseif ($completion -eq 'incomplete-critical') { $conclusion += ' ' + (Get-UiText -Key 'suffix.incomplete' -Language $Language) }
+        elseif ($completion -ne 'complete') { $conclusion += ' ' + (Get-UiText -Key 'suffix.partial' -Language $Language) }
+    }
+
+    $manual = if ($Language -eq 'ja') { 'docs\user-manual-ja.md' } else { 'docs\user-manual-en.md' }
+    $next = New-ArrayList
+    if ($completion -eq 'error') { Add-ListItem $next (Get-UiText -Key 'next.error' -Language $Language) }
+    if ($Overall -eq 'DANGER') {
+        Add-ListItem $next (Get-UiText -Key 'next.keep' -Language $Language)
+        Add-ListItem $next (Get-UiText -Key 'next.consult' -Language $Language)
+        Add-ListItem $next (Get-UiText -Key 'next.dangerManual' -Language $Language -Values @($manual))
+    }
+    elseif ($Overall -ne 'OK' -and $completion -ne 'error') {
+        Add-ListItem $next (Get-UiText -Key 'next.review' -Language $Language)
+        Add-ListItem $next (Get-UiText -Key 'next.resultManual' -Language $Language -Values @($manual))
+    }
+    if ($interrupted) { Add-ListItem $next (Get-UiText -Key 'next.rerun' -Language $Language) }
+    elseif ($completion -notin @('complete','error')) { Add-ListItem $next (Get-UiText -Key 'next.coverage' -Language $Language) }
+    if ($next.Count -eq 0) { Add-ListItem $next (Get-UiText -Key 'next.none' -Language $Language) }
+    return [ordered]@{
+        level = $level
+        conclusion = Get-UiText -Key 'label.conclusion' -Language $Language -Values @($conclusion)
+        counts = Get-UiText -Key 'label.counts' -Language $Language -Values @($Summary.danger,$Summary.warn,$Summary.caution,$Summary.info)
+        next = @($next.ToArray())
+    }
+}
+
+function Get-UnlistedCounts {
+    param($Summary, [object[]]$Shown)
+    $rest = [ordered]@{ DANGER=[int]$Summary.danger; WARN=[int]$Summary.warn; CAUTION=[int]$Summary.caution }
+    foreach ($item in $Shown) { $rest[[string]$item.finding.severity] -= [int]$item.count }
+    return $rest
+}
+
+function Get-TextQuickSummaryLines {
+    param([string]$Language, $Overview, [object[]]$Items, $Summary, [int]$Limit = 20)
+    $lines = New-ArrayList
+    Add-ListItem $lines (Get-UiText -Key 'txt.header' -Language $Language)
+    Add-ListItem $lines $Overview.conclusion
+    Add-ListItem $lines $Overview.counts
+    Add-ListItem $lines (Get-UiText -Key 'label.next' -Language $Language)
+    foreach ($step in $Overview.next) { Add-ListItem $lines ('  - ' + $step) }
+    Add-ListItem $lines ''
+    Add-ListItem $lines (Get-UiText -Key 'txt.actions' -Language $Language -Values @($Limit))
+    $shown = @($Items | Where-Object { [string]$_.finding.severity -in @('DANGER','WARN') } | Select-Object -First $Limit)
+    if ($shown.Count -eq 0) { Add-ListItem $lines (Get-UiText -Key 'txt.none' -Language $Language) }
+    $number = 0
+    foreach ($item in $shown) {
+        $number++
+        $text = Get-ResultItemText -Item $item -Language $Language
+        Add-ListItem $lines ('  {0}. [{1}] {2}' -f $number,$text.severity,$text.title)
+        if (-not [string]::IsNullOrEmpty($text.location)) { Add-ListItem $lines (Get-UiText -Key 'txt.path' -Language $Language -Values @($text.location)) }
+        Add-ListItem $lines (Get-UiText -Key 'txt.action' -Language $Language -Values @($text.action))
+    }
+    $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown
+    if ($rest.DANGER -gt 0 -or $rest.WARN -gt 0) { Add-ListItem $lines (Get-UiText -Key 'txt.omitted' -Language $Language -Values @($rest.DANGER,$rest.WARN)) }
+    Add-ListItem $lines (Get-UiText -Key 'txt.details' -Language $Language)
+    Add-ListItem $lines ''
+    return @($lines.ToArray())
+}
+
+function Write-StandardResult {
+    param($Overview, [object[]]$Items, $Summary, $Http2Shell, [int]$Limit = 5)
+    $language = Get-ConsoleLanguage
+    Write-Host ''
+    Write-Host (Get-UiText -Key 'result.header' -Language $language)
+    Write-SeverityHost -Text $Overview.conclusion -Severity $Overview.level
+    Write-Host $Overview.counts
+    if ($Http2Shell.enabled) { Write-Host (Get-UiText -Key 'label.http2shell' -Language $language -Values @($Http2Shell.summary.affectedVersionMatches,$Http2Shell.summary.fixedVersionReferences,$Http2Shell.summary.unknown,$Http2Shell.baselineStatus)) }
+    $shown = @($Items | Select-Object -First $Limit)
+    if ($shown.Count -gt 0) {
+        Write-Host ''
+        Write-Host (Get-UiText -Key 'label.top' -Language $language -Values @($Limit))
+        $number = 0
+        foreach ($item in $shown) {
+            $number++
+            $text = Get-ResultItemText -Item $item -Language $language
+            Write-SeverityHost -Text ('  {0}. [{1}] {2}' -f $number,$text.severity,$text.title) -Severity $text.severity
+            if (-not [string]::IsNullOrEmpty($text.location)) { Write-Host ('     ' + $text.location) }
+        }
+        $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown
+        if (($rest.DANGER + $rest.WARN + $rest.CAUTION) -gt 0) {
+            Write-SeverityHost -Text (Get-UiText -Key 'label.rest' -Language $language -Values @($rest.DANGER,$rest.WARN,$rest.CAUTION)) -Severity $(if ($rest.DANGER -gt 0) { 'DANGER' } else { '' })
+        }
+    }
+    Write-Host ''
+    Write-Host (Get-UiText -Key 'label.next' -Language $language)
+    foreach ($step in $Overview.next) { Write-Host ('  - ' + $step) }
+    Write-Host ''
+    Write-Host (Get-UiText -Key 'label.reports' -Language $language)
+    Write-Host ("TXT:  {0}" -f $script:Context.reportPaths.text)
+    Write-Host ("JSON: {0}" -f $script:Context.reportPaths.json)
+}
+
 function Write-Reports {
     if ($null -eq $script:Context) {
         return
@@ -2845,7 +3379,11 @@ function Write-Reports {
     $json = $report | ConvertTo-Json -Depth 12
     Write-Utf8BomFile -FilePath $script:Context.reportPaths.json -Content $json
 
+    $resultItems = @(Get-ResultItems -PriorityFindings $priorityFindings)
+    $textLanguage = Get-DisplayLanguage
+    $textOverview = Get-ResultOverview -Language $textLanguage -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary
     $lines = New-ArrayList
+    foreach ($quickLine in @(Get-TextQuickSummaryLines -Language $textLanguage -Overview $textOverview -Items $resultItems -Summary $summary)) { Add-ListItem $lines $quickLine }
     Add-ListItem $lines "$script:ScannerName Report"
     Add-ListItem $lines "Version: $script:ScannerVersion"
     Add-ListItem $lines ("GeneratedAt: " + $script:Context.generatedAt)
@@ -3142,7 +3680,11 @@ function Write-Reports {
 
     Write-Utf8BomFile -FilePath $script:Context.reportPaths.text -Content ([string]::Join("`r`n", [string[]]$lines.ToArray()))
 
-    if (-not $Quiet) {
+    if (-not $Quiet -and -not $script:VerboseProgressEnabled) {
+        $consoleOverview = Get-ResultOverview -Language (Get-ConsoleLanguage) -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary
+        Write-StandardResult -Overview $consoleOverview -Items $resultItems -Summary $summary -Http2Shell $http2ShellAssessment
+    }
+    elseif (-not $Quiet) {
         Write-Host ("OverallResult: {0}" -f $overall)
         Write-Host ("Findings by severity: DANGER={0}; WARN={1}; CAUTION={2}; INFO={3}; OK={4}" -f $summary.danger,$summary.warn,$summary.caution,$summary.info,$summary.ok)
         Write-Host ("Finding types: Evidence={0}; VersionMatches={1}; ConfigReview={2}; Capabilities={3}; CoverageLimits={4}; Context={5}" -f $findingClasses.securityEvidence,$findingClasses.versionMatches,$findingClasses.configurationReview,$findingClasses.capabilities,$findingClasses.coverageLimitations,$findingClasses.context)
@@ -8482,7 +9024,7 @@ function Add-KnownFileIocFinding {
         $title = 'Known Keyv/ChainDrop file hash detected'
         $evidence = ("Exact SHA-256 campaign IOC matched. Notes: {0}" -f $notes)
     }
-    Add-Finding -Severity $severity -Category $category -Title $title -Path $File.FullName -Evidence $evidence -Recommendation 'Preserve evidence and verify endpoint context before deleting or modifying the file.' -RiskType 'known-ioc' -Confidence 'high' -Check $checkName -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $Ioc 'sourceId')) -RuleId ([string](Get-PropertyValue $Ioc 'ruleId'))
+    Add-Finding -Severity $severity -Category $category -Title $title -Path $File.FullName -Evidence $evidence -Recommendation 'Do not run or delete this file. Record its path and dates, and give them to your security contact; check whether it was ever started on this PC.' -RiskType 'known-ioc' -Confidence 'high' -Check $checkName -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $Ioc 'sourceId')) -RuleId ([string](Get-PropertyValue $Ioc 'ruleId'))
 }
 
 function Scan-KnownFileIocs {
@@ -8576,7 +9118,7 @@ function Scan-KnownTextIocs {
         }
         $Text=$projection.text; $match=$activeMatch
     }
-    Add-Finding -Severity 'DANGER' -Category 'KNOWN_IOC_TEXT_PATTERN' -Title 'Known IOC text pattern detected' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern ([string]$match.pattern)) -Evidence ("Known IOC {0} matched: {1}" -f $match.type, $match.value) -Recommendation 'Preserve evidence and inspect surrounding file context without executing it.' -RiskType 'known-ioc' -Confidence 'high'
+    Add-Finding -Severity 'DANGER' -Category 'KNOWN_IOC_TEXT_PATTERN' -Title 'Known IOC text pattern detected' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern ([string]$match.pattern)) -Evidence ("Known IOC {0} matched: {1}" -f $match.type, $match.value) -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.' -RiskType 'known-ioc' -Confidence 'high'
 }
 
 function Test-VerifiedSelfTestMarkerReference {
@@ -8585,7 +9127,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='829ea2eec87643fd6fa6f4f3fc858edfc7606f9254021a726c3f2e4d5c80e387';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='dc94d5a22dc1a5e9cf3dbbc21f2ff8547b57ab12954f6bada068be4860026081';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }
@@ -8834,7 +9376,7 @@ function Register-ScannerRegexTimeout {
         Register-CoverageFailure -Scope 'candidate' -Path $path -Kind $kind -FailureType 'regex-timeout' -Critical (Test-IsCriticalCandidate -Path $path -Kind $kind)
     }
     Add-Finding -Severity 'WARN' -Category 'REGEX_SCAN_TIMEOUT' -Title 'A bounded regular-expression check timed out for one file' -Path $path -Evidence ("step={0}; ruleId={1}; timeoutMs={2}; elapsedMs={3}; pattern and target text are not included." -f $StepName,$timeout.ruleId,$timeout.timeoutMs,$ElapsedMs) -Recommendation 'Review this file and ruleId. The named rule or containing step did not finish; other checks continued. Narrowing a folder alone may not fix the same file/rule timeout.' -RiskType 'limitation' -Confidence 'high' -Check 'ScannerSelf' -DetectionMethod 'metadata'
-    if (-not $Quiet) { Write-Host ("      regex timeout: step={0}; ruleId={1}; current={2}; continued with remaining checks" -f $StepName,$timeout.ruleId,(ConvertTo-RedactedPath $path)) }
+    if (-not $Quiet -and $script:VerboseProgressEnabled) { Write-Host ("      regex timeout: step={0}; ruleId={1}; current={2}; continued with remaining checks" -f $StepName,$timeout.ruleId,(ConvertTo-RedactedPath $path)) }
 }
 
 function Invoke-ScannerStep {
@@ -9363,8 +9905,12 @@ function Get-PackageIocAssessment {
     $title = 'Known compromised package version detected'
     $confidence = 'high'
     $riskType = 'known-ioc'
-    $recommendation = 'Confirm the resolved version in a lockfile or installed package metadata before concluding that the affected version is present.'
+    $recommendation = 'This exact version is installed here. Do not run programs that load it. Record when it was installed, treat credentials available on this PC as possibly exposed, and involve your security contact before replacing it with a version published as safe.'
+    if ($EvidenceKind -eq 'lockfile-exact') {
+        $recommendation = 'The lockfile pins this exact version. Do not install or build this project. Check whether the version was ever installed (presence and dates of node_modules or the virtual environment). If it was, treat credentials available on that PC as possibly exposed and involve your security contact; then pin a version published as safe.'
+    }
     if (-not $exact) {
+        $recommendation = 'Confirm the resolved version in a lockfile or installed package metadata before concluding that the affected version is present.'
         if ($severity -eq 'DANGER') { $severity = 'WARN' }
         $category = 'KNOWN_COMPROMISED_PACKAGE_REFERENCE'
         $title = 'Manifest, cache, constraint, or fallback text references a known compromised version'
@@ -9676,7 +10222,7 @@ function Scan-NpmFiles {
                             $category = 'PACKAGE_LIFECYCLE_DEV_TOOL_PERSISTENCE_PATTERN'
                             $title = 'Package lifecycle script can modify developer tool configuration'
                         }
-                        Add-Finding -Severity $severity -Category $category -Title $title -Path $File.FullName -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Review lifecycle scripts without executing package manager commands.' -Check 'LifecycleScripts'
+                        Add-Finding -Severity $severity -Category $category -Title $title -Path $File.FullName -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation $(if ($severity -eq 'DANGER') { 'Do not install this package or run its scripts. Open package.json as text and check what the named script downloads, runs or sends. If you do not expect it, check whether the package was already installed on this PC and involve your security contact.' } else { 'Review lifecycle scripts without executing package manager commands.' }) -Check 'LifecycleScripts'
                     }
                 }
             }
@@ -10461,7 +11007,7 @@ function Scan-NpmRuntimeCode {
             Add-Finding -Severity 'WARN' -Category 'PACKAGE_CODE_SECRET_EXFIL_PATTERN' -Title 'Dependency or generated code contains a credential-access and external-write compound' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.ssh|\.aws|\.kube|process\.env|NPM_TOKEN|GITHUB_TOKEN)') -Evidence ("reason={0}; signals={1}; dependencyOrGenerated=true; targeted=false; values redacted" -f $decision.reason,([string]::Join(',', [string[]]$signalNames))) -Recommendation 'Verify package or generated-artifact provenance and determine whether this code is reachable from an active entrypoint.' -RiskType 'posture' -Confidence 'medium' -Check 'LifecycleScripts' -DetectionMethod 'static-file'
         }
         else {
-            Add-Finding -Severity 'DANGER' -Category 'PACKAGE_CODE_SECRET_EXFIL_PATTERN' -Title 'Package or project code contains credential harvesting and external write pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.ssh|\.aws|\.kube|process\.env|NPM_TOKEN|GITHUB_TOKEN)') -Evidence ("reason={0}; signals={1}; values redacted" -f $decision.reason,([string]::Join(',', [string[]]$signalNames))) -Recommendation 'Inspect without executing package code or lifecycle scripts.' -RiskType 'active-exfil' -Confidence 'high' -Check 'LifecycleScripts' -DetectionMethod 'static-file'
+            Add-Finding -Severity 'DANGER' -Category 'PACKAGE_CODE_SECRET_EXFIL_PATTERN' -Title 'Package or project code contains credential harvesting and external write pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.ssh|\.aws|\.kube|process\.env|NPM_TOKEN|GITHUB_TOKEN)') -Evidence ("reason={0}; signals={1}; values redacted" -f $decision.reason,([string]::Join(',', [string[]]$signalNames))) -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.' -RiskType 'active-exfil' -Confidence 'high' -Check 'LifecycleScripts' -DetectionMethod 'static-file'
         }
         return
     }
@@ -10502,7 +11048,7 @@ function Scan-NpmRuntimeCode {
         }
         else {
             $externalExecutionConfidence = if ([string]$externalExecutionAssessment.Disposition -eq 'Ambiguous') { 'medium' } else { 'high' }
-            Add-Finding -Severity 'DANGER' -Category 'PACKAGE_CODE_EXTERNAL_EXECUTION' -Title 'Package or project code contains external fetch and execution pattern' -Path $File.FullName -Line $externalExecutionAssessment.Line -Evidence ("classification={0}; reason={1}; code contains external fetch plus execution pattern. Line content redacted." -f $externalExecutionClassification,[string]$externalExecutionAssessment.Reason) -Recommendation 'Do not execute related package code until reviewed.' -RiskType 'fetch-execute' -Confidence $externalExecutionConfidence -Check 'LifecycleScripts'
+            Add-Finding -Severity 'DANGER' -Category 'PACKAGE_CODE_EXTERNAL_EXECUTION' -Title 'Package or project code contains external fetch and execution pattern' -Path $File.FullName -Line $externalExecutionAssessment.Line -Evidence ("classification={0}; reason={1}; code contains external fetch plus execution pattern. Line content redacted." -f $externalExecutionClassification,[string]$externalExecutionAssessment.Reason) -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.' -RiskType 'fetch-execute' -Confidence $externalExecutionConfidence -Check 'LifecycleScripts'
         }
     }
 }
@@ -10721,7 +11267,7 @@ function Scan-PythonFiles {
     }
 
     if ((Test-CheckEnabled 'LifecycleScripts') -and $path.EndsWith('setup.py') -and (Test-ExternalExecutionPattern $Text)) {
-        Add-Finding -Severity 'DANGER' -Category 'PYTHON_SETUP_EXTERNAL_EXECUTION' -Title 'setup.py contains external execution pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(curl|wget|Invoke-WebRequest|https?://)') -Evidence 'setup.py contains external fetch/execution pattern. Line content redacted.' -Recommendation 'Do not execute package build/install until reviewed.'
+        Add-Finding -Severity 'DANGER' -Category 'PYTHON_SETUP_EXTERNAL_EXECUTION' -Title 'setup.py contains external execution pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(curl|wget|Invoke-WebRequest|https?://)') -Evidence 'setup.py contains external fetch/execution pattern. Line content redacted.' -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.'
     }
 }
 
@@ -10808,7 +11354,7 @@ function Scan-GitHubActionReferences {
             if ([string]$ioc.repository -ne [string]$entry.repository) { continue }
             foreach ($commit in @($ioc.compromisedCommits)) {
                 if ([string]$entry.reference -ieq [string]$commit) {
-                    Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_KNOWN_COMPROMISED_COMMIT' -Title 'GitHub Action references a known compromised commit' -Path $File.FullName -Line $entry.line -Evidence ("action={0}; match=compromised-commit" -f $entry.display) -Recommendation 'Disable the workflow and review runs, artifacts, and exposed credentials associated with this Action reference.' -RiskType 'known-ioc' -Confidence 'high' -Check 'CiCd' -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $ioc 'sourceId'))
+                    Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_KNOWN_COMPROMISED_COMMIT' -Title 'GitHub Action references a known compromised commit' -Path $File.FullName -Line $entry.line -Evidence ("action={0}; match=compromised-commit" -f $entry.display) -Recommendation 'Stop this workflow and check its run history. If it ran, decide with your security contact which credentials available to the workflow must be revoked and reissued.' -RiskType 'known-ioc' -Confidence 'high' -Check 'CiCd' -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $ioc 'sourceId'))
                     $matchedKnown = $true
                 }
             }
@@ -10901,13 +11447,13 @@ function Scan-GitHubActions {
     }
     $externalExecutionLine = if ($scannerSelfReference) { $null } else { Get-GitHubActionsExternalExecutionLine -Text $Text }
     if ($null -ne $externalExecutionLine) {
-        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_EXTERNAL_EXECUTION' -Title 'GitHub Actions workflow contains fetch-and-execute pattern' -Path $File.FullName -Line $externalExecutionLine -Evidence 'Workflow contains external fetch plus shell/execution pattern. Line content redacted.' -Recommendation 'Review workflow provenance and disable unsafe execution paths before running CI.'
+        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_EXTERNAL_EXECUTION' -Title 'GitHub Actions workflow contains fetch-and-execute pattern' -Path $File.FullName -Line $externalExecutionLine -Evidence 'Workflow contains external fetch plus shell/execution pattern. Line content redacted.' -Recommendation 'Stop this workflow and check its run history. If it ran, decide with your security contact which credentials available to the workflow must be revoked and reissued.'
     }
     if (-not $scannerSelfReference -and (Test-SecretExfilPattern $Text)) {
-        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_SECRET_EXFIL_PATTERN' -Title 'GitHub Actions workflow references secrets with external transmission pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(secrets\.|ACTIONS_ID_TOKEN_REQUEST_TOKEN|ACTIONS_RUNTIME_TOKEN|GITHUB_TOKEN)') -Evidence 'Secret/token reference appears near external transmission pattern. Secret values are not printed.' -Recommendation 'Inspect workflow changes and rotate affected credentials if compromise is plausible.'
+        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_SECRET_EXFIL_PATTERN' -Title 'GitHub Actions workflow references secrets with external transmission pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(secrets\.|ACTIONS_ID_TOKEN_REQUEST_TOKEN|ACTIONS_RUNTIME_TOKEN|GITHUB_TOKEN)') -Evidence 'Secret/token reference appears near external transmission pattern. Secret values are not printed.' -Recommendation 'Stop this workflow and check its run history. If it ran, decide with your security contact which credentials available to the workflow must be revoked and reissued.'
     }
     if (-not $scannerSelfReference -and (Test-SecretHarvestingExternalSendPattern $Text)) {
-        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_SECRET_HARVEST_EXFIL_PATTERN' -Title 'GitHub Actions workflow contains secret harvesting and external send pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.pypirc|\.netrc|\.ssh|\.aws|\.kube|process\.env|os\.environ|GITHUB_TOKEN|GH_TOKEN|TOKEN|SECRET)') -Evidence 'Workflow appears to collect credential material near an external send pattern. Values redacted.' -Recommendation 'Inspect workflow changes and rotate affected credentials if compromise is plausible.' -RiskType 'active-exfil' -Confidence 'high'
+        Add-Finding -Severity 'DANGER' -Category 'GITHUB_ACTIONS_SECRET_HARVEST_EXFIL_PATTERN' -Title 'GitHub Actions workflow contains secret harvesting and external send pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.pypirc|\.netrc|\.ssh|\.aws|\.kube|process\.env|os\.environ|GITHUB_TOKEN|GH_TOKEN|TOKEN|SECRET)') -Evidence 'Workflow appears to collect credential material near an external send pattern. Values redacted.' -Recommendation 'Stop this workflow and check its run history. If it ran, decide with your security contact which credentials available to the workflow must be revoked and reissued.' -RiskType 'active-exfil' -Confidence 'high'
     }
     $manualTriggerLine = Get-FirstMatchLine -Text $Text -Pattern 'workflow_dispatch'
     if ($null -ne $manualTriggerLine) {
@@ -11109,7 +11655,7 @@ function Scan-McpAndAgentConfigs {
     }
 
     if ($isCommandConfig -and $hasCommandText -and (Test-AiFetchExecutePattern $commandText)) {
-        Add-Finding -Severity 'DANGER' -Category 'MCP_AGENT_EXTERNAL_EXECUTION' -Title 'MCP or agent config contains external execution pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm|raw\.githubusercontent|gist\.github|pastebin|https?://)') -Evidence 'Config command contains external fetch plus execution pattern. Values redacted.' -Recommendation 'Disable this config entry until manually reviewed.' -RiskType 'fetch-execute' -Confidence 'high'
+        Add-Finding -Severity 'DANGER' -Category 'MCP_AGENT_EXTERNAL_EXECUTION' -Title 'MCP or agent config contains external execution pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm|raw\.githubusercontent|gist\.github|pastebin|https?://)') -Evidence 'Config command contains external fetch plus execution pattern. Values redacted.' -Recommendation 'Do not start the AI tool with this configuration. Open the file as text and check whether you added the command yourself; if not, keep the file and involve your security contact.' -RiskType 'fetch-execute' -Confidence 'high'
     }
     elseif ($role -eq 'executable-tooling' -and (Test-AiFetchExecutePattern $Text)) {
         $toolingProvenance = Get-AiToolingProvenance -Path $File.FullName
@@ -11419,7 +11965,7 @@ function Scan-IdeExtensionPackageJson {
                             $category = 'IDE_EXTENSION_ID_WATCHLIST'
                             $title = 'IDE extension ID appears on a confirmed campaign watchlist'
                         }
-                        Add-Finding -Severity $ioc.severity -Category $category -Title $title -Path $File.FullName -Evidence ("extension={0}; version={1}; matchType={2}" -f $id, $version, ([string]$ioc.matchType)) -Recommendation 'Verify the registry source, publisher, installed version, and file hashes before continuing IDE use.' -RiskType 'known-ioc' -Confidence $confidence -Check 'IdeExtensions' -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $ioc 'sourceId'))
+                        Add-Finding -Severity $ioc.severity -Category $category -Title $title -Path $File.FullName -Evidence ("extension={0}; version={1}; matchType={2}" -f $id, $version, ([string]$ioc.matchType)) -Recommendation $(if ([string]$ioc.severity -eq 'DANGER') { 'Before using the editor again, check the publisher and version of this extension. If you do not recognize it, keep it for evidence and involve your security contact before uninstalling.' } else { 'Verify the registry source, publisher, installed version, and file hashes before continuing IDE use.' }) -RiskType 'known-ioc' -Confidence $confidence -Check 'IdeExtensions' -DetectionMethod 'metadata' -SourceId ([string](Get-PropertyValue $ioc 'sourceId'))
                     }
                 }
             }
@@ -11431,10 +11977,10 @@ function Scan-IdeExtensionPackageJson {
                 if ($prop.Name -match '(preinstall|install|postinstall|prepare)') {
                     $scriptText = [string]$prop.Value
                     if (Test-SecretHarvestingExternalSendPattern $scriptText) {
-                        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_SECRET_EXFIL_PATTERN' -Title 'IDE extension lifecycle script contains secret harvesting and external send pattern' -Path $File.FullName -Evidence ("Extension script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Preserve evidence and review extension provenance before continuing IDE use.' -RiskType 'active-exfil' -Confidence 'high'
+                        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_SECRET_EXFIL_PATTERN' -Title 'IDE extension lifecycle script contains secret harvesting and external send pattern' -Path $File.FullName -Evidence ("Extension script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Before using the editor again, check the publisher and version of this extension. If you do not recognize it, keep it for evidence and involve your security contact before uninstalling.' -RiskType 'active-exfil' -Confidence 'high'
                     }
                     elseif (Test-ExternalExecutionPattern $scriptText) {
-                        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_LIFECYCLE_EXTERNAL_EXECUTION' -Title 'IDE extension lifecycle script contains external execution pattern' -Path $File.FullName -Evidence ("Extension script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Preserve evidence and review extension provenance before continuing IDE use.' -RiskType 'fetch-execute' -Confidence 'high'
+                        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_LIFECYCLE_EXTERNAL_EXECUTION' -Title 'IDE extension lifecycle script contains external execution pattern' -Path $File.FullName -Evidence ("Extension script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Before using the editor again, check the publisher and version of this extension. If you do not recognize it, keep it for evidence and involve your security contact before uninstalling.' -RiskType 'fetch-execute' -Confidence 'high'
                     }
                     else {
                         Add-Finding -Severity 'WARN' -Category 'IDE_EXTENSION_LIFECYCLE_SCRIPT' -Title 'IDE extension package has lifecycle script' -Path $File.FullName -Evidence ("Extension script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Review extension package metadata before running package manager commands.'
@@ -11481,7 +12027,7 @@ function Scan-IdeExtensionExecutableText {
     }
 
     if (Test-SecretHarvestingExternalSendPattern $Text) {
-        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_SECRET_EXFIL_PATTERN' -Title 'IDE extension code contains secret harvesting and external send pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.pypirc|\.netrc|\.ssh|\.aws|\.kube|process\.env|os\.environ|GITHUB_TOKEN|GH_TOKEN|TOKEN|SECRET)') -Evidence 'Extension code appears to collect credential material near an external send pattern. Values redacted.' -Recommendation 'Preserve evidence and review extension provenance before continuing IDE use.' -RiskType 'active-exfil' -Confidence 'high'
+        Add-Finding -Severity 'DANGER' -Category 'IDE_EXTENSION_SECRET_EXFIL_PATTERN' -Title 'IDE extension code contains secret harvesting and external send pattern' -Path $File.FullName -Line (Get-FirstMatchLine -Text $Text -Pattern '(\.npmrc|\.pypirc|\.netrc|\.ssh|\.aws|\.kube|process\.env|os\.environ|GITHUB_TOKEN|GH_TOKEN|TOKEN|SECRET)') -Evidence 'Extension code appears to collect credential material near an external send pattern. Values redacted.' -Recommendation 'Before using the editor again, check the publisher and version of this extension. If you do not recognize it, keep it for evidence and involve your security contact before uninstalling.' -RiskType 'active-exfil' -Confidence 'high'
     }
     elseif (Test-ExternalExecutionPattern $Text) {
         $severity = if ($isJetBrains) { 'WARN' } else { 'DANGER' }
@@ -11586,6 +12132,7 @@ function Scan-FileContent {
     if ($null -eq $File) {
         return
     }
+    Write-StandardFileKind -FilePath $File.FullName
     Write-ScanHeartbeat -Stage 'scanning' -Path $File.FullName
     if (Test-IsVerifiedScannerArtifactSamplePath $File.FullName) {
         Add-ScanStat -Name 'filesSkipped'
@@ -11769,7 +12316,10 @@ function Scan-Project {
     $script:SkipOwnSyntheticSamples = -not $isExplicitOwnSyntheticSampleRoot
     $script:SkipOwnReportArtifacts = -not $isExplicitOwnReportArtifactRoot
 
-    if (-not $Quiet) { Write-Host ("      Project root: {0}" -f (ConvertTo-RedactedPath $resolved)) }
+    if (-not $Quiet) {
+        if ($script:VerboseProgressEnabled) { Write-Host ("      Project root: {0}" -f (ConvertTo-RedactedPath $resolved)) }
+        else { Write-Host (Get-UiText -Key 'place' -Language (Get-ConsoleLanguage) -Values @((ConvertTo-RedactedPath $resolved))) }
+    }
     try {
         if (Test-CheckEnabled 'NodeRuntime') { $script:Context.nodeRuntimeProjectScanPerformed = $true }
         $projectRoots = @()
@@ -11810,7 +12360,7 @@ function Scan-Project {
             if ($null -eq $file) { continue }
             Scan-File -File $file
         }
-        Write-ScanHeartbeat -Stage 'root-complete' -Path $resolved -Force
+        if ($script:VerboseProgressEnabled) { Write-ScanHeartbeat -Stage 'root-complete' -Path $resolved -Force }
     }
     finally {
         $script:SkipOwnSyntheticSamples = $oldSkipOwnSyntheticSamples
@@ -11946,10 +12496,10 @@ function Scan-NpmGlobalPackageJsonStatic {
                 if ($prop.Name -match '^(preinstall|install|postinstall|prepare|prepublish|prepack|postpack)$') {
                     $scriptText = [string]$prop.Value
                     if (Test-SecretHarvestingExternalSendPattern $scriptText) {
-                        Add-Finding -Severity 'DANGER' -Category 'NPM_GLOBAL_LIFECYCLE_SECRET_EXFIL_PATTERN' -Title 'npm global package lifecycle script contains secret harvesting and external send pattern' -Path $PackageJsonPath -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Inspect without running npm or package scripts.' -RiskType 'active-exfil' -Confidence 'high' -Check 'NpmGlobal' -DetectionMethod 'static-file'
+                        Add-Finding -Severity 'DANGER' -Category 'NPM_GLOBAL_LIFECYCLE_SECRET_EXFIL_PATTERN' -Title 'npm global package lifecycle script contains secret harvesting and external send pattern' -Path $PackageJsonPath -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.' -RiskType 'active-exfil' -Confidence 'high' -Check 'NpmGlobal' -DetectionMethod 'static-file'
                     }
                     elseif (Test-ExternalExecutionPattern $scriptText) {
-                        Add-Finding -Severity 'DANGER' -Category 'NPM_GLOBAL_LIFECYCLE_EXTERNAL_EXECUTION' -Title 'npm global package lifecycle script contains external execution pattern' -Path $PackageJsonPath -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Inspect without running npm or package scripts.' -RiskType 'fetch-execute' -Confidence 'high' -Check 'NpmGlobal' -DetectionMethod 'static-file'
+                        Add-Finding -Severity 'DANGER' -Category 'NPM_GLOBAL_LIFECYCLE_EXTERNAL_EXECUTION' -Title 'npm global package lifecycle script contains external execution pattern' -Path $PackageJsonPath -Evidence ("Lifecycle script name: {0}. Script value redacted." -f $prop.Name) -Recommendation 'Do not run this code or the command that calls it. Open the file as text and check whether you expect it to download and execute, or to send data, elsewhere. If you do not, keep the file and involve your security contact.' -RiskType 'fetch-execute' -Confidence 'high' -Check 'NpmGlobal' -DetectionMethod 'static-file'
                     }
                 }
             }

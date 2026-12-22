@@ -9,6 +9,9 @@ param()
 # synthetic folders are scanned.
 
 $ErrorActionPreference = 'Stop'
+# These assertions read English output; Japanese Windows would otherwise show Japanese.
+$savedDisplayLanguage=$env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG='en'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $cmd = if ($env:SystemRoot) { Join-Path $env:SystemRoot 'System32\cmd.exe' } else { $null }
 if ([string]::IsNullOrEmpty($cmd) -or -not (Test-Path -LiteralPath $cmd -PathType Leaf)) {
@@ -98,6 +101,9 @@ function Invoke-LauncherSession {
     $cursor = 0
     $missingPrompt = $null
     $timedOut = $false
+    $readTask = $null
+    $stepsDone = 0
+    $children = @()
     try {
         [void]$process.Start()
         $errorTask = $process.StandardError.ReadToEndAsync()
@@ -113,6 +119,18 @@ function Invoke-LauncherSession {
             }
             if ($null -ne $missingPrompt) { break }
             if ($null -ne $step[1]) { Send-LauncherLine -Process $process -Line ([string]$step[1]) }
+            $stepsDone++
+        }
+        # A prompt that never came leaves one read pending. Record which process
+        # was running, then stop this session so that read and its output end.
+        if ($null -ne $missingPrompt -and -not $process.HasExited) {
+            $children = @(Get-LauncherChildren -ParentId $process.Id)
+            $timedOut = $true
+            foreach ($child in $children) { try { Stop-Process -Id $child.ProcessId -Force -ErrorAction Stop } catch { } }
+            try { $process.Kill() } catch { }
+        }
+        if ($null -ne $missingPrompt -and $null -ne $readTask) {
+            try { if ($readTask.Wait(10000) -and $readTask.Result -eq 1) { [void]$text.Append($buffer[0]) } } catch { }
         }
         $pausedAfterSteps = $false
         if ($ExpectPauseAfterSteps -and $null -eq $missingPrompt) {
@@ -121,7 +139,8 @@ function Invoke-LauncherSession {
             if (-not $process.HasExited) { Send-LauncherLine -Process $process -Line '' }
         }
         try { $process.StandardInput.BaseStream.Close() } catch { }
-        $outputTask = $process.StandardOutput.ReadToEndAsync()
+        $outputTask = $null
+        if ($null -eq $readTask -or $readTask.IsCompleted) { $outputTask = $process.StandardOutput.ReadToEndAsync() }
         $waitSeconds = $TimeoutSeconds
         if ($null -ne $missingPrompt) { $waitSeconds = 10 }
         if (-not $process.WaitForExit($waitSeconds * 1000)) {
@@ -129,12 +148,13 @@ function Invoke-LauncherSession {
             try { $process.Kill() } catch { }
         }
         $process.WaitForExit()
-        [void]$outputTask.Wait(30000)
+        if ($null -ne $outputTask) { [void]$outputTask.Wait(30000) }
         [void]$errorTask.Wait(30000)
-        if ($outputTask.IsCompleted) { [void]$text.Append($outputTask.Result) }
+        if ($null -ne $outputTask -and $outputTask.IsCompleted) { [void]$text.Append($outputTask.Result) }
         $errorText = if ($errorTask.IsCompleted) { [string]$errorTask.Result } else { '' }
         if ($null -ne $missingPrompt -and -not $NoThrowOnMissingPrompt) {
-            throw ('Launcher did not print "' + $missingPrompt + '". Output: ' + $text.ToString() + ' Standard error: ' + $errorText)
+            $childText = [string]::Join(' | ', [string[]]@($children | ForEach-Object { [string]$_.CommandLine }))
+            throw ('Launcher did not print "' + $missingPrompt + '" (steps done: ' + $stepsDone + ' of ' + $Steps.Count + '; language: ' + $env:DEV_SUPPLYCHAIN_CHECKER_LANG + '; stopped: ' + $timedOut + '; child processes: ' + $childText + '). Output: ' + $text.ToString() + ' Standard error: ' + $errorText)
         }
         return [pscustomobject]@{
             ExitCode = $process.ExitCode
@@ -149,6 +169,13 @@ function Invoke-LauncherSession {
         if (-not $process.HasExited) { try { $process.Kill() } catch { } }
         try { $process.Dispose() } catch { }
     }
+}
+
+# Child processes of one launcher started by this test, for the failure message.
+function Get-LauncherChildren {
+    param([int]$ParentId)
+    try { return @(Get-CimInstance -ClassName Win32_Process -Filter ('ParentProcessId=' + $ParentId) -ErrorAction Stop | Select-Object ProcessId, Name, CommandLine) }
+    catch { return @() }
 }
 
 # Writes one input line as a single ASCII write on the raw pipe. The
@@ -207,7 +234,7 @@ foreach ($lineEnding in @('CRLF')) {
         @('Path to scan:', '')
     )
     Assert-Usability -Condition ($missing.ExitCode -eq 0 -and $missing.Output -match 'Cancelled\.') -Message ($label + ': missing path was not re-prompted and cancelled. Output: ' + $missing.Output)
-    Assert-Usability -Condition ($missing.Output -notmatch 'Phase 1/') -Message ($label + ': a scan started for a missing path.')
+    Assert-Usability -Condition ($missing.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': a scan started for a missing path.')
 
     # An unsupported traversal choice is asked again instead of closing.
     $traversal = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
@@ -254,9 +281,43 @@ foreach ($lineEnding in @('CRLF')) {
         $exitSession = Invoke-LauncherSession -Distribution $dist -Arguments '' -WorkingDirectory $dist -Steps @(
             ,@('Select mode:', $exitChoice)
         )
-        Assert-Usability -Condition ($exitSession.ExitCode -eq 0 -and $exitSession.Output -notmatch 'Phase 1/') -Message ($label + ': menu choice ' + $exitChoice + ' did not exit cleanly.')
+        Assert-Usability -Condition ($exitSession.ExitCode -eq 0 -and $exitSession.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': menu choice ' + $exitChoice + ' did not exit cleanly.')
     }
 }
+
+# --detail selects the technical display, in either order with --no-pause.
+foreach ($flags in @('--no-pause --detail', '--detail --no-pause')) {
+    $detail = Invoke-LauncherSession -Distribution $dist -Arguments ('path "' + $target + '" ' + $flags) -WorkingDirectory $dist
+    Assert-ScannedTarget -Session $detail -Label ($label + ' ' + $flags)
+    Assert-Usability -Condition ($detail.Output -match 'Phase 1/' -and $detail.Output -match '(?m)^OverallResult:') -Message ($label + ' ' + $flags + ': the technical display was not selected. Output: ' + $detail.Output)
+}
+$badFlag = Invoke-LauncherSession -Distribution $dist -Arguments ('path "' + $target + '" --no-pause --detail unexpected') -WorkingDirectory $dist
+Assert-Usability -Condition ($badFlag.ExitCode -eq 4 -and $badFlag.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': an extra fifth argument was accepted.')
+
+# Japanese prompts come from the scanner. The console code page of the test host
+# may not hold Japanese, so the steps wait only for ASCII parts of the text.
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'ja'
+try {
+    $japanese = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
+        @('Ctrl+C', $null),
+        @('> ', '2'),
+        @('> ', $target),
+        @('[1]:', $null),
+        @('> ', '')
+    )
+    $japaneseCancel = Invoke-LauncherSession -Distribution $dist -Arguments '--no-pause' -WorkingDirectory $dist -Steps @(
+        @('Ctrl+C', $null),
+        @('> ', '2'),
+        @('> ', (Join-Path $target 'missing-folder')),
+        @('missing-folder', $null),
+        @('> ', '')
+    )
+}
+finally { $env:DEV_SUPPLYCHAIN_CHECKER_LANG = 'en' }
+Assert-Usability -Condition (-not $japanese.TimedOut -and $japanese.ExitCode -in @(0, 1, 2)) -Message ($label + ': the Japanese menu did not complete a scan. Output: ' + $japanese.Output + ' Standard error: ' + $japanese.ErrorText)
+Assert-Usability -Condition ($japanese.Output -match '(?m)^TXT:\s+\S' -and $japanese.Output.Contains($targetLeaf) -and $japanese.Output -notmatch 'Select mode:|Path to scan:') -Message ($label + ': the Japanese menu showed English prompts or did not scan the target. Output: ' + $japanese.Output)
+
+Assert-Usability -Condition (-not $japaneseCancel.TimedOut -and $japaneseCancel.ExitCode -eq 0 -and $japaneseCancel.Output -notmatch 'Phase 1/|\[1/') -Message ($label + ': the Japanese prompt did not ask again for a missing path and cancel. Output: ' + $japaneseCancel.Output)
 
 # Diagnostic only: record whether cmd.exe finds the labels of an LF-only copy.
 # The release archive no longer ships one; this keeps the evidence in the log.
@@ -270,3 +331,4 @@ Write-Host ('LF launcher diagnostic (not asserted): reachedPathPrompt={0}; label
 if (-not [string]::IsNullOrWhiteSpace($lfSession.ErrorText)) { Write-Host ('LF launcher diagnostic standard error: ' + $lfSession.ErrorText.Trim()) }
 
 Write-Host ('Launcher usability regressions passed: {0} assertions. Artifacts: {1}' -f $script:assertions, $artifactRoot)
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG=$savedDisplayLanguage

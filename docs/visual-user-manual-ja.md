@@ -69,8 +69,11 @@ flowchart TD
 7. Major PC locations scan
 8. Custom checks for current folder
 9. Comprehensive bounded scan (target + major locations + profile + endpoint)
-10. Exit
+11. Special audit: HTTP2Shell / CVE-2026-111497
+0. Exit
 ```
+
+Windowsの表示言語が日本語の場合は、同じ番号のメニューが日本語で出ます。
 
 初心者向けの選び方:
 
@@ -94,7 +97,7 @@ flowchart TD
 
 1. 調べたいプロジェクトフォルダをエクスプローラーで開きます。
 2. このツールの `run-checker.bat` を起動します。
-3. メニューで `2` を選び、調べたいプロジェクトのフルパスと `1. Recommended traversal` を入力します。
+3. メニューで `2` を選び、調べたいプロジェクトのフルパスと `1`（おすすめの検査）を入力します。
 4. スキャンが終わるまで待ちます。
 5. `reports` フォルダに作成された `.txt` レポートを開きます。
 6. まず `Execution` と `Completion`、次に `[SUMMARY]` と `[PRIORITY FINDINGS]` を確認します。

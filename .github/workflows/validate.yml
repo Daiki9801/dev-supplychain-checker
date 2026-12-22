@@ -120,6 +120,11 @@ jobs:
         run: |
           .\tests\Test-LauncherUsability.ps1
 
+      - name: Check standard and detailed display regressions
+        shell: powershell
+        run: |
+          .\tests\Test-StandardDisplay.ps1
+
       - name: Check HTTP2Shell offline audit regressions
         shell: powershell
         run: |
@@ -983,7 +988,7 @@ jobs:
           $approvedHashOffset = $tempScannerText.LastIndexOf($approvedHash, [System.StringComparison]::Ordinal)
           if ($approvedHashOffset -lt 0) { throw 'Approved campaign hash test anchor was not found.' }
           $tempScannerText = $tempScannerText.Remove($approvedHashOffset, $approvedHash.Length).Insert($approvedHashOffset, $candidateHash)
-          [System.IO.File]::WriteAllText($tempScannerPath, $tempScannerText, (New-Object System.Text.UTF8Encoding($false)))
+          [System.IO.File]::WriteAllText($tempScannerPath, $tempScannerText, (New-Object System.Text.UTF8Encoding($true)))
           $campaign = Get-Content -LiteralPath '.\iocs\campaign-keyv-chaindrop-20260806.json' -Raw | ConvertFrom-Json
           $campaign.files[0].sha256 = $candidateHash
           $campaign.files[0].notes = 'CI-generated harmless synthetic hash fixture'
@@ -1455,7 +1460,7 @@ jobs:
           $compactOutput = @(& powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass `
             -File .\Scan-DevSupplyChain.ps1 -Path .\tests\samples\clean-js -Checks Recommended `
             -TextOut $compactText -JsonOut $compactJson -NoColor 2>&1)
-          if (@($compactOutput | Where-Object { [string]$_ -match 'progress:.*current=' }).Count -ne 0) {
+          if (@($compactOutput | Where-Object { [string]$_ -match 'progress:|Phase \d+/' }).Count -ne 0) {
             throw 'Compact progress unexpectedly disclosed per-file current paths.'
           }
           $verboseText = Join-Path $reportRoot 'verbose.txt'

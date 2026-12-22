@@ -10,6 +10,17 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 - Adds `AI_AGENT_AUTORUN_HOOK` for Claude Code (`.claude/settings.json`, `.claude/settings.local.json`) and Gemini CLI (`.gemini/settings.json`) hooks, and `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT` for VS Code `folderOpen` tasks, that run a script inside the scanned folder. The referenced script is read statically, never executed, and its text is not copied to reports. Plain local scripts are CAUTION; scripts under `.github/` outside `workflows/` or other hidden folders, scripts over 1 MB, and scripts registered for both agents are WARN; fetch-and-execute, credential-send or known artifact hashes are DANGER. Evidence reports the agent, events and activation. A script already reported by the ChainDrop SessionStart or folderOpen check is not reported twice; launchers that check does not resolve stay covered. Adds the synthetic `tests/Test-AgentAutorunHooks.ps1` (17 scans) to CI and the pre-push procedure.
 
+- Adds a standard display for general readers. During a scan it prints one line per folder and per kind of file, and a still-checking line only after three quiet minutes. Afterwards it shows a one-line result, the five items to review first, what to do next, and the report paths. An unfinished scan is never described as clean. DANGER is red and WARN is yellow; the existing `-NoColor` switch, previously unused, now turns colors off.
+- Shows the BAT menu, the standard display and the TXT quick summary in Japanese when the Windows display language is Japanese. `DEV_SUPPLYCHAIN_CHECKER_LANG=en` or `ja` overrides the language. JSON, the detailed display and the rest of the TXT report stay English.
+- Adds a quick summary at the top of the TXT report: the result, next steps, and up to 20 DANGER and WARN items with their action. The existing report lines follow unchanged.
+- Adds `--detail` to `run-checker.bat`, in any order with `--no-pause`, for the previous English technical display. It is the same as `-VerboseProgress`.
+
+### Changed
+
+- The console output of earlier versions (`Phase n/m`, `OverallResult:`, `Finding types:`, `progress:`) now appears only with `--detail` or `-VerboseProgress`. Automation should read the JSON report and the exit code, which keep their fields and meaning.
+- Rewrites the `recommendation` text of the main DANGER types so that it says what to do next. Severities, categories, exit codes and scan scope are unchanged.
+- Saves `Scan-DevSupplyChain.ps1` as UTF-8 with a BOM, which Windows PowerShell 5.1 needs to read Japanese text. Keep the BOM when copying the file through a script.
+
 ### Fixed
 
 - Reads editor and agent settings written as JSON with comments: `.vscode/tasks.json`, `.devcontainer/devcontainer.json`, Claude and Gemini settings, and JSON/JSONC MCP command configs such as `.vscode/mcp.json`. They are parsed strictly first; only on failure are comments and trailing commas outside strings removed and the text parsed again, counted in `scanStats.jsonCommentFallbackParses`. Windows PowerShell 5.1 rejects comments and trailing commas in strict parsing (confirmed in CI with 5.1.26100), so such files previously lost folderOpen, hook, MCP command and container Node checks and could mark the scan incomplete. Files that remain invalid keep their parse-failure handling; package metadata, lockfiles and IOC data stay strict. Adds `tests/Test-JsoncSettings.ps1`, which also logs whether the running PowerShell rejects comments, to CI and the pre-push procedure.
@@ -23,6 +34,7 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 ### Documentation
 
+- Describes the new displays, `--detail` and the display language in both user manuals, and adds a short What To Do After DANGER chapter to the English manual. Corrects two stale README statements: the HTTP2Shell review cycle and the exit menu number.
 - Updates both user manuals from 0.1.27 to 0.1.29 and documents the v0.1.28 HTTP2Shell menu `11`, which they had not described. Corrects the IOC expiry wording: data checked on 2026-12-16 is current through 2027-01-14 and stale from 2027-01-15.
 - Adds a notice near the top of `README.md`, and a note in `SECURITY.md` and its Japanese companion, that `tests/samples` intentionally holds synthetic fixtures expected to be flagged. They are not real malware, contain no usable credentials, and are omitted from release ZIPs.
 
