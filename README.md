@@ -289,7 +289,7 @@ This repository includes GitHub publication support files:
 - `.github/CODEOWNERS`: active ownership rules for `@Daiki9801`; forks must replace the owner before enabling Code Owner review.
 - `.github/ISSUE_TEMPLATE/`: public bug-report guidance that explicitly rejects secrets and host forensic data.
 - `.github/pull_request_template.md`: safety and synthetic-validation checklist for contributions.
-- `.gitattributes`: excludes the default `reports/` output, local reference files, temporary secrets, and synthetic fixture bodies from generated source archives; custom report directories must remain untracked.
+- `.gitattributes`: excludes the default `reports/` output, local reference files, temporary secrets, and synthetic fixture bodies from generated source archives, and gives `*.bat` CRLF line endings in checkouts and archives because `cmd.exe` can miss labels in LF-only batch files; custom report directories must remain untracked.
 - `SECURITY.md`: vulnerability reporting scope and safety expectations.
 - `CONTRIBUTING.md`: contribution and validation rules.
 - `CHANGELOG.md`: user-visible scanner changes beginning with v0.1.15.

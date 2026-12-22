@@ -364,7 +364,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 2. CHANGELOG の `[Unreleased]` を `[0.1.29] - YYYY-MM-DD` にし、Added・Changed などの見出しに分ける（0.1.28 と同じ形）。
 3. `iocs/README.md`、利用者向けマニュアル（日本語・英語）、[Push前のPCテスト手順](pre-push-test-procedure-ja.md)の数値と日付を確かめる。図解マニュアルは v0.1.27 を説明しており、それより古い画像には「過去の版」の表示がある（README の記述）。
 4. 利用者の PC の Windows PowerShell 5.1 で、Push前のPCテスト手順の §2〜§4 と §7〜§9 を流す。実機を読む §6 は、承認がない限り行わない。
-5. §2.5 の流れで PR を作ってマージする。v0.1.28 は、タグ `v0.1.28`（`aa90711`）の GitHub リリースとして 2026-11-16 に公開され、配布 ZIP と `SHA256SUMS.txt` が添付されている（事実）。v0.1.29 も同じ形で公開する。ZIP は対象コミットから `git -c core.autocrlf=false -c core.eol=lf archive --format=zip` で作り、中身をコミットと照合してから添付する。
+5. §2.5 の流れで PR を作ってマージする。v0.1.28 は、タグ `v0.1.28`（`aa90711`）の GitHub リリースとして 2026-11-16 に公開され、配布 ZIP と `SHA256SUMS.txt` が添付されている（事実）。v0.1.29 も同じ形で公開する。ZIP は対象コミットから `git -c core.autocrlf=false -c core.eol=lf archive --format=zip` で作り、中身をコミットと照合してから添付する。`.gitattributes` の `*.bat text eol=crlf` により、ZIP 内の `run-checker.bat` だけは CRLF になる（コミット内は LF）。照合では、BAT は改行をそろえて一致すること、かつ CRLF であることを確かめる。cmd.exe は LF 改行の BAT でラベルを見つけ損なうことがあるためである。この規則がない間、この作り方の ZIP では BAT が LF のままだった（v0.1.28 の公開 ZIP は同じ方法で作り直しても一致せず、BAT の改行は未確認）。
 
 - **承認：** コミット・push・PR・マージ。タグやリリースを作る場合はその操作も。
 

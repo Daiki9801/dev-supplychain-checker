@@ -3,8 +3,10 @@ param()
 
 # Interactive launcher usability regressions. Each case drives run-checker.bat
 # through cmd.exe against a synthetic distribution copy under reports/. The copy
-# is tested with both LF line endings (the release ZIP) and CRLF line endings
-# (a Windows checkout). Only repository-local synthetic folders are scanned.
+# uses CRLF line endings, which .gitattributes gives every checkout and release
+# archive; cmd.exe can fail to find goto/call labels in LF-only batch files, so
+# an LF copy is only run once as a logged diagnostic. Only repository-local
+# synthetic folders are scanned.
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -60,15 +62,20 @@ function New-Distribution {
     return $dist
 }
 
-# Starts the launcher, answers each prompt in order, and returns the output and
-# exit code. A step is @(textToWaitFor, inputLine); inputLine $null only waits.
+# Starts the launcher, answers each prompt in order, and returns the output,
+# standard error and exit code. A step is @(textToWaitFor, inputLine); inputLine
+# $null only waits. A run that has not ended TimeoutSeconds after the last step
+# is stopped and returned with TimedOut set.
 function Invoke-LauncherSession {
     param(
         [string]$Distribution,
         [string]$Arguments,
         [string]$WorkingDirectory,
         [object[]]$Steps = @(),
-        [switch]$ExpectPauseAfterSteps
+        [switch]$ExpectPauseAfterSteps,
+        [int]$TimeoutSeconds = 600,
+        [int]$PromptTimeoutSeconds = 120,
+        [switch]$NoThrowOnMissingPrompt
     )
     # A one-step list must be written as @(,@(...)); PowerShell otherwise
     # flattens it into two strings. Reject that shape instead of sending input.
@@ -89,6 +96,8 @@ function Invoke-LauncherSession {
     $process.StartInfo = $info
     $text = New-Object Text.StringBuilder
     $cursor = 0
+    $missingPrompt = $null
+    $timedOut = $false
     try {
         [void]$process.Start()
         $errorTask = $process.StandardError.ReadToEndAsync()
@@ -99,18 +108,17 @@ function Invoke-LauncherSession {
                 if ($found -ge 0) { $cursor = $found + $waitFor.Length; break }
                 $buffer = New-Object char[] 1
                 $readTask = $process.StandardOutput.ReadAsync($buffer, 0, 1)
-                if (-not $readTask.Wait(120000) -or $readTask.Result -ne 1) {
-                    throw ('Launcher did not print "' + $waitFor + '". Output so far: ' + $text.ToString())
-                }
+                if (-not $readTask.Wait($PromptTimeoutSeconds * 1000) -or $readTask.Result -ne 1) { $missingPrompt = $waitFor; break }
                 [void]$text.Append($buffer[0])
             }
+            if ($null -ne $missingPrompt) { break }
             if ($null -ne $step[1]) {
                 $process.StandardInput.WriteLine([string]$step[1])
                 $process.StandardInput.Flush()
             }
         }
         $pausedAfterSteps = $false
-        if ($ExpectPauseAfterSteps) {
+        if ($ExpectPauseAfterSteps -and $null -eq $missingPrompt) {
             Start-Sleep -Seconds 3
             $pausedAfterSteps = -not $process.HasExited
             if (-not $process.HasExited) {
@@ -118,14 +126,29 @@ function Invoke-LauncherSession {
                 $process.StandardInput.Flush()
             }
         }
-        $process.StandardInput.Close()
-        [void]$text.Append($process.StandardOutput.ReadToEnd())
-        if (-not $process.WaitForExit(600000)) { throw 'Launcher did not exit.' }
+        try { $process.StandardInput.Close() } catch { }
+        $outputTask = $process.StandardOutput.ReadToEndAsync()
+        $waitSeconds = $TimeoutSeconds
+        if ($null -ne $missingPrompt) { $waitSeconds = 10 }
+        if (-not $process.WaitForExit($waitSeconds * 1000)) {
+            $timedOut = $true
+            try { $process.Kill() } catch { }
+        }
         $process.WaitForExit()
+        [void]$outputTask.Wait(30000)
+        [void]$errorTask.Wait(30000)
+        if ($outputTask.IsCompleted) { [void]$text.Append($outputTask.Result) }
+        $errorText = if ($errorTask.IsCompleted) { [string]$errorTask.Result } else { '' }
+        if ($null -ne $missingPrompt -and -not $NoThrowOnMissingPrompt) {
+            throw ('Launcher did not print "' + $missingPrompt + '". Output: ' + $text.ToString() + ' Standard error: ' + $errorText)
+        }
         return [pscustomobject]@{
             ExitCode = $process.ExitCode
-            Output = $text.ToString() + [string]$errorTask.Result
+            Output = $text.ToString()
+            ErrorText = $errorText
             PausedAfterSteps = $pausedAfterSteps
+            MissingPrompt = $missingPrompt
+            TimedOut = $timedOut
         }
     }
     finally {
@@ -143,14 +166,15 @@ function Get-ProjectRootLine {
 
 function Assert-ScannedTarget {
     param([object]$Session, [string]$Label)
-    Assert-Usability -Condition ($Session.ExitCode -in @(0, 1, 2)) -Message ($Label + ': scan exit code was ' + $Session.ExitCode + '. Output: ' + $Session.Output)
+    Assert-Usability -Condition (-not $Session.TimedOut) -Message ($Label + ': the launcher did not finish. Output: ' + $Session.Output + ' Standard error: ' + $Session.ErrorText)
+    Assert-Usability -Condition ($Session.ExitCode -in @(0, 1, 2)) -Message ($Label + ': scan exit code was ' + $Session.ExitCode + '. Output: ' + $Session.Output + ' Standard error: ' + $Session.ErrorText)
     $rootLine = Get-ProjectRootLine $Session.Output
     Assert-Usability -Condition ($rootLine.EndsWith($targetLeaf, [StringComparison]::Ordinal)) -Message ($Label + ': the scanner did not receive the target folder. Project root line: ' + $rootLine)
     Assert-Usability -Condition ($rootLine.IndexOf([char]34) -lt 0) -Message ($Label + ': a quote character reached the scanner path.')
     Assert-Usability -Condition ([bool]($Session.Output -match '(?m)^TXT:\s+\S')) -Message ($Label + ': no report path was printed.')
 }
 
-foreach ($lineEnding in @('LF', 'CRLF')) {
+foreach ($lineEnding in @('CRLF')) {
     $dist = New-Distribution -Name ('dist-' + $lineEnding.ToLowerInvariant()) -LineEnding $lineEnding
     $label = 'launcher ' + $lineEnding
 
@@ -220,5 +244,16 @@ foreach ($lineEnding in @('LF', 'CRLF')) {
         Assert-Usability -Condition ($exitSession.ExitCode -eq 0 -and $exitSession.Output -notmatch 'Phase 1/') -Message ($label + ': menu choice ' + $exitChoice + ' did not exit cleanly.')
     }
 }
+
+# Diagnostic only: record whether cmd.exe finds the labels of an LF-only copy.
+# The release archive no longer ships one; this keeps the evidence in the log.
+$lfDist = New-Distribution -Name 'dist-lf-diagnostic' -LineEnding 'LF'
+$lfSession = Invoke-LauncherSession -Distribution $lfDist -Arguments '--no-pause' -WorkingDirectory $lfDist -Steps @(
+    @('Select mode:', '2'),
+    @('Path to scan:', '')
+) -TimeoutSeconds 20 -PromptTimeoutSeconds 20 -NoThrowOnMissingPrompt
+$labelMissing = [bool]($lfSession.ErrorText -match '(?i)batch label') -or [bool]($lfSession.Output -match '(?i)batch label')
+Write-Host ('LF launcher diagnostic (not asserted): reachedPathPrompt={0}; labelNotFoundMessage={1}; timedOut={2}; exitCode={3}' -f ($null -eq $lfSession.MissingPrompt), $labelMissing, $lfSession.TimedOut, $lfSession.ExitCode)
+if (-not [string]::IsNullOrWhiteSpace($lfSession.ErrorText)) { Write-Host ('LF launcher diagnostic standard error: ' + $lfSession.ErrorText.Trim()) }
 
 Write-Host ('Launcher usability regressions passed: {0} assertions. Artifacts: {1}' -f $script:assertions, $artifactRoot)
