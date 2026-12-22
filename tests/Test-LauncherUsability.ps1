@@ -101,6 +101,9 @@ function Invoke-LauncherSession {
     $cursor = 0
     $missingPrompt = $null
     $timedOut = $false
+    $readTask = $null
+    $stepsDone = 0
+    $children = @()
     try {
         [void]$process.Start()
         $errorTask = $process.StandardError.ReadToEndAsync()
@@ -116,6 +119,18 @@ function Invoke-LauncherSession {
             }
             if ($null -ne $missingPrompt) { break }
             if ($null -ne $step[1]) { Send-LauncherLine -Process $process -Line ([string]$step[1]) }
+            $stepsDone++
+        }
+        # A prompt that never came leaves one read pending. Record which process
+        # was running, then stop this session so that read and its output end.
+        if ($null -ne $missingPrompt -and -not $process.HasExited) {
+            $children = @(Get-LauncherChildren -ParentId $process.Id)
+            $timedOut = $true
+            foreach ($child in $children) { try { Stop-Process -Id $child.ProcessId -Force -ErrorAction Stop } catch { } }
+            try { $process.Kill() } catch { }
+        }
+        if ($null -ne $missingPrompt -and $null -ne $readTask) {
+            try { if ($readTask.Wait(10000) -and $readTask.Result -eq 1) { [void]$text.Append($buffer[0]) } } catch { }
         }
         $pausedAfterSteps = $false
         if ($ExpectPauseAfterSteps -and $null -eq $missingPrompt) {
@@ -124,7 +139,8 @@ function Invoke-LauncherSession {
             if (-not $process.HasExited) { Send-LauncherLine -Process $process -Line '' }
         }
         try { $process.StandardInput.BaseStream.Close() } catch { }
-        $outputTask = $process.StandardOutput.ReadToEndAsync()
+        $outputTask = $null
+        if ($null -eq $readTask -or $readTask.IsCompleted) { $outputTask = $process.StandardOutput.ReadToEndAsync() }
         $waitSeconds = $TimeoutSeconds
         if ($null -ne $missingPrompt) { $waitSeconds = 10 }
         if (-not $process.WaitForExit($waitSeconds * 1000)) {
@@ -132,12 +148,13 @@ function Invoke-LauncherSession {
             try { $process.Kill() } catch { }
         }
         $process.WaitForExit()
-        [void]$outputTask.Wait(30000)
+        if ($null -ne $outputTask) { [void]$outputTask.Wait(30000) }
         [void]$errorTask.Wait(30000)
-        if ($outputTask.IsCompleted) { [void]$text.Append($outputTask.Result) }
+        if ($null -ne $outputTask -and $outputTask.IsCompleted) { [void]$text.Append($outputTask.Result) }
         $errorText = if ($errorTask.IsCompleted) { [string]$errorTask.Result } else { '' }
         if ($null -ne $missingPrompt -and -not $NoThrowOnMissingPrompt) {
-            throw ('Launcher did not print "' + $missingPrompt + '". Output: ' + $text.ToString() + ' Standard error: ' + $errorText)
+            $childText = [string]::Join(' | ', [string[]]@($children | ForEach-Object { [string]$_.CommandLine }))
+            throw ('Launcher did not print "' + $missingPrompt + '" (steps done: ' + $stepsDone + ' of ' + $Steps.Count + '; language: ' + $env:DEV_SUPPLYCHAIN_CHECKER_LANG + '; stopped: ' + $timedOut + '; child processes: ' + $childText + '). Output: ' + $text.ToString() + ' Standard error: ' + $errorText)
         }
         return [pscustomobject]@{
             ExitCode = $process.ExitCode
@@ -152,6 +169,13 @@ function Invoke-LauncherSession {
         if (-not $process.HasExited) { try { $process.Kill() } catch { } }
         try { $process.Dispose() } catch { }
     }
+}
+
+# Child processes of one launcher started by this test, for the failure message.
+function Get-LauncherChildren {
+    param([int]$ParentId)
+    try { return @(Get-CimInstance -ClassName Win32_Process -Filter ('ParentProcessId=' + $ParentId) -ErrorAction Stop | Select-Object ProcessId, Name, CommandLine) }
+    catch { return @() }
 }
 
 # Writes one input line as a single ASCII write on the raw pipe. The
