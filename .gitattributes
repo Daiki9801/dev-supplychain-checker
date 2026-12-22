@@ -21,6 +21,10 @@ tests/samples/** export-ignore
 tests/samples/manifest.json -export-ignore
 tests/samples/README.md -export-ignore
 
+# cmd.exe can fail to find goto/call labels in LF-only batch files. Check out and
+# archive batch files with CRLF line endings; the stored blobs stay LF.
+*.bat text eol=crlf
+
 # Preserve bytes-sha256 fixtures exactly, including on autocrlf Windows checkouts.
 tests/samples/npm-cache-static-metadata/AppData/Local/npm-cache/_cacache/content-v2/sha512/aa/blob -text
 tests/samples/npm-cache-blob/.npm-cache/_cacache/content-v2/sha512/aa/bb/cache-blob -text

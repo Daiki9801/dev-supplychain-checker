@@ -49,6 +49,7 @@ Assert-Contract -Condition ([bool]($gitignore -match '(?m)^/reports/\r?$')) -Mes
 Assert-Contract -Condition (-not [bool]($gitignore -match '(?m)^reports\*/\r?$')) -Message '.gitignore still hides arbitrary reports-prefixed source directories.'
 Assert-Contract -Condition ([bool]($gitattributes -match '(?m)^reports/\*\*\s+export-ignore\r?$')) -Message '.gitattributes does not exclude the exact default report directory from source archives.'
 Assert-Contract -Condition (-not [bool]($gitattributes -match '(?m)^reports\*/\*\*\s+export-ignore\r?$')) -Message '.gitattributes still hides reports-prefixed source directories from source archives.'
+Assert-Contract -Condition ([bool]($gitattributes -match '(?m)^\*\.bat\s+text\s+eol=crlf\r?$')) -Message '.gitattributes does not give batch files CRLF line endings in checkouts and release archives.'
 
 Assert-Contract -Condition ([bool]($scanner -match '\[switch\]\$SyntheticValidation')) -Message 'The explicit synthetic validation gate is missing.'
 Assert-Contract -Condition ([bool]($scanner -match 'if \(-not \$SyntheticValidation\)')) -Message 'Ambient test-root variables are not gated by SyntheticValidation.'

@@ -90,6 +90,7 @@ $winPS = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.e
 $regressionPaths = @(
   '.\tests\Test-CheckoutContract.ps1',
   '.\tests\Test-LauncherScopeContracts.ps1',
+  '.\tests\Test-LauncherUsability.ps1',
   '.\tests\Test-SecurityBoundaryRegressions.ps1',
   '.\tests\Test-SecurityUpdate20261006.ps1',
   '.\tests\Test-IocMaintenance.ps1',
@@ -134,6 +135,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 さらに `Test-NodeSecurity20261116.ps1` で、11月のHigh 7件の140境界と12月のHigh 4件の92境界、通常／欠落／不正データの3走査（各15ピン）、TXT／JSON、NodeとHTTP2Shellの修正境界の違いを検証します。実PCのNodeは探索せず、明示した合成 `.nvmrc` だけを読みます。固定版fixtureとCIの合成PE版情報は22.24.0／24.24.0／26.15.0です。11月の修正版22.23.5／24.22.3／26.13.1は、12月の4件にだけ一致することを確認します。
 
 `Test-Http2ShellAudit.ps1` のlockfileケースは、専用基準とIOCデータ7件の鮮度に合わせて結果を確認します。専用基準がstale等なら `HTTP2SHELL_BASELINE_REVIEW_REQUIRED` のWARNを1件、IOCデータが期限切れなら `iocData.staleCount` と同数の期限切れWARN（`IOC_DATA_STALE`・`CAMPAIGN_IOC_DATA_STALE`・`NODE_RUNTIME_DATA_STALE`）を求めます。どちらかがあれば終了1、どちらもなければ終了0です。基準の確認日を延長してテストを通すことはせず、それ以外の警告は許容しません。回帰合格と専用基準の鮮度合格は別です。
+
+`Test-LauncherUsability.ps1` は、`run-checker.bat` を `cmd.exe` から入力付きで動かし、BATの使い勝手を確かめます。`reports/` 配下に、CRLF改行のBATを含む配布物の写しを作り、次を検証します。引用符付きのパスを受け付けること、存在しないパスと不正な選択は入力し直しになること、`[1]` の質問で何も入力しないと既定の `1` になること、末尾が `\` のパスでも後ろの引数が崩れないこと、チェッカー自身のフォルダーでメニュー `1` を選ぶと対象フォルダーを聞くこと、取り消し時に閉じる前にキー入力を待つこと、メニュー `0` と従来の `10` で終了できることです。検査するのは、空白・括弧・`&` を名前に含む合成フォルダーだけです。配布ZIPと作業コピーのBATは `.gitattributes` の `*.bat text eol=crlf` でCRLFになります。LF改行の写しは、ラベルを見つけられるかの診断として1回だけ動かし、結果を `LF launcher diagnostic` の行に記録します（合否には使いません）。
 
 `Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
 

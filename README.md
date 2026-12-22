@@ -114,7 +114,7 @@ The beginner manuals include commands to group and review CAUTION findings witho
 
 ## Usage
 
-Menu `1` scans the current working folder; double-clicking the BAT may make this checker folder the target. Use `2` to enter another project folder and start with Recommended traversal. Entries `3`, `4`, `5` and `8` also use the working folder by default. Entries `6`, `7` and `9` identify broader PC scope and require confirmation; their numbers and scopes are unchanged.
+Menu `1` scans the current working folder, which the menu shows. When that folder is the checker's own folder, as after double-clicking the BAT, entries `1`, `3`, `4`, `5` and `8` ask for the project folder instead. Use `2` to enter another project folder and start with Recommended traversal. Entries `6`, `7` and `9` identify broader PC scope and require confirmation; their numbers and scopes are unchanged. `0` exits (`10` still works). Typed paths may be wrapped in quotes, as Explorer's Copy as path adds; a path that does not exist or an invalid choice is asked again, and an interactive window waits for a key before it closes.
 
 Menu `11` opens the HTTP2Shell special audit. `run-checker.bat http2shell <path> [--no-pause]` scans the selected project/application folder. `run-checker.bat http2shellpc` discloses known PC application/runtime metadata scope, requires `YES`, and rejects `--no-pause`. Exit remains menu `10`. Binaries and compressed data are never executed or decompressed; no live processes or loaded DLLs are inspected.
 
@@ -289,7 +289,7 @@ This repository includes GitHub publication support files:
 - `.github/CODEOWNERS`: active ownership rules for `@Daiki9801`; forks must replace the owner before enabling Code Owner review.
 - `.github/ISSUE_TEMPLATE/`: public bug-report guidance that explicitly rejects secrets and host forensic data.
 - `.github/pull_request_template.md`: safety and synthetic-validation checklist for contributions.
-- `.gitattributes`: excludes the default `reports/` output, local reference files, temporary secrets, and synthetic fixture bodies from generated source archives; custom report directories must remain untracked.
+- `.gitattributes`: excludes the default `reports/` output, local reference files, temporary secrets, and synthetic fixture bodies from generated source archives, and gives `*.bat` CRLF line endings in checkouts and archives because `cmd.exe` can miss labels in LF-only batch files; custom report directories must remain untracked.
 - `SECURITY.md`: vulnerability reporting scope and safety expectations.
 - `CONTRIBUTING.md`: contribution and validation rules.
 - `CHANGELOG.md`: user-visible scanner changes beginning with v0.1.15.

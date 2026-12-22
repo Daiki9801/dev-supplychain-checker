@@ -71,11 +71,11 @@ A PowerShell 7 terminal can launch the BAT file. The BAT uses Windows PowerShell
 7. Major PC locations scan - PC folders/profile; confirm
 8. Custom checks for current folder - advanced
 9. Comprehensive bounded scan (target + major locations + profile + endpoint) - confirm
-10. Exit
 11. Special audit: HTTP2Shell / CVE-2026-111497 - folder or confirmed PC metadata
+0. Exit
 ```
 
-Use `1` for the current working folder, or `2` to select another project explicitly. Double-clicking the launcher can make the checker folder itself the working folder. Modes `3`, `4`, `5` and `8` also default to the working folder. Modes `6`, `7`, and `9` read broader real-PC locations and require typing `YES` before running.
+Use `1` for the current working folder, which the menu shows, or `2` to select another project explicitly. When the working folder is the checker's own folder, as after double-clicking the launcher, `1`, `3`, `4`, `5` and `8` ask for the project folder instead. Typed paths may keep the quotes added by Explorer's Copy as path or drag and drop. A path that does not exist or an invalid choice is asked again, and empty input cancels; the window waits for a key before closing. `0` exits (`10` still works). Modes `6`, `7`, and `9` read broader real-PC locations and require typing `YES` before running.
 
 Custom menu item `8` accepts project-local checks only. It does not accept `NpmGlobal`, `NpmCache`, `MajorRecommended`, or `AllSafe`; use confirmed modes `6`, `7`, or `9` for broader host scope. Risk-specific menus `3`, `4`, and `5` retain the cross-cutting `InvisibleUnicode`/GlassWorm check for their selected files.
 

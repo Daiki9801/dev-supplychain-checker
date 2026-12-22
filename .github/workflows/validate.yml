@@ -115,6 +115,11 @@ jobs:
         run: |
           .\tests\Test-LauncherScopeContracts.ps1
 
+      - name: Check interactive launcher usability regressions
+        shell: powershell
+        run: |
+          .\tests\Test-LauncherUsability.ps1
+
       - name: Check HTTP2Shell offline audit regressions
         shell: powershell
         run: |
@@ -1371,7 +1376,7 @@ jobs:
           $extraArgumentOutput = @(& .\run-checker.bat path $specialTarget --no-pause unexpected 2>&1)
           if ($LASTEXITCODE -ne 4) { throw 'Launcher did not reject an extra fourth argument.' }
 
-          $emptyCustomOutput = @(@('8', '') | & .\run-checker.bat 2>&1)
+          $emptyCustomOutput = @(@('8', '') | & .\run-checker.bat --no-pause 2>&1)
           if ($LASTEXITCODE -ne 0 -or @($emptyCustomOutput | Where-Object { [string]$_ -match 'Cancelled\.' }).Count -lt 1) {
             throw 'Empty custom-check input did not cancel safely.'
           }
