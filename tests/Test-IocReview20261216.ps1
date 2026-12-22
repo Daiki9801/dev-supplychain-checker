@@ -114,7 +114,9 @@ $vsixPath=Write-New1216File 'vsix/anthropic.claude-code-2.1.313-win32-x64.vsix' 
 $substitute=@{ 'ioc-20261216-h01'=(Get-Review1216Sha256 $extPath); 'ioc-20261216-h06'=(Get-Review1216Sha256 $ciPath); 'ioc-20261216-h04'=(Get-Review1216Sha256 $vsixPath) }
 $dist=Join-Path $artifactRoot 'dist'
 foreach ($relative in @('Scan-DevSupplyChain.ps1','run-checker.bat','README.md','tests/samples/manifest.json','tests/samples/README.md')) {
-    [void](Write-New1216File ('dist/'+$relative) ([IO.File]::ReadAllText((Join-Path $repoRoot $relative))))
+    # Keep the BOM that Windows PowerShell 5.1 needs to read the scanner.
+    $bom=if ($relative -eq 'Scan-DevSupplyChain.ps1') { [string][char]0xFEFF } else { '' }
+    [void](Write-New1216File ('dist/'+$relative) ($bom+[IO.File]::ReadAllText((Join-Path $repoRoot $relative))))
 }
 foreach ($json in Get-ChildItem -LiteralPath $iocDir -Filter '*.json') {
     $text=[IO.File]::ReadAllText($json.FullName)
