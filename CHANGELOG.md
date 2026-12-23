@@ -4,7 +4,7 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 ## [Unreleased]
 
-## [0.1.29] - 2026-12-18
+## [0.1.29] - 2026-12-25
 
 ### Added
 
