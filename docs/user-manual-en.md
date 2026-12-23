@@ -1,8 +1,8 @@
 # Beginner User Manual
 
-Current scanner version: **0.1.29**. Updated: **2026-12-18**.
+Current scanner version: **0.1.29**. Updated: **2026-12-25**.
 
-Version 0.1.29 reports agent hooks and editor tasks that make an AI agent (Claude Code, Gemini CLI) or VS Code run a repository script just because the folder is opened: `AI_AGENT_AUTORUN_HOOK` and `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT`. See the review table under "Reviewing Many CAUTION Findings". Settings files with comments (such as `tasks.json`) are now read completely. Bundled data was checked on 2026-12-16 (IOCs) and 2026-12-17 (HTTP2Shell baseline); IOCs are current through 2027-01-14 (stale from 2027-01-15) and the HTTP2Shell baseline through 2027-01-16 UTC.
+Version 0.1.29 reports agent hooks and editor tasks that make an AI agent (Claude Code, Gemini CLI) or VS Code run a repository script just because the folder is opened: `AI_AGENT_AUTORUN_HOOK` and `WORKSPACE_HOOK_FOLDEROPEN_SCRIPT`. See the review table under "Reviewing Many CAUTION Findings". Settings files with comments (such as `tasks.json`) are now read completely. The screen now ends with a short result, the items to review first and what to do next, in Japanese on Japanese Windows; add `--detail` for the previous English technical display. Bundled data was checked on 2026-12-16 (IOCs) and 2026-12-17 (HTTP2Shell baseline); IOCs are current through 2027-01-14 (stale from 2027-01-15) and the HTTP2Shell baseline through 2027-01-16 UTC.
 
 Version 0.1.28 added menu `11`, a special HTTP2Shell (CVE-2026-111497) audit. It either scans a folder you choose or, after you type `YES`, reads known application/runtime metadata on the PC. It never executes programs or decompresses data. See the [HTTP2Shell audit](http2shell-audit-ja.md) (Japanese).
 

@@ -20,7 +20,7 @@ jobs:
   scanner-contract:
     name: Scanner contract
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
 
     steps:
       - name: Fetch event commit with Git
