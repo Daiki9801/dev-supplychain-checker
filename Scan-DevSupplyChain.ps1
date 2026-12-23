@@ -147,8 +147,10 @@ function Get-UiTextTable {
             'conclusion.OKincomplete' = '検査が最後まで終わっていないため、問題がないとは言えません。'
             'suffix.incomplete' = '重要な範囲の検査が終わっていません。'
             'suffix.partial' = '一部に確認していない範囲があります。'
+            'suffix.stale' = 'なお、照合用データが古くなっています（{0} 件、確認日 {1}）。確認日より後に見つかった侵害は、検出できないことがあります。'
             'label.conclusion' = '結論: {0}'
             'label.counts' = '件数: DANGER={0}、WARN={1}、CAUTION={2}、INFO={3}'
+            'label.stale' = '（WARN のうち {0} 件は、照合用データの期限切れです）'
             'label.top' = '先に確認する項目（上位 {0} 件まで）:'
             'label.same' = '（同じ種類が {0} 件）'
             'label.line' = '（{0} 行目）'
@@ -162,6 +164,7 @@ function Get-UiTextTable {
             'next.review' = '上の項目から順に、レポートの Path（場所）と Evidence（理由）を確認してください。'
             'next.resultManual' = '説明書の「8. 結果の見方」を見てください: {0}'
             'next.coverage' = 'TXT レポートの CoverageAction に、確認できなかった範囲と対処があります。'
+            'next.update' = 'このツールの新しい版が出ていないか、配布ページで確認してください: {0}'
             'next.error' = 'レポートの SCANNER_ERROR を確認し、もう一度検査してください。'
             'next.rerun' = '必要なら、もう一度検査してください。'
             'next.none' = '急いで行うことはありません。この結果は、選んだ範囲だけのものです。'
@@ -206,8 +209,10 @@ function Get-UiTextTable {
         'conclusion.OKincomplete' = 'The scan did not finish, so it cannot show that there is no problem.'
         'suffix.incomplete' = 'Important parts of the scope were not fully checked.'
         'suffix.partial' = 'Some of the scope was not checked.'
+        'suffix.stale' = 'The comparison data is out of date ({0} item(s), reviewed {1}) and may miss newer incidents.'
         'label.conclusion' = 'Result: {0}'
         'label.counts' = 'Findings by severity: DANGER={0}; WARN={1}; CAUTION={2}; INFO={3}'
+        'label.stale' = ' ({0} of the WARN findings are out-of-date comparison data)'
         'label.top' = 'Review these first (up to {0}):'
         'label.same' = ' ({0} of this kind)'
         'label.line' = ' (line {0})'
@@ -221,6 +226,7 @@ function Get-UiTextTable {
         'next.review' = 'Go through the items above and read Path and Evidence for each in the report.'
         'next.resultManual' = 'Read "5. Reading Results" in the manual: {0}'
         'next.coverage' = 'CoverageAction in the TXT report lists what was not checked and what to do about it.'
+        'next.update' = 'Check the download page for a newer version of this tool: {0}'
         'next.error' = 'Read SCANNER_ERROR in the report and run the scan again.'
         'next.rerun' = 'Run the scan again if you still need the result.'
         'next.none' = 'Nothing urgent. This result covers only the scope you selected.'
@@ -3124,9 +3130,32 @@ function Get-JapaneseDangerGuide {
     return [ordered]@{ title=[string]$guide[0]; action=[string]$actions[[string]$guide[1]] }
 }
 
+function Test-StaleDataFinding {
+    # Shipped data past its review date. Missing, invalid or future-dated data is
+    # a broken copy, not an old one, and stays in the item list.
+    param($Finding)
+    $category = [string]$Finding.category
+    if ($category -in @('IOC_DATA_STALE','CAMPAIGN_IOC_DATA_STALE','NODE_RUNTIME_DATA_STALE')) { return $true }
+    return ($category -eq 'HTTP2SHELL_BASELINE_REVIEW_REQUIRED' -and [string]$Finding.evidence -match 'status=stale;')
+}
+
+function Get-StaleDataNotice {
+    # Number of out-of-date datasets and the oldest review date among them.
+    $count = 0
+    $dates = New-ArrayList
+    foreach ($finding in @($script:Context.findings)) {
+        if ($null -eq $finding -or -not (Test-StaleDataFinding -Finding $finding)) { continue }
+        $count++
+        if ([string]$finding.category -eq 'CAMPAIGN_IOC_DATA_STALE') { Add-ListItem $dates ([string]$script:Context.campaignIocData.lastReviewed) }
+        elseif ([string]$finding.evidence -match 'last(?:Updated|Reviewed)=(\d{4}-\d{2}-\d{2})') { Add-ListItem $dates $Matches[1] }
+    }
+    return [ordered]@{ count=$count; reviewed=[string](@($dates.ToArray() | Sort-Object) | Select-Object -First 1) }
+}
+
 function Get-ResultItems {
     # Groups DANGER, WARN and CAUTION findings that share a category, title and
-    # path. Priority findings come first within each severity.
+    # path. Priority findings come first within each severity. Out-of-date data is
+    # left out; the result line reports it once.
     param($PriorityFindings)
     $groups = @{}
     foreach ($severity in @('DANGER','WARN','CAUTION')) { $groups[$severity] = New-Object System.Collections.Specialized.OrderedDictionary }
@@ -3134,6 +3163,7 @@ function Get-ResultItems {
         $source = if ($pass -eq 'priority') { @($PriorityFindings) } else { @($script:Context.findings) }
         foreach ($finding in $source) {
             if ($null -eq $finding -or -not $groups.ContainsKey([string]$finding.severity)) { continue }
+            if (Test-StaleDataFinding -Finding $finding) { continue }
             $bucket = $groups[[string]$finding.severity]
             $key = [string]$finding.category + '|' + [string]$finding.title + '|' + [string]$finding.path
             if (-not $bucket.Contains($key)) { $bucket.Add($key, [ordered]@{ finding=$finding; count=0 }) }
@@ -3164,7 +3194,12 @@ function Get-ResultItemText {
 }
 
 function Get-ResultOverview {
-    param([string]$Language, $Summary, [string]$Overall, $CoverageSummary)
+    param([string]$Language, $Summary, [string]$Overall, $CoverageSummary, $StaleData = $null)
+    # Out-of-date data is WARN in the reports, but the reader cannot review it like
+    # a finding, so the result line is chosen without it.
+    $staleCount = if ($null -eq $StaleData) { 0 } else { [int]$StaleData.count }
+    $warnCount = [int]$Summary.warn - $staleCount
+    if ($staleCount -gt 0 -and $Overall -eq 'WARN' -and $warnCount -le 0) { $Overall = if ([int]$Summary.caution -gt 0) { 'CAUTION' } else { 'OK' } }
     $completion = [string]$CoverageSummary.completionStatus
     $interrupted = [string]$CoverageSummary.executionStatus -eq 'interrupted'
     $level = $Overall
@@ -3176,12 +3211,19 @@ function Get-ResultOverview {
         else { $level = 'WARN' }
     }
     else {
-        if ($Overall -ne 'OK') { $conclusion = Get-UiText -Key ('conclusion.' + $Overall) -Language $Language -Values @($Summary[$countKey]) }
+        if ($Overall -ne 'OK') { $conclusion = Get-UiText -Key ('conclusion.' + $Overall) -Language $Language -Values @($(if ($Overall -eq 'WARN') { $warnCount } else { $Summary[$countKey] })) }
         elseif ($completion -eq 'incomplete-critical') { $conclusion = Get-UiText -Key 'conclusion.OKincomplete' -Language $Language; $level = 'WARN' }
         else { $conclusion = Get-UiText -Key 'conclusion.OK' -Language $Language }
         if ($interrupted) { $conclusion += ' ' + (Get-UiText -Key 'conclusion.interrupted' -Language $Language) }
         elseif ($completion -eq 'incomplete-critical') { $conclusion += ' ' + (Get-UiText -Key 'suffix.incomplete' -Language $Language) }
         elseif ($completion -ne 'complete') { $conclusion += ' ' + (Get-UiText -Key 'suffix.partial' -Language $Language) }
+    }
+
+    $counts = Get-UiText -Key 'label.counts' -Language $Language -Values @($Summary.danger,$Summary.warn,$Summary.caution,$Summary.info)
+    if ($staleCount -gt 0) {
+        if ($level -ne 'DANGER') { $level = 'WARN' }
+        $conclusion += ' ' + (Get-UiText -Key 'suffix.stale' -Language $Language -Values @($staleCount,$StaleData.reviewed))
+        $counts += Get-UiText -Key 'label.stale' -Language $Language -Values @($staleCount)
     }
 
     $manual = if ($Language -eq 'ja') { 'docs\user-manual-ja.md' } else { 'docs\user-manual-en.md' }
@@ -3198,18 +3240,20 @@ function Get-ResultOverview {
     }
     if ($interrupted) { Add-ListItem $next (Get-UiText -Key 'next.rerun' -Language $Language) }
     elseif ($completion -notin @('complete','error')) { Add-ListItem $next (Get-UiText -Key 'next.coverage' -Language $Language) }
+    if ($staleCount -gt 0) { Add-ListItem $next (Get-UiText -Key 'next.update' -Language $Language -Values @('https://github.com/Daiki9801/dev-supplychain-checker/releases')) }
     if ($next.Count -eq 0) { Add-ListItem $next (Get-UiText -Key 'next.none' -Language $Language) }
     return [ordered]@{
         level = $level
         conclusion = Get-UiText -Key 'label.conclusion' -Language $Language -Values @($conclusion)
-        counts = Get-UiText -Key 'label.counts' -Language $Language -Values @($Summary.danger,$Summary.warn,$Summary.caution,$Summary.info)
+        counts = $counts
+        staleCount = $staleCount
         next = @($next.ToArray())
     }
 }
 
 function Get-UnlistedCounts {
-    param($Summary, [object[]]$Shown)
-    $rest = [ordered]@{ DANGER=[int]$Summary.danger; WARN=[int]$Summary.warn; CAUTION=[int]$Summary.caution }
+    param($Summary, [object[]]$Shown, [int]$StaleCount = 0)
+    $rest = [ordered]@{ DANGER=[int]$Summary.danger; WARN=([int]$Summary.warn - $StaleCount); CAUTION=[int]$Summary.caution }
     foreach ($item in $Shown) { $rest[[string]$item.finding.severity] -= [int]$item.count }
     return $rest
 }
@@ -3234,7 +3278,7 @@ function Get-TextQuickSummaryLines {
         if (-not [string]::IsNullOrEmpty($text.location)) { Add-ListItem $lines (Get-UiText -Key 'txt.path' -Language $Language -Values @($text.location)) }
         Add-ListItem $lines (Get-UiText -Key 'txt.action' -Language $Language -Values @($text.action))
     }
-    $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown
+    $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown -StaleCount ([int]$Overview.staleCount)
     if ($rest.DANGER -gt 0 -or $rest.WARN -gt 0) { Add-ListItem $lines (Get-UiText -Key 'txt.omitted' -Language $Language -Values @($rest.DANGER,$rest.WARN)) }
     Add-ListItem $lines (Get-UiText -Key 'txt.details' -Language $Language)
     Add-ListItem $lines ''
@@ -3260,7 +3304,7 @@ function Write-StandardResult {
             Write-SeverityHost -Text ('  {0}. [{1}] {2}' -f $number,$text.severity,$text.title) -Severity $text.severity
             if (-not [string]::IsNullOrEmpty($text.location)) { Write-Host ('     ' + $text.location) }
         }
-        $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown
+        $rest = Get-UnlistedCounts -Summary $Summary -Shown $shown -StaleCount ([int]$Overview.staleCount)
         if (($rest.DANGER + $rest.WARN + $rest.CAUTION) -gt 0) {
             Write-SeverityHost -Text (Get-UiText -Key 'label.rest' -Language $language -Values @($rest.DANGER,$rest.WARN,$rest.CAUTION)) -Severity $(if ($rest.DANGER -gt 0) { 'DANGER' } else { '' })
         }
@@ -3380,8 +3424,9 @@ function Write-Reports {
     Write-Utf8BomFile -FilePath $script:Context.reportPaths.json -Content $json
 
     $resultItems = @(Get-ResultItems -PriorityFindings $priorityFindings)
+    $staleData = Get-StaleDataNotice
     $textLanguage = Get-DisplayLanguage
-    $textOverview = Get-ResultOverview -Language $textLanguage -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary
+    $textOverview = Get-ResultOverview -Language $textLanguage -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary -StaleData $staleData
     $lines = New-ArrayList
     foreach ($quickLine in @(Get-TextQuickSummaryLines -Language $textLanguage -Overview $textOverview -Items $resultItems -Summary $summary)) { Add-ListItem $lines $quickLine }
     Add-ListItem $lines "$script:ScannerName Report"
@@ -3681,7 +3726,7 @@ function Write-Reports {
     Write-Utf8BomFile -FilePath $script:Context.reportPaths.text -Content ([string]::Join("`r`n", [string[]]$lines.ToArray()))
 
     if (-not $Quiet -and -not $script:VerboseProgressEnabled) {
-        $consoleOverview = Get-ResultOverview -Language (Get-ConsoleLanguage) -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary
+        $consoleOverview = Get-ResultOverview -Language (Get-ConsoleLanguage) -Summary $summary -Overall $overall -CoverageSummary $coverageStatusSummary -StaleData $staleData
         Write-StandardResult -Overview $consoleOverview -Items $resultItems -Summary $summary -Http2Shell $http2ShellAssessment
     }
     elseif (-not $Quiet) {
