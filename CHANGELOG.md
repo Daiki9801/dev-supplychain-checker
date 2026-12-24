@@ -12,6 +12,7 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 - Adds a standard display for general readers. During a scan it prints one line per folder and per kind of file, and a still-checking line only after three quiet minutes. Afterwards it shows a one-line result, the five items to review first, what to do next, and the report paths. An unfinished scan is never described as clean. DANGER is red and WARN is yellow; the existing `-NoColor` switch, previously unused, now turns colors off.
 - Shows the BAT menu, the standard display and the TXT quick summary in Japanese when the Windows display language is Japanese. `DEV_SUPPLYCHAIN_CHECKER_LANG=en` or `ja` overrides the language. JSON, the detailed display and the rest of the TXT report stay English.
+- Reports out-of-date comparison data as one notice with the download page in the standard display and the TXT quick summary, instead of listing up to eight WARN items that a reader cannot act on. JSON, severities, counts, exit codes and the technical TXT report still contain every freshness finding. Missing or invalid data stays in the item list.
 - Adds a quick summary at the top of the TXT report: the result, next steps, and up to 20 DANGER and WARN items with their action. The existing report lines follow unchanged.
 - Adds `--detail` to `run-checker.bat`, in any order with `--no-pause`, for the previous English technical display. It is the same as `-VerboseProgress`.
 

@@ -136,6 +136,8 @@ Deep still skips VCS directories and reparse points, never reads auth-file conte
 
 After a scan, the screen shows the result in one line, up to five items to review first, what to do next, and where the reports are. DANGER is red and WARN is yellow. If the scan did not finish, the result line says so. The TXT report starts with the same result and up to 20 DANGER and WARN items with their action; the full technical report follows.
 
+When the result says that the comparison data is out of date, check the download page shown on screen for a newer version of this tool. It is not a problem in the scanned folder, so it is not listed among the items to review. It still counts as `WARN` in the severity counts, and the exit code is at least `1`. The scan still works with old data but may miss incidents found after the review date.
+
 | Severity | Meaning |
 |---|---|
 | `DANGER` | High-priority candidate such as an exact known IOC or strong execution/exfiltration context. |

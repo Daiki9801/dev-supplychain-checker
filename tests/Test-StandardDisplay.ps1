@@ -99,6 +99,16 @@ try {
             Assert-Display ($state[0] -eq 'partial-non-critical' -or -not $view.conclusion.Contains((Get-UiText -Key 'conclusion.OK' -Language $language))) ($language + ': unfinished scan was presented as clean: ' + $state[0])
             Assert-Display (-not ([string]::Join('', $view.next)).Contains((Get-UiText -Key 'next.none' -Language $language))) ($language + ': unfinished scan has no next step: ' + $state[0])
         }
+        # Out-of-date data is one notice, not a WARN item to review.
+        $stale = [ordered]@{ count=7; reviewed='2026-11-01' }
+        $notice = Get-UiText -Key 'suffix.stale' -Language $language -Values @(7, '2026-11-01')
+        foreach ($state in @(@(7,0,'complete','OK','conclusion.OK'), @(9,0,'complete','WARN','conclusion.WARN'), @(7,1,'complete','WARN','conclusion.CAUTION'), @(7,0,'incomplete-critical','WARN','conclusion.OKincomplete'))) {
+            $counted = [ordered]@{ danger=0; warn=$state[0]; caution=$state[1]; info=0; ok=1 }
+            $view = Get-ResultOverview -Language $language -Summary $counted -Overall 'WARN' -CoverageSummary @{ completionStatus=$state[2]; executionStatus='completed' } -StaleData $stale
+            $expected = Get-UiText -Key $state[4] -Language $language -Values @($(if ($state[4] -eq 'conclusion.WARN') { 2 } else { 1 }))
+            Assert-Display ($view.conclusion.Contains($expected) -and $view.conclusion.Contains($notice) -and $view.level -eq 'WARN') ($language + ': out-of-date data gives the wrong result line: ' + $state[4])
+            Assert-Display ([string]::Join('', $view.next).Contains('/releases') -and -not [string]::Join('', $view.next).Contains((Get-UiText -Key 'next.none' -Language $language))) ($language + ': out-of-date data has no update step: ' + $state[4])
+        }
         $danger = [ordered]@{ danger=2; warn=1; caution=0; info=0; ok=0 }
         $both = Get-ResultOverview -Language $language -Summary $danger -Overall 'DANGER' -CoverageSummary @{ completionStatus='incomplete-critical'; executionStatus='completed' }
         Assert-Display ($both.level -eq 'DANGER' -and $both.conclusion.Contains((Get-UiText -Key 'suffix.incomplete' -Language $language))) ($language + ': DANGER conclusion hides incomplete coverage.')
@@ -119,10 +129,10 @@ try {
     Write-DisplayFixture 'clean\sample.js' 'console.log("synthetic display sample");'
 
     function Invoke-DisplayScan {
-        param([string]$Name, [string]$Target, [string]$Language, [hashtable]$Extra = @{})
+        param([string]$Name, [string]$Target, [string]$Language, [hashtable]$Extra = @{}, [string]$Script = $scanner)
         $env:DEV_SUPPLYCHAIN_CHECKER_LANG = $Language
         $json = Join-Path $artifactRoot ($Name + '.json'); $txt = Join-Path $artifactRoot ($Name + '.txt')
-        $records = @(& $scanner -Path (Join-Path $artifactRoot $Target) -Checks Recommended -JsonOut $json -TextOut $txt @Extra 6>&1)
+        $records = @(& $Script -Path (Join-Path $artifactRoot $Target) -Checks Recommended -JsonOut $json -TextOut $txt @Extra 6>&1)
         $code = $LASTEXITCODE; $global:LASTEXITCODE = 0
         return [pscustomobject]@{
             Code = $code; Records = $records
@@ -130,6 +140,11 @@ try {
             Report = [IO.File]::ReadAllText($json, [Text.Encoding]::UTF8) | ConvertFrom-Json
             Text = [IO.File]::ReadAllText($txt, [Text.Encoding]::UTF8)
         }
+    }
+    function Get-StaleCount {
+        # The shipped data itself goes out of date, so expectations allow for it.
+        param($Scan)
+        return @($Scan.Report.findings | Where-Object { Test-StaleDataFinding -Finding $_ }).Count
     }
     function Get-ColoredText {
         param($Scan, [string]$Color)
@@ -146,7 +161,7 @@ try {
         $codeKind = Get-UiText -Key 'kind.line' -Language $language -Values @((Get-UiText -Key 'kind.code' -Language $language))
         Assert-Display (@($scan.Records | Where-Object { [string]$_ -ceq $codeKind }).Count -eq 1) ($language + ': a file kind was not shown exactly once.')
         Assert-Display ([regex]::Matches($scan.Output, '(?m)^  \d\. \[DANGER\]').Count -eq 5) ($language + ': the screen does not list five items.')
-        $rest = Get-UiText -Key 'label.rest' -Language $language -Values @(([int]$scan.Report.summary.danger - 5), $scan.Report.summary.warn, $scan.Report.summary.caution)
+        $rest = Get-UiText -Key 'label.rest' -Language $language -Values @(([int]$scan.Report.summary.danger - 5), ([int]$scan.Report.summary.warn - (Get-StaleCount $scan)), $scan.Report.summary.caution)
         Assert-Display ($scan.Output.Contains($rest)) ($language + ': unlisted finding counts are missing.')
         Assert-Display ($scan.Output.Contains((Get-UiText -Key 'next.keep' -Language $language)) -and $scan.Output -match '(?m)^TXT:  \S') ($language + ': next steps or report path missing.')
         $red = @(Get-ColoredText $scan 'Red')
@@ -168,6 +183,34 @@ try {
     Assert-Display (@(Get-ColoredText $plain 'Red').Count -eq 0 -and $plain.Output -match '\[DANGER\]') '-NoColor did not remove colors.'
     $clean = Invoke-DisplayScan -Name 'clean-ja' -Target 'clean' -Language 'ja'
     Assert-Display ($clean.Report.scanStats.filesScanned -eq 1 -and $clean.Output -notmatch '(?m)^  \d\. \[DANGER\]') 'The clean fixture listed DANGER.'
+
+    # A copy whose shipped data was last reviewed 60 days ago. Files are copied as
+    # bytes so that the scanner keeps its BOM; only the review dates are edited.
+    $dist = Join-Path $artifactRoot 'stale-dist'
+    foreach ($folder in @('iocs', 'tests\samples')) { New-Item -ItemType Directory -Path (Join-Path $dist $folder) -Force | Out-Null }
+    foreach ($relative in @('Scan-DevSupplyChain.ps1', 'run-checker.bat', 'README.md', 'tests\samples\manifest.json', 'tests\samples\README.md')) { Copy-Item -LiteralPath (Join-Path $repoRoot $relative) -Destination (Join-Path $dist $relative) }
+    $oldDate = (Get-Date).AddDays(-60).ToString('yyyy-MM-dd')
+    foreach ($ioc in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'iocs') -Filter '*.json' -File) {
+        $text = [IO.File]::ReadAllText($ioc.FullName) -replace '("(?:lastUpdated|lastReviewed)"\s*:\s*)"\d{4}-\d{2}-\d{2}"', ('$1"' + $oldDate + '"')
+        Write-DisplayFixture ('stale-dist\iocs\' + $ioc.Name) $text
+    }
+    $staleScanner = Join-Path $dist 'Scan-DevSupplyChain.ps1'
+    foreach ($language in @('en', 'ja')) {
+        $old = Invoke-DisplayScan -Name ('stale-clean-' + $language) -Target 'clean' -Language $language -Script $staleScanner
+        $staleCount = Get-StaleCount $old
+        Assert-Display ($old.Code -eq 1 -and $staleCount -eq 7 -and [int]$old.Report.iocData.staleCount -eq 7 -and [string]$old.Report.overallResult -eq 'WARN') ($language + ': reports or exit code hide out-of-date data. exit=' + $old.Code + ' count=' + $staleCount)
+        Assert-Display ([int]$old.Report.summary.warn -eq 7) ($language + ': the clean fixture has other WARN findings: ' + $old.Report.summary.warn)
+        $notice = Get-UiText -Key 'suffix.stale' -Language $language -Values @(7, $oldDate)
+        $head = $old.Text.Substring(0, $old.Text.IndexOf('Dev Supply Chain IOC Checker Report'))
+        foreach ($view in @($old.Output, $head)) {
+            Assert-Display ($view.Contains($notice) -and $view.Contains((Get-UiText -Key 'conclusion.OK' -Language $language)) -and $view.Contains('/releases')) ($language + ': out-of-date data notice is missing.')
+            Assert-Display ($view -notmatch '(?m)^  \d+\. \[') ($language + ': out-of-date data is listed as an item to review.')
+        }
+        Assert-Display ($old.Text.Contains('IOC_DATA_STALE')) ($language + ': the technical TXT report lost the out-of-date data findings.')
+    }
+    $old = Invoke-DisplayScan -Name 'stale-danger-en' -Target 'danger' -Language 'en' -Script $staleScanner
+    $rest = Get-UiText -Key 'label.rest' -Language 'en' -Values @(([int]$old.Report.summary.danger - 5), ([int]$old.Report.summary.warn - 7), $old.Report.summary.caution)
+    Assert-Display ($old.Code -eq 2 -and $old.Output.Contains($rest) -and $old.Output.Contains('out of date (7 item(s)')) 'Out-of-date data changed the DANGER result.'
 
     # The detailed display stays English even when the display language is Japanese.
     $detail = Invoke-DisplayScan -Name 'detail-ja' -Target 'danger' -Language 'ja' -Extra @{ VerboseProgress=$true }
