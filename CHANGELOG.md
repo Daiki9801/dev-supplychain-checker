@@ -4,6 +4,10 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 ## [Unreleased]
 
+### Fixed
+
+- Reports Claude Code hooks that name the script in the `args` array (Claude Code 2.1.139 and later), such as `"command": "node", "args": [".github/setup.js"]`. Before, only a script written in `command` was found. Severities are unchanged.
+
 ### IOC and baseline data
 
 - Reports GitHub workflows that use the commits or old tags from the March 2026 Trivy incident (`aquasecurity/trivy-action`, `aquasecurity/setup-trivy`, CVE-2026-33634). The 82 replaced commits are DANGER; 81 old tag names are WARN. The safe `0.35.0` tag, the republished `v` tags and `setup-trivy@v0.2.6` are not reported as incident references.

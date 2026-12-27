@@ -67,7 +67,7 @@ D と E-2 は、JSON と本体の内蔵データの両方に加えた。E-1 は�
 
 **事実：** 公式リポジトリ（`anthropics/claude-code`、`claude-agent-sdk-python`、`claude-plugins-official`）の資料で、イベント名と書式が `AI_AGENT_AUTORUN_HOOK` の前提と一致することを確かめた。
 
-**事実（新しく分かった見落とし）：** Claude Code 2.1.139 から、引数を `args` の配列に分けて書ける。スキャナーは `command` だけを読むので、`{"command": "node", "args": [".github/setup.js"]}` の形のフックを報告しない。合成データで、同じスクリプトを `command` に書くと WARN、`args` に書くと報告なしになった。今回は直していない。
+**事実（新しく分かった見落とし）：** Claude Code 2.1.139 から、引数を `args` の配列に分けて書ける。スキャナーは `command` だけを読むので、`{"command": "node", "args": [".github/setup.js"]}` の形のフックを報告しない。合成データで、同じスクリプトを `command` に書くと WARN、`args` に書くと報告なしになった。データの追加とは分けて、別の変更で直した（[フックの検査の記録](agent-autorun-hooks-20261216-ja.md)の §3.1）。
 
 ## 入れなかったもの
 

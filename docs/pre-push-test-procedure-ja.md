@@ -145,7 +145,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 
 `Test-IocAdditions20261227.ps1` は、12月27日に加えたTrivyのAction 2種、PyPIのローダー99名（119組）、VS Code拡張機能のID 1件を、`reports/` 配下の合成データだけで検証します。悪性コミットと正確な版がDANGER、当時のタグがWARNになること、安全な `0.35.0`・`v` 付きのタグ・`setup-trivy` の `v0.2.6`・隣の版・似た名前が一致しないこと、IOCのJSONがないときの内蔵データでも同じ結果になることを確認します。
 
-`Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
+`Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、Claude Codeの `args` に書いたスクリプト、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
 
 `Test-JsoncSettings.ps1` は、実行中のPowerShellが厳密なJSONの読み取りでコメントと末尾のカンマを拒むかを、最初にログへ記録します。そのうえで、コメント付きの設定（`tasks.json`、`.vscode/mcp.json`、`devcontainer.json`、Claude・Geminiのフック設定）を `reports/` 配下の合成データで検査し、コメントを除いた再読み取りで検出と完了状態が保たれることを確認します。文字列の中の `//` や `/*` を壊さないこと、コメントを除いても読めない `tasks.json` は従来どおり重要な読み取り失敗になること（Windowsのみ）も確かめます。
 
