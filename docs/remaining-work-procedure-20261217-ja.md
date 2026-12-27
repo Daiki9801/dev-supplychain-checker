@@ -225,6 +225,8 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 ### D. trivy-action の収録判断（フェーズ 5）
 
+**状態（2026-12-27）：** 反映した。結果は[追加の記録](ioc-additions-20261227-ja.md)にある。以下は、着手前に書いた手順である。
+
 **現状：**
 - **事実：** `iocs/known-actions.json` に trivy の項目はない。
 - **未確認（計画時の調査）：** trivy-action と setup-trivy が 2026-03-19〜20 に侵害され（CVE-2026-33634、GHSA-69fq-xp46-6x23）、77 個のタグのうち 76 個がすり替えられた。これまでの Actions の照合期間（2026-10-07 以降）より前の事件なので、見落としの可能性がある。
@@ -248,6 +250,8 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 - **承認：** 範囲の判断、照会、コミット・push・PR。I（1 月のレビュー）にまとめてよい。
 
 ### E. Qwen-TTS 名義のローダーと `floktokbok` の ID
+
+**状態（2026-12-27）：** 反映した。結果は[追加の記録](ioc-additions-20261227-ja.md)にある。以下は、着手前に書いた手順である。
 
 #### E-1. Qwen-TTS 名義のローダー（100 件超）
 
@@ -299,6 +303,8 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 - **承認：** 方針の確認だけ。実装する場合は、照会（許可リストの追加）と規則の変更。
 
 ### G. フェーズ 3 の制限への対応（任意）
+
+**状態（2026-12-27）：** Claude Code のフックの書式を公式リポジトリの資料で確かめ、前提と一致した。`args` に書いたスクリプトを報告しないことが新しく分かった（[追加の記録](ioc-additions-20261227-ja.md)）。対応するかは未定である。
 
 [フェーズ 3 の記録](agent-autorun-hooks-20261216-ja.md)の §5 に書いた制限のうち、対応の候補は次のとおり。
 

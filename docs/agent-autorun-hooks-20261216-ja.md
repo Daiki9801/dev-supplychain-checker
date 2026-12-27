@@ -36,7 +36,10 @@ Gemini 設定または `.claude/settings.local.json` を JSON として読めず
 - イベント：`SessionStart`、`BeforeAgent`、`AfterAgent`、`BeforeModel`、`BeforeToolSelection`、`AfterModel`、`BeforeTool`、`AfterTool`、`SessionEnd`、`PreCompress`、`Notification`。
 - プロジェクトのフックは指紋で管理され、新しいフックや変更されたフックは初回実行の前に警告が出る。この検査はその警告に頼らない。
 
-**未確認（Claude Code）：** 今回、Claude Code の公式文書は照会していない。`SessionStart`、`UserPromptSubmit`、`Stop`、`SubagentStop`、`PreToolUse`、`PostToolUse` などのイベント名と、イベントごとにコマンドを並べる書式は、既存の `SessionStart` 検出と同じ前提に基づく。
+**事実（Claude Code、2026-12-27 に追記）：** 12 月 16 日の時点では未確認だった書式を、公式リポジトリの資料で確かめた（[記録](ioc-additions-20261227-ja.md)）。文書サイト（`code.claude.com`）は許可リストの外のため読んでいない。
+
+- `SessionStart`、`UserPromptSubmit`、`Stop`、`SubagentStop`、`PreToolUse`、`PostToolUse` のイベント名と、`hooks` → イベント名 → `matcher`・`hooks`（`type: "command"`、`command`）の書式は、この検査の前提と一致した。
+- Claude Code 2.1.139 で、引数を `args` の配列に分けて書く形が加わった。この検査は `command` だけを読むため、スクリプト名が `args` にあるフックを報告しない（合成データで確認）。§5 の制限に加えた。
 
 ## 3. 変更前後
 
@@ -64,6 +67,7 @@ Gemini 設定または `.claude/settings.local.json` を JSON として読めず
 ## 5. 制限
 
 - フォルダー内の相対パスで、上の拡張子のスクリプトを直接または一般的な起動コマンド（`node`、`bun`、`deno run`、`python`、`sh`、`bash`、`powershell`、`pwsh`、`cmd` など）で呼ぶ場合だけを解決する。インラインのコード、パッケージ実行コマンド、絶対パス、`..` を含むパス、走査対象外のファイルは解決しない。
+- Claude Code のフックで、スクリプト名を `args` の配列に書いた場合は報告しない（2026-12-27 に確認。例：`command` が `node`、`args` がスクリプトのパス）。
 - `matcher` は評価しない。どの条件でも動きうるものとして扱う。
 - Gemini の `hooks.disabled` に名前があるフックも報告する（**推測**：無効化済みのフックを報告することがある）。
 - 利用者単位の設定（`~/.claude/settings.json`、`~/.gemini/settings.json`）は、利用者プロファイルの範囲を選んだときだけ読む。そのとき相対パスは `.claude`／`.gemini` を含むフォルダーを基準に解決するため、エージェントが実際に動く作業フォルダーとずれることがある（**推測**）。

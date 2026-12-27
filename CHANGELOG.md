@@ -4,6 +4,13 @@ User-visible changes are documented here beginning with version 0.1.15. Earlier 
 
 ## [Unreleased]
 
+### IOC and baseline data
+
+- Reports GitHub workflows that use the commits or old tags from the March 2026 Trivy incident (`aquasecurity/trivy-action`, `aquasecurity/setup-trivy`, CVE-2026-33634). The 82 replaced commits are DANGER; 81 old tag names are WARN. The safe `0.35.0` tag, the republished `v` tags and `setup-trivy@v0.2.6` are not reported as incident references.
+- Reports 99 PyPI loader packages (119 exact versions) from one campaign that imitates speech and TTS tools, including Qwen-TTS names, as DANGER.
+- Reports the VS Code extension `floktokbok.autoimport-smart-tool` as DANGER, alongside the existing `floktokbok.autoimport`.
+- These are additions only. The dataset review dates stay at 2026-12-16. Sources and open questions are in [the additions record](docs/ioc-additions-20261227-ja.md).
+
 ## [0.1.29] - 2026-12-25
 
 ### Added
