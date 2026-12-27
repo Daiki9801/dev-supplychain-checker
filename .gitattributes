@@ -3,6 +3,7 @@
 # end-user archives should not ship files that intentionally trigger findings.
 reports/** export-ignore
 other/** export-ignore
+tools/** export-ignore
 token.txt export-ignore
 *.token export-ignore
 .env export-ignore
