@@ -304,7 +304,7 @@ $r.coverage.candidateFailures | Select-Object kind, failureType, critical
 
 ### G. フェーズ 3 の制限への対応（任意）
 
-**状態（2026-12-27）：** Claude Code のフックの書式を公式リポジトリの資料で確かめ、前提と一致した。`args` に書いたスクリプトを報告しないことが新しく分かった（[追加の記録](ioc-additions-20261227-ja.md)）。対応するかは未定である。
+**状態（2026-12-27）：** Claude Code のフックの書式を公式リポジトリの資料で確かめ、前提と一致した。`args` に書いたスクリプトを報告しないことが新しく分かり（[追加の記録](ioc-additions-20261227-ja.md)）、同じ日に報告するように直した（[フェーズ 3 の記録](agent-autorun-hooks-20261216-ja.md)の §3.1）。
 
 [フェーズ 3 の記録](agent-autorun-hooks-20261216-ja.md)の §5 に書いた制限のうち、対応の候補は次のとおり。
 

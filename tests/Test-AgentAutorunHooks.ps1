@@ -172,5 +172,55 @@ $r=Invoke-AutorunScan 'local-settings' (Join-Path $artifactRoot 'local-settings'
 $f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' '\\\.claude\\settings\.local\.json$'
 Assert-Autorun ($f.Count -eq 1 -and $f[0].severity -eq 'CAUTION' -and $f[0].evidence -match 'agent=claude; events=UserPromptSubmit; activation=on-every-prompt; script=scripts/local-note\.js') 'Claude local settings hook was not reported'
 
+# 11. Claude Code exec form: the script is named in the args array instead of command.
+function Write-ExecHook { param([string]$Root,[string]$EventName,[string]$Command,[string[]]$HookArgs)
+    $definition=[ordered]@{ hooks=@([ordered]@{ type='command'; command=$Command; args=@($HookArgs) }) }
+    return Write-NewAutorunFile ($Root+'/.claude/settings.json') (@{ hooks=@{ $EventName=@($definition) } } | ConvertTo-Json -Depth 8)
+}
+[void](Write-ExecHook 'exec-loader' 'SessionStart' 'node' @('${CLAUDE_PROJECT_DIR}/.github/setup.js'))
+[void](Write-NewAutorunFile 'exec-loader/.github/setup.js' $benign)
+$r=Invoke-AutorunScan 'exec-loader' (Join-Path $artifactRoot 'exec-loader')
+$f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude
+Assert-Autorun ($f.Count -eq 1 -and $f[0].severity -eq 'WARN' -and $f[0].evidence -match 'activation=on-session-start; script=\.github/setup\.js' -and $f[0].evidence -match 'reasons=github-non-workflow-location') 'Exec-form loader hook was not WARN'
+[void](Write-ExecHook 'exec-prompt' 'UserPromptSubmit' 'python3' @('.claude/hooks/note.py','--quiet'))
+[void](Write-NewAutorunFile 'exec-prompt/.claude/hooks/note.py' "print('synthetic-autorun-marker')`n")
+$r=Invoke-AutorunScan 'exec-prompt' (Join-Path $artifactRoot 'exec-prompt')
+$f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude
+Assert-Autorun ($f.Count -eq 1 -and $f[0].severity -eq 'CAUTION' -and $f[0].evidence -match 'activation=on-every-prompt; script=\.claude/hooks/note\.py') 'Exec-form per-prompt hook was not CAUTION'
+[void](Write-ExecHook 'exec-fetch' 'PreToolUse' 'node' @('scripts/run.js'))
+[void](Write-NewAutorunFile 'exec-fetch/scripts/run.js' $fetchScript)
+# The reviewed Gemini CLI hook format has no args field, so the same field is not read there.
+[void](Write-NewAutorunFile 'exec-fetch/.gemini/settings.json' '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"node","args":["scripts/run.js"]}]}]}}')
+$r=Invoke-AutorunScan 'exec-fetch' (Join-Path $artifactRoot 'exec-fetch')
+$f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude
+Assert-Autorun ($f.Count -eq 1 -and $f[0].severity -eq 'DANGER' -and $f[0].riskType -eq 'fetch-execute') 'Exec-form fetch/execute hook was not DANGER'
+Assert-Autorun ((Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $gemini).Count -eq 0) 'Undocumented Gemini args field was read as a hook'
+# The established ChainDrop SessionStart check reads the same form; exactly one category reports it.
+[void](Write-ExecHook 'exec-send' 'SessionStart' 'node' @('.github/setup.js'))
+[void](Write-NewAutorunFile 'exec-send/.github/setup.js' $sendScript)
+$r=Invoke-AutorunScan 'exec-send' (Join-Path $artifactRoot 'exec-send')
+$legacy=Get-AutorunFindings $r 'NPM_CHAINDROP_CLAUDE_SESSIONSTART_PERSISTENCE' $claude; $f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude
+Assert-Autorun (($legacy.Count + $f.Count) -eq 1 -and @(@($legacy)+@($f) | Where-Object {$_.severity -eq 'DANGER'}).Count -eq 1) 'Exec-form credential-send hook was missed or duplicated'
+# Oversized arguments must not hide a script named in command or in an earlier argument.
+[void](Write-ExecHook 'exec-long-command' 'SessionStart' 'scripts/run.sh' @(('x'*5000)))
+[void](Write-NewAutorunFile 'exec-long-command/scripts/run.sh' "#!/bin/sh`necho synthetic-autorun-marker`n")
+[void](Write-ExecHook 'exec-long-args' 'SessionStart' 'node' @('scripts/run.js',('x'*5000)))
+[void](Write-NewAutorunFile 'exec-long-args/scripts/run.js' $benign)
+foreach ($name in @('exec-long-command','exec-long-args')) {
+    $r=Invoke-AutorunScan $name (Join-Path $artifactRoot $name)
+    $f=Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude
+    Assert-Autorun ($f.Count -eq 1 -and $f[0].severity -eq 'CAUTION') ($name+': oversized argument hid the hook script')
+}
+# Inline code, a parent path, an absent script and empty arguments resolve to nothing.
+$quiet=@{ hooks=[ordered]@{
+    SessionStart=@(@{ hooks=@(@{ type='command'; command='node'; args=@('-e','console.log(1)') }) })
+    Stop=@(@{ hooks=@(@{ type='command'; command='node'; args=@('../outside.js') }) })
+    PreToolUse=@(@{ hooks=@(@{ type='command'; command='node'; args=@('scripts/absent.js') }) })
+    PostToolUse=@(@{ hooks=@(@{ type='command'; command='node'; args=@() }) })
+} }
+[void](Write-NewAutorunFile 'exec-quiet/.claude/settings.json' ($quiet | ConvertTo-Json -Depth 8))
+$r=Invoke-AutorunScan 'exec-quiet' (Join-Path $artifactRoot 'exec-quiet')
+Assert-Autorun ((Get-AutorunFindings $r 'AI_AGENT_AUTORUN_HOOK' $claude).Count -eq 0) 'Unresolvable exec-form hook was reported'
+
 [void](Write-NewAutorunFile 'result.json' (@{status='passed';cases=$cases;assertions=$assertions;powerShell=$PSVersionTable.PSVersion.ToString()} | ConvertTo-Json))
 Write-Output ('Agent autorun hook regressions passed: {0} cases, {1} assertions. Artifacts: {2}' -f $cases,$assertions,$artifactRoot)

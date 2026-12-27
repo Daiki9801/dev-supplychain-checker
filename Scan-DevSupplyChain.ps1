@@ -10487,22 +10487,33 @@ function Scan-VscodeFolderOpenPersistence {
 }
 
 function Add-ClaudeHookCommandStrings {
-    param($Value, $List, [int]$Depth = 0)
+    # -IncludeExecArgs also reads Claude Code's exec form, which names the script in an args array.
+    param($Value, $List, [int]$Depth = 0, [switch]$IncludeExecArgs)
     if ($null -eq $Value -or $null -eq $List -or $Depth -gt 8 -or $List.Count -ge 32) { return }
     if ($Value -is [System.Collections.IEnumerable] -and -not ($Value -is [string])) {
         foreach ($item in $Value) {
-            Add-ClaudeHookCommandStrings -Value $item -List $List -Depth ($Depth + 1)
+            Add-ClaudeHookCommandStrings -Value $item -List $List -Depth ($Depth + 1) -IncludeExecArgs:$IncludeExecArgs
             if ($List.Count -ge 32) { break }
         }
         return
     }
     foreach ($property in @($Value.PSObject.Properties)) {
         if ($property.Name -ieq 'command' -and $property.Value -is [string]) {
-            if (-not [string]::IsNullOrWhiteSpace([string]$property.Value)) { Add-ListItem $List ([string]$property.Value) }
+            $commandText = [string]$property.Value
+            if ([string]::IsNullOrWhiteSpace($commandText)) { continue }
+            if ($IncludeExecArgs) {
+                foreach ($arg in @((Get-PropertyValue $Value 'args'))) {
+                    if (-not ($arg -is [string])) { continue }
+                    # Stay within the resolver's length limit so a long argument cannot hide an earlier script path.
+                    if (($commandText.Length + 1 + $arg.Length) -gt 4096) { break }
+                    $commandText += ' ' + $arg
+                }
+            }
+            Add-ListItem $List $commandText
             continue
         }
         if (-not ($property.Value -is [string])) {
-            Add-ClaudeHookCommandStrings -Value $property.Value -List $List -Depth ($Depth + 1)
+            Add-ClaudeHookCommandStrings -Value $property.Value -List $List -Depth ($Depth + 1) -IncludeExecArgs:$IncludeExecArgs
         }
         if ($List.Count -ge 32) { break }
     }
@@ -10517,7 +10528,7 @@ function Scan-ClaudeSessionStartPersistence {
     if ($null -eq $sessionStart) { return }
     $projectRoot = Split-Path -Parent (Split-Path -Parent $File.FullName)
     $commands = New-ArrayList
-    Add-ClaudeHookCommandStrings -Value $sessionStart -List $commands
+    Add-ClaudeHookCommandStrings -Value $sessionStart -List $commands -IncludeExecArgs
     $seen = @{}
     foreach ($command in @($commands)) {
         $resolved = Resolve-SafeLocalScriptReference -BaseRoot $projectRoot -RawPath ([string]$command)
@@ -10661,7 +10672,7 @@ function Scan-AgentAutorunHooks {
         $eventName = [string]$property.Name
         if ($eventName -ieq 'disabled' -or $eventName.Length -gt 64) { continue }
         $commands = New-ArrayList
-        Add-ClaudeHookCommandStrings -Value $property.Value -List $commands
+        Add-ClaudeHookCommandStrings -Value $property.Value -List $commands -IncludeExecArgs:($agent -eq 'claude')
         foreach ($command in @($commands)) {
             $resolved = Resolve-AutorunLocalScript -BaseRoot $projectRoot -CommandText ([string]$command)
             if ($null -eq $resolved) { continue }
