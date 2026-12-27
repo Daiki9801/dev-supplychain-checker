@@ -4014,6 +4014,7 @@ function Load-BuiltinIocs {
     Add-ListItem $extensions ([ordered]@{ id='nrwl.angular-console'; versions=@('18.95.0'); severity='DANGER'; notes='Known compromised Nx Console exposure version' })
     Add-ListItem $extensions ([ordered]@{ id='specstudio.code-wakatime-activity-tracker'; versions=@('*'); severity='DANGER'; notes='Known suspicious extension baseline' })
     Add-ListItem $extensions ([ordered]@{ id='floktokbok.autoimport'; versions=@('*'); severity='DANGER'; notes='Known suspicious extension baseline' })
+    Add-ListItem $extensions ([ordered]@{ id='floktokbok.autoimport-smart-tool'; versions=@('*'); severity='DANGER'; sourceId='S19'; notes='Identity listed in the AFINE GlassWorm indicator file' })
     Add-ListItem $extensions ([ordered]@{ id='quartz.quartz-markdown-editor'; versions=@('0.3.0'); severity='DANGER'; notes='Known suspicious extension baseline' })
     Add-ListItem $extensions ([ordered]@{ id='oorzc.ssh-tools'; versions=@('0.5.1'); severity='DANGER'; notes='GlassWorm/OpenVSX compromised extension baseline' })
     Add-ListItem $extensions ([ordered]@{ id='oorzc.i18n-tools-plus'; versions=@('1.6.8'); severity='DANGER'; notes='GlassWorm/OpenVSX compromised extension baseline' })
@@ -4051,6 +4052,51 @@ function Load-BuiltinIocs {
         compromisedRefs=@('v2','v2.2.1','v3','v3.0.0','v3.1.0','v3.2.0','v3.3.0','v3.4.0','v3.5.0','v4','v4.0.0','v4.0.1','v5','v5.0.0')
         sourceId='S14'; repositoryCheckStatus='blocked-tos'; repositoryCheckedAt='2026-11-09'
         notes='Historical compromise; GitHub repository access was blocked (tos) at the last check. Current tag targets remain unverified.'
+    })
+    Add-ListItem $actions ([ordered]@{
+        repository='aquasecurity/trivy-action'
+        compromisedCommits=@(
+            'f77738448eec70113cf711656914b61905b3bd47','f5c9fd927027beaa3760d2a84daa8b00e6e5ee21','22e864e71155122e2834eb0c10d0e7e0b8f65aa3','6ec7aaf336b7d2593d980908be9bc4fed6d407c6',
+            '555e7ad4c895c558c7214496df1cd56d1390c516','794b6d99daefd5e27ecb33e12691c4026739bf98','506d7ff06abc509692c600b5b69b4dc6ceaa4b15','91d5e0a13afab54533a95f8019dd7530bd38a071',
+            '252554b0e1130467f4301ba65c55a9c373508e35','b9faa60f85f6f780a34b8d0faaf45b3e3966fdda','3c615ac0f29e743eda8863377f9776619fd2db76','c19401b2f58dc6d2632cb473d44be98dd8292a93',
+            '4209dcadeaea6a7df69262fef1beeda940881d4d','61fbe20b7589e6b61eedcd5fe1e958e1a95fbd13','0d49ceb356f7d4735c63bd0d5c7e67665ec7f80c','2e7964d59cd24d1fd2aa4d6a5f93b7f09ea96947',
+            '1d74e4cf63b7cf083cf92bf5923cf037f7011c6b','3201ddddd69a1419c6f1511a14c5945ba3217126','ea56cd31d82b853932d50f1144e95b21817e52cf','9738180dd24427b8824445dbbc23c30ffc1cb0d8',
+            'ef3a510e3f94df3ea9fcd01621155ca5f2c3bf5b','bb75a9059c2d5803db49e6ed6c6f7e0b367f96be','9e8968cb83234f0de0217aa8c934a68a317ee518','7f6f0ce52a59bdfc5757c3982aac2353b58f4c73',
+            '0891663bc55073747be0eb864fbec3727840945d','3dffed04dc90cf1c548f40577d642c52241ec76c','cf1692a1fc7a47120e6508309765db7e33477946','848d665ed24dc1a41f6b4b7c7ffac7693d6b37be',
+            'fa4209b6182a4c1609ce34d40b67f5cfd7f00f53','8cfb9c31cc944da57458555aa398bb99336d5a1f','18f01febc4c3cd70ce6b94b70e69ab866fc033f5','7b955a5ece1e1b085c12dac7ac10e0eb1f5b0d4d',
+            'd488f4388ff4aa268906e25c2144f1433a4edec2','fa78e67c0df002c509bcdea88677fb5e2fe6a9b1','a5b4818debf2adbaba872aaffd6a0f64a26449fa','6fc874a1f9d65052d4c67a314da1dae914f1daff',
+            '2a51c5c5bb1fd1f0e134c9754f1702cfa359c3dd','ddb6697447a97198bdef9bae00215059eb5e8bc2','aa3c46a9643b18125abb8aefc13219014e9c4be8','4bdcc5d9ef3ddb42ccc9126e6c07faa3df2807e3',
+            'b745a35bad072d93a9b83080e9920ec52c6b5a27','da73ae0790e458e878b300b57ceb5f81ac573b46','7550f14b64c1c724035a075b36e71423719a1f30','8aa8af3ea1de8e968a3e49a40afb063692ab8eae',
+            'e53b0483d08da44da9dfe8a84bf2837e5163699b','276ca9680f6df9016db12f7c48571e5c4639451d','8ae5a08aec3013ee8f6132b2a9012b45002f8eaa','820428afeb64484d311211658383ce7f79d31a0a',
+            'cf19d27c8a7fb7a8bbf1e1000e9318749bcd82cf','405e91f329294fb696f55793203abf1f6aba9b40','2297a1b967ecc05ba2285eb6af56ab4da554ecae','2b1dac84ff12ba56158b3a97e2941a587cb20da9',
+            'f4f1785be270ae13f36f6a8cfbf6faaae50e660a','3d1b5be1589a83fc98b82781c263708b2eb3b47b','985447b035c447c1ed45f38fad7ca7a4254cb668','85cb72f1e8ee5e6e44488cd6cbdbca94722f96ed',
+            '38623bf26706d51c45647909dcfb669825442804','9092287c0339a8102f91c5a257a7e27625d9d029','b7befdc106c600585d3eec87d7e98e1c136839ae','9ba3c3cd3b23d033cd91253a9e61a4bf59c8a670',
+            'fd090040b5f584f4fcbe466878cb204d0735dcf4','e0198fd2b6e1679e36d32933941182d9afa82f6f','ddb94181dcbc723d96ffc07fddd14d97e4849016','b7252377a3d82c73d497bfafa3eabe84de1d02c4',
+            '66c90331c8b991e7895d37796ac712b5895dda3b','c5967f85626795f647d4bf6eb67227f9b79e02f5','9c000ba9d482773cbbc2c3544d61b109bc9eb832','ad623e14ebdfe82b9627811d57b9a39e283d6128',
+            '8519037888b189f13047371758f7aed2283c6b58','fd429cf86db999572f3d9ca7c54561fdf7d388a4','19851bef764b57ff95b35e66589f31949eeb229d','91e7c2c36dcad14149d8e455b960af62a2ffb275',
+            'ab6606b76e5a054be08cab3d07da323e90e751e8','a9bc513ea7989e3234b395cafb8ed5ccc3755636','ddb9da4475c1cef7d5389062bdfdfbdbd1394648'
+        )
+        compromisedRefs=@(
+            '0.0.1','0.0.2','0.0.3','0.0.4','0.0.5','0.0.6','0.0.7','0.0.8','0.0.9','0.0.10','0.0.11','0.0.12','0.0.13','0.0.14','0.0.15',
+            '0.0.16','0.0.17','0.0.18','0.0.19','0.0.20','0.0.21','0.0.22','0.1.0','0.2.0','0.2.1','0.2.2','0.2.3','0.2.4','0.2.5','0.3.0',
+            '0.4.0','0.4.1','0.5.0','0.5.1','0.6.0','0.6.1','0.6.2','0.7.0','0.7.1','0.8.0','0.9.0','0.9.1','0.9.2','0.10.0','0.11.0',
+            '0.11.1','0.11.2','0.12.0','0.13.0','0.13.1','0.14.0','0.15.0','0.16.0','0.16.1','0.17.0','0.18.0','0.19.0','0.20.0','0.21.0','0.22.0',
+            '0.23.0','0.24.0','0.25.0','0.26.0','0.27.0','0.28.0','0.29.0','0.30.0','0.31.0','0.32.0','0.33.0','0.33.1','0.34.0','0.34.1','0.34.2'
+        )
+        sourceId='S18'
+        notes='March 2026 Trivy incident (CVE-2026-33634): 75 of the 76 replaced unprefixed tags reported by the advisory were identified by name. The unprefixed tags were deleted afterwards; 0.35.0 and the later v-prefixed tags are not affected.'
+    })
+    Add-ListItem $actions ([ordered]@{
+        repository='aquasecurity/setup-trivy'
+        compromisedCommits=@(
+            '8afa9b9f9183b4e00c46e2b82d34047e3c177bd0','386c0f18ac3d7f2ed33e2d884761119f4024ff8a','384add36b52014a0f99c0ab3a3d58bd47e53d00f','7a4b6f31edb8db48cc22a1d41e298b38c4a6417e',
+            '6d8d730153d6151e03549f276faca0275ed9c7b2','99b93c070aac11b52dfc3e41a55cbb24a331ae75','f4436225d8a5fd1715d3c2290d8a50643e726031'
+        )
+        compromisedRefs=@(
+            'v0.2.0','v0.2.1','v0.2.2','v0.2.3','v0.2.4','v0.2.5'
+        )
+        sourceId='S18'
+        notes='March 2026 Trivy incident (CVE-2026-33634): all seven tags were replaced. v0.2.6 was re-created with safe content and is not listed as a historical ref; v0.2.0 through v0.2.5 were not restored.'
     })
 
     $patterns = New-ArrayList
@@ -9172,7 +9218,7 @@ function Test-VerifiedSelfTestMarkerReference {
     # Versioned, manually reviewed source identities. Only these four posture
     # markers are refined; executable behavior, hashes and other IOCs still run.
     $references=@{
-        '.github/workflows/validate.yml'=@{hash='01df145250dad67471e2b4ad79a0bb0d96b6909d0542688294220800bbcf476a';rules=@('glassworm-c2-marker')}
+        '.github/workflows/validate.yml'=@{hash='6c243d59ea2f299e2206251eefb133ed5e417fb45af31236f22e0b016579bb3a';rules=@('glassworm-c2-marker')}
         'tests/Test-IocMaintenance.ps1'=@{hash='ffaa2d13c799a587e63920885c8bbdb08d0b140d31d3c3cbc734bd051df8f1d8';rules=@('keyv_chaindrop_nodereal_contract_marker')}
         'tests/Test-SecurityUpdate20261006.ps1'=@{hash='3e62b7bf4092c1ba5daa041675b587949f3d660a91f082b36b1127a2fc7e8b14';rules=@('supplychain_local_campaign_host_marker','virgil_secondary_transfer_endpoint_marker')}
     }

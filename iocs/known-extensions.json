@@ -4,7 +4,8 @@
   "lastUpdated": "2026-12-16",
   "sourceSet": "curated-platform-qualified-extension-and-historical-watch-review-20261216",
   "reviewRecord": "docs/ioc-maintenance-20261216-ja.md",
-  "reviewNotes": "Compared all 16 entries on December 16. The AFINE IOC list re-read directly confirms the WakaTime, quartz and four oorzc identities; it lists floktokbok.autoimport-smart-tool rather than floktokbok.autoimport, so that retained ID is recorded for follow-up. Socket pages returned a site challenge, so the theme watch and Open VSX loader entries keep their November basis. Nx Console and six older ID watches retain historical provenance. The Claude Code tampered build is matched by artifact hash in known-files, not by identity.",
+  "additionsRecord": "docs/ioc-additions-20261227-ja.md",
+  "reviewNotes": "Compared all 16 entries on December 16. The AFINE IOC list re-read directly confirms the WakaTime, quartz and four oorzc identities; it lists floktokbok.autoimport-smart-tool rather than floktokbok.autoimport, so that retained ID was recorded for follow-up; on December 27 the listed ID was added from the same file and the older ID was kept because its original source is unknown. Socket pages returned a site challenge, so the theme watch and Open VSX loader entries keep their November basis. Nx Console and six older ID watches retain historical provenance. The Claude Code tampered build is matched by artifact hash in known-files, not by identity.",
   "sourceUrls": [
     "https://www.aikido.dev/blog/glassworm-returns-unicode-attack-github-npm-vscode",
     "https://afine.com/blogs/hunting-glassworm-open-source-detection-for-invisible-supply-chain-payloads",
@@ -42,6 +43,15 @@
       ],
       "severity": "DANGER",
       "notes": "Known suspicious extension baseline retained from built-ins."
+    },
+    {
+      "id": "floktokbok.autoimport-smart-tool",
+      "versions": [
+        "*"
+      ],
+      "severity": "DANGER",
+      "sourceId": "S19",
+      "notes": "Identity listed in the AFINE GlassWorm indicator file; re-read on 2026-12-27."
     },
     {
       "id": "quartz.quartz-markdown-editor",

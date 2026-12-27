@@ -99,8 +99,12 @@ foreach ($a in $actions.actions) {foreach ($ref in @($a.compromisedRefs)+@($a.co
 $r=Invoke-ConfidenceScan 'action-refs' (Join-Path $artifactRoot 'actions') -Checks 'CiCd' -ExpectedExit 2
 $refs=@($r.findings | Where-Object category -eq 'GITHUB_ACTIONS_HISTORICALLY_COMPROMISED_REF')
 $commits=@($r.findings | Where-Object category -eq 'GITHUB_ACTIONS_KNOWN_COMPROMISED_COMMIT')
-Assert-Confidence ($refs.Count -eq 15 -and $commits.Count -eq 3) 'Action IOC count changed'
-foreach ($f in $refs) {Assert-Confidence ($f.severity -eq 'WARN' -and $f.evidence -match 'currentTarget=unverified' -and $f.evidence -match 'repositoryAccessAtLastCheck=blocked-tos; repositoryCheckedAt=2026-11-09') 'Historical ref was presented as a verified current target'}
+Assert-Confidence ($refs.Count -eq 96 -and $commits.Count -eq 85) 'Action IOC count changed'
+$blockedRepositories=@($actions.actions | Where-Object {$_.repositoryCheckStatus -eq 'blocked-tos'} | ForEach-Object {[string]$_.repository})
+$blockedRefs=@($refs | Where-Object {$ref=$_; @($blockedRepositories | Where-Object {([string]$ref.evidence).StartsWith('action='+$_+'@',[StringComparison]::Ordinal)}).Count -gt 0})
+Assert-Confidence ($blockedRefs.Count -eq 15) 'Blocked repository refs changed'
+foreach ($f in $refs) {Assert-Confidence ($f.severity -eq 'WARN' -and $f.evidence -match 'currentTarget=unverified') 'Historical ref was presented as a verified current target'}
+foreach ($f in $blockedRefs) {Assert-Confidence ($f.evidence -match 'repositoryAccessAtLastCheck=blocked-tos; repositoryCheckedAt=2026-11-09') 'Blocked repository access note missing'}
 foreach ($f in $commits) {Assert-Confidence ($f.severity -eq 'DANGER' -and $f.confidence -eq 'high') 'Known malicious immutable commit weakened'}
 
 # Each fallback is a new synthetic distribution; source files are never removed.

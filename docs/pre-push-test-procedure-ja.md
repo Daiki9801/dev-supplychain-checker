@@ -75,7 +75,8 @@ $requiredJsonPaths = @(
   '.\docs\node-http2shell-20261116-evidence.json',
   '.\docs\node-20261209-evidence.json',
   '.\docs\ioc-maintenance-20261216-evidence.json',
-  '.\docs\http2shell-20261217-evidence.json'
+  '.\docs\http2shell-20261217-evidence.json',
+  '.\docs\ioc-additions-20261227-evidence.json'
 )
 foreach ($relativePath in $requiredJsonPaths) {
   try {
@@ -96,6 +97,7 @@ $regressionPaths = @(
   '.\tests\Test-SecurityUpdate20261006.ps1',
   '.\tests\Test-IocMaintenance.ps1',
   '.\tests\Test-IocReview20261216.ps1',
+  '.\tests\Test-IocAdditions20261227.ps1',
   '.\tests\Test-AgentAutorunHooks.ps1',
   '.\tests\Test-JsoncSettings.ps1',
   '.\tests\Test-Http2ShellAudit.ps1',
@@ -118,7 +120,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 合格条件:
 
 - parser errorが0件。
-- 必須13 JSON（7 IOC、fixture manifest、5つの証拠記録）がUTF-8で例外なく読み込める。欠落・解析エラーを無視せず、ファイル名だけで失敗を報告する。
+- 必須14 JSON（7 IOC、fixture manifest、6つの証拠記録）がUTF-8で例外なく読み込める。欠落・解析エラーを無視せず、ファイル名だけで失敗を報告する。
 - Git取得の39ケース（全Gitコマンドとworkspace照会をモック、複数Git候補の優先順位を含む）、CIのPowerShellブロック解析、launcher scope契約、実行ファイル探索・scanner-self・環境ルート境界の合成回帰テストが合格する。
 - Python短縮バージョン、PEP 440の同一性、METADATAヘッダー境界、ロックファイルの対応関係、OCR/署名バイナリとハッシュ検査の合成回帰が合格する。
 - 実行状態の回帰で合格メッセージが出る。`Test-ScanExecutionRegressions.ps1` はリポジトリ内の合成パイプラインだけを停止し、保存レポートの中断状態・未着手npm・圧縮判定と保持ハッシュ・キャッシュ内MCP・タイムアウト情報の秘匿を検証する。npmは明示的な合成ルートへ限定し、実プロファイル・端末ログ・実npm/Node配置は読まない。
@@ -131,7 +133,7 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 
 `Test-IocMaintenance.ps1` はmanifest内の158 fixtureを検証します。`bytes-sha256` の3ファイルは `.gitattributes` の正確なパスに `-text` を指定し、Windows checkoutの `core.autocrlf=true` でも実バイトを保持します。`Fixture hash mismatch` が出た場合は `git ls-files --eol tests/samples` と `git check-attr text -- <対象パス>` で改行・属性を確認してください。期待ハッシュの変更や検査の省略で解消しないでください。`text-lf-sha256` は従来どおりLF正規化後に検証します。
 
-同テストは `Test-IocConfidenceRegressions.ps1` もWindows PowerShell 5.1で呼び出します。未確認Injective 2組のWARN、一次報告39組と悪性コミット3件のDANGER、タグ15件の現行参照未確認、内蔵フォールバック、隣接版、TXT/JSON一致を確認します。npm global/cacheのケースは `-SyntheticValidation` とリポジトリ内の2つの明示ルートを必須とし、実PCへ探索を広げません。
+同テストは `Test-IocConfidenceRegressions.ps1` もWindows PowerShell 5.1で呼び出します。未確認Injective 2組のWARN、一次報告39組と悪性コミット85件のDANGER、タグ96件の現行参照未確認、内蔵フォールバック、隣接版、TXT/JSON一致を確認します。npm global/cacheのケースは `-SyntheticValidation` とリポジトリ内の2つの明示ルートを必須とし、実PCへ探索を広げません。
 
 さらに `Test-NodeSecurity20261116.ps1` で、11月のHigh 7件の140境界と12月のHigh 4件の92境界、通常／欠落／不正データの3走査（各15ピン）、TXT／JSON、NodeとHTTP2Shellの修正境界の違いを検証します。実PCのNodeは探索せず、明示した合成 `.nvmrc` だけを読みます。固定版fixtureとCIの合成PE版情報は22.24.0／24.24.0／26.15.0です。11月の修正版22.23.5／24.22.3／26.13.1は、12月の4件にだけ一致することを確認します。
 
@@ -140,6 +142,8 @@ if ($LASTEXITCODE -ne 0) { throw 'git diff --check failed.' }
 `Test-LauncherUsability.ps1` は、`run-checker.bat` を `cmd.exe` から入力付きで動かし、BATの使い勝手を確かめます。`reports/` 配下に、CRLF改行のBATを含む配布物の写しを作り、次を検証します。引用符付きのパスを受け付けること、存在しないパスと不正な選択は入力し直しになること、`[1]` の質問で何も入力しないと既定の `1` になること、末尾が `\` のパスでも後ろの引数が崩れないこと、チェッカー自身のフォルダーでメニュー `1` を選ぶと対象フォルダーを聞くこと、取り消し時に閉じる前にキー入力を待つこと、メニュー `0` と従来の `10` で終了できることです。検査するのは、空白・括弧・`&` を名前に含む合成フォルダーだけです。配布ZIPと作業コピーのBATは `.gitattributes` の `*.bat text eol=crlf` でCRLFになります。LF改行の写しは、ラベルを見つけられるかの診断として1回だけ動かし、結果を `LF launcher diagnostic` の行に記録します（合否には使いません）。
 
 `Test-StandardDisplay.ps1` は、標準の画面（日本語・英語）、詳しい画面、TXTの先頭の要約、BATが使う日本語の文面を、`reports/` 配下の合成フォルダーだけで確かめます。検査が不完全なときに「見つかりませんでした」とだけ書かないこと、`-NoColor` で色が消えること、JSONが表示言語で変わらないことも見ます。照合用データの確認日を60日前にした写しも動かし、期限切れが1つの案内にまとまり、JSONと終了コードには残ることを確かめます。
+
+`Test-IocAdditions20261227.ps1` は、12月27日に加えたTrivyのAction 2種、PyPIのローダー99名（119組）、VS Code拡張機能のID 1件を、`reports/` 配下の合成データだけで検証します。悪性コミットと正確な版がDANGER、当時のタグがWARNになること、安全な `0.35.0`・`v` 付きのタグ・`setup-trivy` の `v0.2.6`・隣の版・似た名前が一致しないこと、IOCのJSONがないときの内蔵データでも同じ結果になることを確認します。
 
 `Test-AgentAutorunHooks.ps1` は、Claude Code／Gemini CLIのフックとVS Codeの `folderOpen` タスクが呼ぶスクリプトの判定を、`reports/` 配下の合成フォルダーと既存の合成サンプルだけで検証します。CAUTION／WARN／DANGERの境界、起動条件の表示、ChainDrop検出との重複防止、フックを含む設定の解析失敗を確認します。攻撃に似た文字列は実行時に組み立て、スクリプトは実行せず、レポートへ本文が写らないことも確認します。
 

@@ -57,6 +57,8 @@ The snapshot records the SHA-256 of the supplied BAT and report. The 2026-08-14 
 
 The [December source ledger](../docs/ioc-maintenance-20261216-ja.md) records the complete comparison of the six general datasets on 2026-12-16 and its limits: Socket pages returned a site challenge, so their items keep the November basis. It adds 13 exact pairs for nine PyPI packages from two OpenSSF campaigns, five Claude Code tampered-build hashes, one wfx-loot stealer hash and two context-limited wfx-loot markers. The Node.js data was reviewed separately on the same day ([December Node record](../docs/node-20261209-ja.md)).
 
+On 2026-12-27 a [separate additions record](../docs/ioc-additions-20261227-ja.md) added 119 exact pairs for 99 PyPI loader packages from one OpenSSF campaign, the commits and historical tags of the March 2026 Trivy Action incident, and one extension identity. It is not a complete comparison, so the review dates above did not change.
+
 Earlier: the [November source ledger](../docs/ioc-maintenance-20261107-ja.md) records the comparison of all seven datasets, including the 2,235 Keyv pairs against current OSV records. This refresh adds eight exact versions for `@cherrydotfun/miniapp-sdk` and `filipt`.
 
 The bounded baseline includes manually reviewed public vendor and security-research reporting for:
@@ -69,6 +71,7 @@ The bounded baseline includes manually reviewed public vendor and security-resea
 - Watchlist context for reported npm campaign family names is handled in the scanner as low-confidence `INFO`, not as exact local IOC data.
 - AsyncAPI, Jscrambler, Injective, Bitwarden CLI, React Native, SAP CAP, and payment-brand typosquat package incidents with exact affected versions. The Jscrambler wrapper pairs `jscrambler-webpack-plugin@8.6.2` and `grunt-jscrambler@8.5.2` were removed after the trusted report explicitly excluded those wrappers.
 - The `codfish/semantic-release-action` compromised commits and historically affected mutable refs. Exact bad commits are `DANGER`; historical refs remain `WARN` because the scanner cannot resolve their current target offline.
+- The `aquasecurity/trivy-action` and `aquasecurity/setup-trivy` commits and unrestored tags from the March 2026 incident, under the same rule. `0.35.0`, the republished `v` tags and `setup-trivy@v0.2.6` are not listed.
 - GlassWASM/OpenVSX WASM, VSIX, and native installer hashes, plus the `dodod.lat` campaign domain and a marker-only wallet identifier.
 - Python Miasma/Hades-style `*-setup.pth`, `_index.js`, `.bun_ran`, and Bun bootstrap behavior.
 - Node.js official Critical releases from 2020 onward and High releases within the manually maintained 365-day window. These are static version indicators, not proof that vulnerability preconditions are reachable.
